@@ -3020,5 +3020,143 @@
     "einheiten": {}
    }
   ]
- }
+ },
+ "ablaeufe": [
+  {
+   "titel": "Durchstanznachweis",
+   "quelle": "Skript Durchstanzen Teil 1, Folie 14",
+   "schritte": [
+    "Kritischen Rundschnitt $u_1$ im Abstand $2d$ ermitteln",
+    "Lasterhöhungsfaktor $\\beta$ bestimmen",
+    "Einwirkung $v_{Ed} = \\beta V_{Ed}/(u_1 d)$ berechnen",
+    "Durchstanzwiderstand $v_{Rd,c}$ ohne Durchstanzbewehrung",
+    "Vergleich $v_{Ed} \\le v_{Rd,c}$",
+    "Falls nicht erfüllt: Längsbewehrung oder Abmessungen anpassen bzw. Durchstanzbewehrung"
+   ]
+  },
+  {
+   "titel": "Rissbildung bis zum Durchstanzversagen",
+   "quelle": "Skript Durchstanzen Teil 1, Folie 9",
+   "schritte": [
+    "Biegerisse in der Platte",
+    "Schräg zur Stütze geneigte Schubrisse",
+    "Rissspitzen laufen zum Stützenanschnitt",
+    "Restdruckzone unter Druck- und Scherbeanspruchung",
+    "Kegelstumpfförmiger Körper löst sich"
+   ]
+  },
+  {
+   "titel": "Sektorenmethode",
+   "quelle": "Skript Durchstanzen Teil 2, Folie 11–13",
+   "schritte": [
+    "Lasteinzugsfläche $A_{LE}$ über die Lastscheiden begrenzen",
+    "Jeden Quadranten in 3–4 Sektoren teilen",
+    "Sektorflächen $A_i$ und Teilumfänge $u_i$ bestimmen",
+    "Sektorbeanspruchung $v_{Ed,i} = e_d A_i/(u_i d)$",
+    "Mittelwert $v_{Ed,m} = V_{Ed}/(u_1 d)$",
+    "$\\beta = \\max(v_{Ed,i}/v_{Ed,m})$"
+   ]
+  },
+  {
+   "titel": "Nutzhöhe und Rundschnitt",
+   "quelle": "Skript Durchstanzen Teil 1",
+   "schritte": [
+    "Nutzhöhen $d_x$ und $d_y$ der beiden Lagen",
+    "Mittlere Nutzhöhe $d = (d_x + d_y)/2$",
+    "Stützenumfang $u_0$",
+    "Rundschnitt im Abstand $2d$ mit gerundeten Ecken",
+    "Abzüge für Rand ($\\le 3d$) und Öffnungen ($\\le 6d$)"
+   ]
+  }
+ ],
+ "begriffe": [
+  {
+   "w": "Durchstanzen",
+   "h": "Lokales Querkraftversagen der Platte an der Stütze"
+  },
+  {
+   "w": "Rundschnitt",
+   "h": "Nachweisschnitt im Abstand $2d$ um die Stütze"
+  },
+  {
+   "w": "Druckring",
+   "h": "Umlaufende Druckkräfte an der Plattenunterseite"
+  },
+  {
+   "w": "Bruchkegel",
+   "h": "Ausbruchkörper mit 30° bis 35° Neigung"
+  },
+  {
+   "w": "Sektorenmethode",
+   "h": "Verfahren für $\\beta$ über Teilflächen der Einzugsfläche"
+  },
+  {
+   "w": "Lastscheide",
+   "h": "Linie mit $V_{Ed} = 0$"
+  },
+  {
+   "w": "Kollapsbewehrung",
+   "h": "Untere Stäbe durch die Stütze gegen fortschreitenden Einsturz"
+  },
+  {
+   "w": "Mindestmoment",
+   "h": "$\\eta \\cdot V_{Ed}$ zur Sicherung des Durchstanzwiderstands"
+  },
+  {
+   "w": "Ausmitte",
+   "h": "Abstand des Lastschwerpunkts von der Stützenmitte"
+  },
+  {
+   "w": "Öffnung",
+   "h": "Deckendurchbruch, der den Rundschnitt verkleinert"
+  },
+  {
+   "w": "Randstütze",
+   "h": "Stütze am freien Deckenrand, konstant $\\beta = 1{,}40$"
+  },
+  {
+   "w": "Eckstütze",
+   "h": "Stütze in der Deckenecke, konstant $\\beta = 1{,}50$"
+  },
+  {
+   "w": "Innenstütze",
+   "h": "Stütze im Deckeninneren, konstant $\\beta = 1{,}10$"
+  },
+  {
+   "w": "Wandende",
+   "h": "Lasteinleitung mit $\\beta = 1{,}35$"
+  },
+  {
+   "w": "Wandecke",
+   "h": "Lasteinleitung mit $\\beta = 1{,}20$"
+  },
+  {
+   "w": "Nutzhöhe",
+   "h": "$d = (d_x + d_y)/2$"
+  },
+  {
+   "w": "Maßstabsfaktor",
+   "h": "$k = 1 + \\sqrt{200/d}$"
+  },
+  {
+   "w": "Bewehrungsgrad",
+   "h": "$\\rho_l$ der oberen Längsbewehrung"
+  },
+  {
+   "w": "Gretzenbach",
+   "h": "Tiefgarage, Einsturz 2004"
+  },
+  {
+   "w": "Stützenkopf",
+   "h": "Verstärkung, die den Bruchkegel vergrößert"
+  },
+  {
+   "w": "Schubriss",
+   "h": "Schräger Riss Richtung Stütze vor dem Bruch"
+  },
+  {
+   "w": "Exzentrizität",
+   "h": "Anderes Wort für Ausmitte $e$"
+  }
+ ]
 }

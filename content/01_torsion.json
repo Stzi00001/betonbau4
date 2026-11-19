@@ -14208,5 +14208,125 @@
     }
    }
   ]
- }
+ },
+ "ablaeufe": [
+  {
+   "titel": "Torsionsbemessung nach DIN EN 1992-1-1",
+   "quelle": "Skript Torsion Teil 5",
+   "schritte": [
+    "Schnittgrößen $T_{Ed}$, $V_{Ed}$, $M_{Ed}$ ermitteln",
+    "Ersatzhohlkasten festlegen: $t_{ef}$, $A_k$, $u_k$",
+    "Druckstrebenwinkel $\\theta$ wählen",
+    "Druckstrebe prüfen: Interaktion $T_{Ed}/T_{Rd,max} + V_{Ed}/V_{Rd,max} \\le 1$",
+    "Torsionsbügel $a_{sw}/s$ bemessen und zur Querkraft addieren",
+    "Torsionslängsbewehrung $\\sum A_{sl}$ bemessen und mit der Biegezugbewehrung kombinieren",
+    "Konstruktive Regeln: geschlossene Bügel, Bügelabstand, Längsstäbe in den Ecken"
+   ]
+  },
+  {
+   "titel": "Tragverhalten im Versuch",
+   "quelle": "Skript Torsion Teil 2",
+   "schritte": [
+    "Ungerissener Zustand: Schubspannungen nach Elastizitätstheorie",
+    "Erste Schrägrisse unter etwa 45° an den Seitenflächen",
+    "Abfall der Torsionssteifigkeit im gerissenen Zustand",
+    "Fachwerkwirkung: Betondruckstreben, Bügel und Längsstäbe",
+    "Fließen der Bewehrung bzw. Versagen der Druckstreben"
+   ]
+  },
+  {
+   "titel": "Bemessung eines Bauteils mit Torsion (Rechenweg)",
+   "quelle": "Buchbeispiele",
+   "schritte": [
+    "Lasten und Auflagerkräfte",
+    "Biegebemessung",
+    "Querkraftbemessung",
+    "Torsionsbemessung",
+    "Interaktionsnachweis",
+    "Konstruktive Durchbildung"
+   ]
+  }
+ ],
+ "begriffe": [
+  {
+   "w": "Torsion",
+   "h": "Verdrehung eines Stabes um seine Längsachse"
+  },
+  {
+   "w": "Schubfluss",
+   "h": "Produkt aus Schubspannung und Wanddicke, im Hohlkasten konstant"
+  },
+  {
+   "w": "Hohlkasten",
+   "h": "Querschnittsform mit besonders großer Torsionssteifigkeit"
+  },
+  {
+   "w": "Ersatzhohlkasten",
+   "h": "Dünnwandiges Modell eines Vollquerschnitts für die Bemessung"
+  },
+  {
+   "w": "Kernfläche",
+   "h": "Von der Mittellinie der Wände eingeschlossene Fläche $A_k$"
+  },
+  {
+   "w": "Wanddicke",
+   "h": "$t_{ef}$ des Ersatzhohlkastens"
+  },
+  {
+   "w": "Druckstrebe",
+   "h": "Schräger Betonstab im Fachwerkmodell"
+  },
+  {
+   "w": "Bügel",
+   "h": "Geschlossene Querbewehrung, die Torsion aufnimmt"
+  },
+  {
+   "w": "Längsbewehrung",
+   "h": "Über den Umfang verteilte Stäbe für die Torsions-Längszugkraft"
+  },
+  {
+   "w": "Verwölbung",
+   "h": "Axiale Verschiebung der Querschnittspunkte bei Torsion"
+  },
+  {
+   "w": "Interaktion",
+   "h": "Gemeinsamer Nachweis der Druckstrebe für Querkraft und Torsion"
+  },
+  {
+   "w": "Fachwerk",
+   "h": "Tragmodell aus Druckstreben und Zugbändern"
+  },
+  {
+   "w": "Gleichgewicht",
+   "h": "Torsionsart, die für das Gleichgewicht erforderlich ist"
+  },
+  {
+   "w": "Verträglichkeit",
+   "h": "Torsionsart, die nur aus behinderter Verdrehung entsteht"
+  },
+  {
+   "w": "Bredt",
+   "h": "Name der Formeln für dünnwandige geschlossene Querschnitte"
+  },
+  {
+   "w": "Umfang",
+   "h": "$u_k$: Länge der Mittellinie des Ersatzhohlkastens"
+  },
+  {
+   "w": "Drillsteifigkeit",
+   "h": "Widerstand eines Querschnitts gegen Verdrehen"
+  },
+  {
+   "w": "Konsole",
+   "h": "Seitlicher Auflagervorsprung, der Torsion erzeugt"
+  },
+  {
+   "w": "Querkraft",
+   "h": "Kraft senkrecht zur Stabachse, interagiert mit Torsion"
+  },
+  {
+   "w": "Rissbildung",
+   "h": "Ursache für den Steifigkeitsabfall im Zustand II"
+  }
+ ]
 }

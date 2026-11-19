@@ -3991,5 +3991,126 @@
     "einheiten": {}
    }
   ]
- }
+ },
+ "ablaeufe": [
+  {
+   "titel": "Gurtstreifenverfahren",
+   "quelle": "Skript Flachdecken Teil 1 und 2",
+   "schritte": [
+    "Anwendungsgrenze prüfen: $0{,}8 \\le l_x/l_y \\le 1{,}25$",
+    "Ersatzträger je Richtung mit der vollen Last bilden",
+    "Feld- und Stützmomente mit Tabellenbeiwerten berechnen",
+    "Randmoment mit dem $c_o$-$c_u$-Verfahren bestimmen",
+    "Momente mit den Verteilungsfaktoren auf Gurt- und Feldstreifen verteilen",
+    "Biegebewehrung je Meter bemessen",
+    "Stützenkräfte über Lasteinzugsflächen und Mindestmomente prüfen"
+   ]
+  },
+  {
+   "titel": "Randmoment am Deckenrand",
+   "quelle": "Skript Flachdecken Teil 2",
+   "schritte": [
+    "Beiwerte $\\alpha$ bzw. $\\psi$ und $\\beta$ bzw. $\\lambda$ aus $d_s/l_2$",
+    "Volleinspannmoment $M^{(0)}_{Rd}$",
+    "Stützensteifigkeit $I_S$",
+    "Mitwirkende Breite $b_m$ und Riegelsteifigkeit $I_R$",
+    "Verteilungsbeiwerte $c_o$ und $c_u$",
+    "Randmoment $M_{R,d}$"
+   ]
+  },
+  {
+   "titel": "Stützenkraft und Mindestmoment",
+   "quelle": "Skript Flachdecken Teil 2",
+   "schritte": [
+    "Querkraft-Nulldurchgänge unter Volllast bestimmen",
+    "Lastscheiden als Grenzen der Einzugsfläche zeichnen",
+    "Einzugsfläche der Stütze berechnen",
+    "Stützenkraft $V_{Ed} = A \\cdot (g_d + q_d)$",
+    "Mindestmoment $m_{Ed} = \\eta \\cdot V_{Ed}$ nach Stützenlage",
+    "Mit dem Moment aus dem Gurtstreifenverfahren vergleichen"
+   ]
+  }
+ ],
+ "begriffe": [
+  {
+   "w": "Flachdecke",
+   "h": "Platte direkt auf Stützen, ohne Unterzüge"
+  },
+  {
+   "w": "Pilzdecke",
+   "h": "Punktgestützte Platte mit verstärktem Stützenkopf"
+  },
+  {
+   "w": "Unterzugdecke",
+   "h": "Platte auf Unterzügen zwischen den Stützen"
+  },
+  {
+   "w": "Gurtstreifen",
+   "h": "Streifen über der Stützenachse mit den größten Stützmomenten"
+  },
+  {
+   "w": "Feldstreifen",
+   "h": "Mittlerer Streifen eines Feldes, Breite $0{,}6\\,l$"
+  },
+  {
+   "w": "Ersatzrahmen",
+   "h": "Rahmen aus Plattenstreifen und Stützen je Richtung"
+  },
+  {
+   "w": "Lastscheide",
+   "h": "Linie mit Querkraft null, Grenze der Einzugsfläche"
+  },
+  {
+   "w": "Einzugsfläche",
+   "h": "Fläche, deren Last eine Stütze aufnimmt"
+  },
+  {
+   "w": "Randmoment",
+   "h": "Moment am Deckenrand aus der Einspannung in die Randstütze"
+  },
+  {
+   "w": "Mindestmoment",
+   "h": "$\\eta \\cdot V_{Ed}$ an der Stütze"
+  },
+  {
+   "w": "Stützmoment",
+   "h": "Negatives Moment über der Stütze"
+  },
+  {
+   "w": "Feldmoment",
+   "h": "Positives Moment in Feldmitte"
+  },
+  {
+   "w": "Nutzhöhe",
+   "h": "Abstand von der Druckkante bis zur Zugbewehrung"
+  },
+  {
+   "w": "Durchlaufträger",
+   "h": "Ersatzsystem mit mehreren Feldern"
+  },
+  {
+   "w": "Riegel",
+   "h": "Plattenstreifen als Balken im Ersatzrahmen"
+  },
+  {
+   "w": "Steifigkeit",
+   "h": "$E \\cdot I$, bestimmt die Momentenverteilung"
+  },
+  {
+   "w": "Querbewehrung",
+   "h": "Mindestens 20 % der Längsbewehrung"
+  },
+  {
+   "w": "Verteilungsfaktor",
+   "h": "Zahl wie 2,1 oder 0,84 für die Streifenmomente"
+  },
+  {
+   "w": "Hauptmoment",
+   "h": "Größtes bzw. kleinstes Moment in einem Punkt"
+  },
+  {
+   "w": "Durchbiegung",
+   "h": "Neben Durchstanzen maßgebend für die Deckendicke"
+  }
+ ]
 }

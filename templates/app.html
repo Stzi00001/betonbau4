@@ -557,6 +557,76 @@ mjx-container{font-size:105%!important}mjx-container[display="true"]{margin:0!im
 .z-fund ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
 .z-fund .fund{display:inline;margin:0 0 0 6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Lernspiele ---------- */
+.sp-info{margin:0 0 14px}
+.sp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sp-head h3{margin:4px 0 0;font-size:19px}
+.sp-ok{color:var(--good)!important}.sp-no{color:var(--bad)!important}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+@media (max-width:700px){.ab-grid{grid-template-columns:1fr}}
+.ab-pool{display:grid;gap:8px;margin-top:6px}
+.ab-list{margin:6px 0 0;padding-left:22px;display:grid;gap:8px}
+.ab-card{width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.4;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer}
+.ab-card:hover{border-color:var(--ink)}
+.ab-sel{border-left:4px solid var(--accent)}
+.ab-card.ok{border-color:var(--good);border-left:4px solid var(--good)}
+.ab-card.no{border-color:var(--bad);border-left:4px solid var(--bad)}
+.ab-soll{display:block;font-size:13px;color:var(--muted);margin:4px 0 0 4px}
+.pz-formel{font-size:22px;padding:22px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;text-align:center;margin-bottom:14px}
+.pz-tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.pz-tile{min-width:56px;min-height:48px;padding:6px 14px;font-size:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer}
+.pz-tile:hover{border-color:var(--ink)}
+.pz-tile.no{border-color:var(--bad)}
+.pz-tile.hint{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.shake{animation:sp-shake .35s}
+@keyframes sp-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ww-q{font-size:17px;margin:8px 0 0}
+.ww-opts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.ww-opts .btn{min-width:150px}
+.ww-res{margin-bottom:14px}
+.kw-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-bottom:14px;--kw:34px}
+@media (max-width:560px){.kw-wrap{--kw:27px}}
+.kw-grid{display:grid;gap:2px;max-width:100%;overflow-x:auto}
+.kw-grid i{width:var(--kw);height:var(--kw)}
+.kw-z{position:relative;width:var(--kw);height:var(--kw);display:block}
+.kw-z span{position:absolute;left:2px;top:0;font-size:9px;color:var(--muted);pointer-events:none}
+.kw-z input{width:100%;height:100%;box-sizing:border-box;border:1px solid var(--ink);background:var(--surface);color:var(--ink);text-align:center;font:600 16px var(--ui);text-transform:uppercase;padding:6px 0 0;border-radius:0}
+.kw-z input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.kw-z input.ok{background:color-mix(in srgb, var(--good) 22%, var(--surface))}
+.kw-z input.no{background:color-mix(in srgb, var(--bad) 22%, var(--surface))}
+.kw-z input.zeig{color:var(--muted)}
+.kw-hints{flex:1;min-width:260px;display:grid;gap:10px}
+.kw-hints h4{margin:0 0 4px}
+.kw-hin{margin:0;padding-left:26px;display:grid;gap:4px;font-size:14.5px}
+.bi-ruf{margin-bottom:12px}.bi-ruf p{font-size:17px;margin:6px 0 0}
+.bi-grid{display:grid;gap:8px;margin-bottom:14px}
+.bi-z{min-height:64px;padding:8px;font:600 14px var(--ui);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer;word-break:break-word;hyphens:auto}
+.bi-z.on{background:var(--good);border-color:var(--good);color:#fff}
+.du-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.du-wahl .panel{display:grid;gap:10px;align-content:start}
+.du-wahl h3{margin:0}.du-wahl p{margin:0}
+.du-namen{display:flex;gap:8px;flex-wrap:wrap}
+.du-namen input{flex:1;min-width:120px;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink)}
+.du-frage p{font-size:18px;margin:0}
+.du-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media (max-width:600px){.du-opts{grid-template-columns:1fr}}
+.du-opt{text-align:left;font:inherit;font-size:15px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);cursor:pointer}
+.du-opt b{color:var(--accent);margin-right:6px}
+.du-opt.ok{border-color:var(--good);background:color-mix(in srgb, var(--good) 18%, var(--surface))}
+.du-opt.no{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 18%, var(--surface))}
+.du-zeit{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.du-zeit i{display:block;height:100%;width:100%;background:var(--accent);transition:width .1s linear}
+.du-ueber{text-align:center;display:grid;gap:10px;justify-items:center}
+.du-code{font:700 26px var(--mono);letter-spacing:.08em}
+.du-end{display:grid;gap:10px}.du-end h3{margin:0;font-size:24px}
+.lt-heute{display:grid;gap:12px;margin-bottom:12px}
+.lt-zahlen{display:flex;gap:28px;flex-wrap:wrap}
+.lt-zahlen div{display:grid}.lt-zahlen b{font-size:30px;line-height:1.1}.lt-zahlen span{font-size:13px;color:var(--muted)}
+.lt-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.lt-bar i{display:block;height:100%}
+.lt-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.lt-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -596,19 +666,29 @@ const ICONS = {
   mindmap: '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="5"/><circle cx="7" cy="9" r="3"/><circle cx="37" cy="9" r="3"/><circle cx="7" cy="35" r="3"/><circle cx="37" cy="35" r="3"/><path d="M18 18L9.5 11M26 18l8.5-7M18 26l-8.5 7M26 26l8.5 7"/></svg>',
   formeln: '<svg viewBox="0 0 44 44"><path d="M10 9h24M10 35h24M28 9L16 22l12 13"/></svg>',
   uebung: '<svg viewBox="0 0 44 44"><path d="M8 36l3-10L29 8l7 7-18 18z"/><path d="M26 11l7 7M8 36l10-3"/><path d="M24 38h14"/></svg>',
+  ablauf: '<svg viewBox="0 0 44 44"><rect x="6" y="6" width="22" height="8" rx="1"/><rect x="12" y="18" width="22" height="8" rx="1"/><rect x="18" y="30" width="22" height="8" rx="1"/><path d="M9 14v8h3M15 26v8h3"/></svg>',
+  puzzle: '<svg viewBox="0 0 44 44"><path d="M8 8h11v4a3 3 0 1 0 6 0V8h11v11h-4a3 3 0 1 0 0 6h4v11H25v-4a3 3 0 1 0-6 0v4H8V25h4a3 3 0 1 0 0-6H8z"/></svg>',
+  wasware: '<svg viewBox="0 0 44 44"><path d="M6 34h32M10 30l8-10 7 5 10-14"/><path d="M30 11h5v5"/><circle cx="34" cy="34" r="0"/></svg>',
+  begriffe: '<svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32"/><path d="M6 17h32M6 28h32M17 6v32M28 6v32"/><path d="M8 8h7v7H8zM30 19h6v7h-6z" fill="currentColor" stroke="none"/></svg>',
+  duell: '<svg viewBox="0 0 44 44"><path d="M8 36L30 14M30 14l2-8 6 6-8 2M36 36L14 14M14 14l-2-8-6 6 8 2"/><path d="M11 30l3 3M33 30l-3 3"/></svg>',
   zuordnen: '<svg viewBox="0 0 44 44"><rect x="5" y="8" width="12" height="8" rx="1"/><rect x="5" y="28" width="12" height="8" rx="1"/><rect x="27" y="8" width="12" height="8" rx="1"/><rect x="27" y="28" width="12" height="8" rx="1"/><path d="M17 12l10 20M17 32l10-20"/></svg>'
 };
 
 function toolsFor(t){
   const list = [];
   if (t.quiz?.length) list.push({id:"quiz", name:"Wer wird Millionär?", desc:`${t.quiz.length} Fragen im Pool, 15 Stufen, 3 Joker`});
-  if (t.karten?.length) list.push({id:"karten", name:"Karteikarten", desc:`${t.karten.length} Karten mit Lernfächern`});
+  if (t.karten?.length) list.push({id:"karten", name:"Karteikarten", desc:`${t.karten.length} Karten mit Wiederholungsplan${(() => { const n = leitnerStand(t); return n.faellig ? ` · ${n.faellig} heute fällig` : ""; })()}`});
   if (t.aufgaben?.length) list.push({id:"uebung", name:"Übungsaufgaben", desc:`${t.aufgaben.length} Aufgaben mit Zufallswerten und Lösungsweg`});
   if (t.rechner) list.push({id:"rechner", name:"Bemessungstool", desc:"Rechner mit Rechengang als Tabelle"});
   if (t.buchbeispiele?.beispiele?.length) list.push({id:"buch", name:"Buchbeispiele", desc:"Rechenbeispiele aus Lehrbuch, Skript und Klausur – Schritt für Schritt, Werte ±10 % veränderbar"});
   if (t.mindmap) list.push({id:"mindmap", name:"Mindmap", desc:"Aufklappbare Themenübersicht"});
   if (t.formeln?.length) list.push({id:"formeln", name:"Formelsammlung", desc:`${t.formeln.length} Formeln mit Erläuterung`});
   if (t.paare?.length) list.push({id:"zuordnen", name:"Zuordnen", desc:`${t.paare.length} Begriffe zu Bedeutungen`});
+  if (ablaufListe(t).length) list.push({id:"ablauf", name:"Ablauf sortieren", desc:`${ablaufListe(t).length} Abläufe in die richtige Reihenfolge bringen`});
+  if (puzzleFormeln(t).length >= 3) list.push({id:"puzzle", name:"Formel-Puzzle", desc:`${puzzleFormeln(t).length} Formeln aus Bausteinen zusammensetzen`});
+  if (t.buchbeispiele?.beispiele?.length) list.push({id:"wasware", name:"Was wäre wenn?", desc:"Erst schätzen, dann rechnen: Wie reagiert das Ergebnis?"});
+  if ((t.begriffe || []).length >= 9) list.push({id:"begriffe", name:"Begriffe-Rätsel", desc:"Kreuzworträtsel und Bingo mit Fachbegriffen"});
+  if ((t.quiz || []).length >= DUELL_N) list.push({id:"duell", name:"Duell", desc:"Zu zweit: auf einem Gerät oder per Code auf zwei Geräten"});
   return list;
 }
 
@@ -626,7 +706,7 @@ function render(){
   if (!tool){ app.innerHTML = topicView(t); bindTopic(t); window.scrollTo(0,0); tex(app); return; }
   app.innerHTML = header(t, tool) + '<div id="tool"></div>';
   $("#back").onclick = () => go(t.id);
-  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen}[tool] || (()=>{}))(t, $("#tool"));
+  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen, ablauf:Ablauf, puzzle:Puzzle, wasware:Wasware, begriffe:Begriffe, duell:Duell}[tool] || (()=>{}))(t, $("#tool"));
   window.scrollTo(0,0); tex($("#app"));
 }
 
@@ -636,7 +716,7 @@ function home(){
       <span class="nr">${String(t.nr).padStart(2,"0")}</span>
       <h2>${esc(t.titel)}</h2>
       <p>${esc(t.untertitel)}</p>
-      <span class="row">${toolsFor(t).length ? `<span class="label">${toolsFor(t).length} Lernangebote</span>` : '<span class="label">Inhalte folgen</span>'}${t.status === "vorläufig" ? '<span class="chip warn">vorläufig</span>' : t.status === "teilweise" ? '<span class="chip warn">teilweise abgeglichen</span>' : ""}</span>
+      <span class="row">${toolsFor(t).length ? `<span class="label">${toolsFor(t).length} Lernangebote</span>` : '<span class="label">Inhalte folgen</span>'}${t.karten?.length && leitnerStand(t).faellig ? `<span class="chip">${leitnerStand(t).faellig} Karten heute fällig</span>` : ""}${t.status === "vorläufig" ? '<span class="chip warn">vorläufig</span>' : t.status === "teilweise" ? '<span class="chip warn">teilweise abgeglichen</span>' : ""}</span>
     </button>`).join("");
   return `
   <header class="top"><h1>Betonbau <span>4</span></h1>
@@ -765,52 +845,78 @@ function teilBind(el, t, key, cb){
 }
 const imTeil = (x, v) => v === "alle" || x.teil === v;
 
-/* ---------- Karteikarten (Leitner, 3 Fächer) ---------- */
+/* ---------- Karteikarten mit Wiederholungsplan (Leitner, 5 Fächer) ---------- */
+const LEITNER_TAGE = [0, 1, 2, 4, 7, 14];          /* nach „gewusst“: Fach b ist wieder fällig nach LEITNER_TAGE[b] Tagen */
+const NEU_PRO_TAG = 10;
+const heuteTag = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5); };
+function leitnerDaten(t){
+  const key = "leitner5-" + t.id;
+  let L = store.get(key, null);
+  if (!L){                                           /* Übernahme der alten 3 Fächer */
+    const alt = store.get("leitner2-" + t.id, {}), h = heuteTag(); L = {karten: {}, neuTag: h, neuHeute: 0};
+    Object.entries(alt).forEach(([id, b]) => L.karten[id] = {b, f: h});
+    store.set(key, L);
+  }
+  if (L.neuTag !== heuteTag()){ L.neuTag = heuteTag(); L.neuHeute = 0; }
+  return L;
+}
+function leitnerStand(t, L = leitnerDaten(t)){
+  const h = heuteTag(), faecher = [0, 0, 0, 0, 0, 0];
+  let faellig = 0, neu = 0;
+  t.karten.forEach(c => { const z = L.karten[c.v]; if (!z){ neu++; faecher[0]++; } else { faecher[z.b]++; if (z.f <= h) faellig++; } });
+  return {faellig, neu, neuHeute: Math.max(0, Math.min(neu, NEU_PRO_TAG - L.neuHeute)), faecher};
+}
 function Karten(t, el){
-  const key = "leitner2-" + t.id;
-  let box = store.get(key, {});
-  let teil = teilAktiv(t, t.karten, "karten");
-  let deck, pos;
-  const id = k => t.karten[k].v;
-  const boxOf = k => box[id(k)] || 1;
+  const key = "leitner5-" + t.id;
+  let L = leitnerDaten(t), teil = teilAktiv(t, t.karten, "karten"), deck = [], pos = 0, modus = "", richtig = 0;
   const pool = () => t.karten.map((_, k) => k).filter(k => imTeil(t.karten[k], teil));
-  function build(onlyOpen){
-    const idx = pool().filter(k => !onlyOpen || boxOf(k) < 3);
-    deck = shuffle(idx).sort((a, b) => boxOf(a) - boxOf(b)); pos = 0; draw();
+  const z = k => L.karten[t.karten[k].v];
+  function speichern(){ store.set(key, L); }
+  function uebersicht(){
+    const S = leitnerStand(t, L), h = heuteTag(), P = pool();
+    const fae = P.filter(k => z(k) && z(k).f <= h).length, neu = Math.min(P.filter(k => !z(k)).length, Math.max(0, NEU_PRO_TAG - L.neuHeute));
+    const n = Math.max(1, t.karten.length), farben = ["var(--line)", "var(--bad)", "#d08a00", "var(--accent)", "var(--link)", "var(--good)"];
+    const naechst = Object.values(L.karten).map(x => x.f).filter(f => f > h).sort((a, b) => a - b)[0];
+    el.innerHTML = `<div class="cards-wrap">${teilSeg(t, t.karten, "karten", teil)}
+      <div class="panel lt-heute"><span class="label">Heute</span>
+        <div class="lt-zahlen"><div><b>${fae}</b><span>fällig</span></div><div><b>${neu}</b><span>neu (max. ${NEU_PRO_TAG}/Tag)</span></div><div><b>${S.faecher[5]}</b><span>sicher (Fach 5)</span></div></div>
+        <div class="lt-bar">${S.faecher.map((c, b) => c ? `<i style="width:${c / n * 100}%;background:${farben[b]}" title="${b ? "Fach " + b : "neu"}: ${c}"></i>` : "").join("")}</div>
+        <div class="lt-leg">${S.faecher.map((c, b) => `<span><i style="background:${farben[b]}"></i>${b ? "Fach " + b : "neu"}: ${c}</span>`).join("")}</div>
+        ${!fae && !neu ? `<p class="note">Für heute ist alles erledigt.${naechst ? ` Nächste Wiederholung in ${naechst - h} Tag${naechst - h > 1 ? "en" : ""}.` : ""}</p>` : ""}
+      </div>
+      <div class="row"><button class="btn" id="lt-go" ${fae + neu ? "" : "disabled"}>Heute lernen (${fae + neu})</button><button class="btn ghost" id="lt-frei">Alle Karten frei üben</button><button class="btn ghost" id="lt-reset">Fortschritt zurücksetzen</button></div>
+      <p class="note">Gewusste Karten wandern ein Fach weiter und kommen erst nach 1, 2, 4, 7 bzw. 14 Tagen wieder. Nicht gewusste Karten gehen zurück in Fach 1 und kommen heute noch einmal.</p></div>`;
+    teilBind(el, t, "karten", v => { teil = v; uebersicht(); });
+    $("#lt-go").onclick = () => { modus = "plan"; const P2 = pool(); deck = [...shuffle(P2.filter(k => z(k) && z(k).f <= h)), ...shuffle(P2.filter(k => !z(k))).slice(0, neu)]; pos = 0; richtig = 0; karte(); };
+    $("#lt-frei").onclick = () => { modus = "frei"; deck = shuffle(pool()); pos = 0; richtig = 0; karte(); };
+    $("#lt-reset").onclick = () => { if (!confirm("Lernfortschritt dieses Themas zurücksetzen?")) return; pool().forEach(k => delete L.karten[t.karten[k].v]); speichern(); uebersicht(); };
   }
-  function counts(){ const c = [0,0,0]; pool().forEach(k => c[boxOf(k)-1]++); return c; }
-  function head(){
-    return teilSeg(t, t.karten, "karten", teil);
-  }
-  function bindHead(){ teilBind(el, t, "karten", v => { teil = v; build(false); }); }
-  function draw(){
-    const c = counts(), n = pool().length;
+  function karte(){
     if (pos >= deck.length){
-      el.innerHTML = `<div class="cards-wrap">${head()}<div class="note">Durchgang fertig. ${c[2]} von ${n} Karten sitzen (Fach 3).</div>
-        <div class="row"><button class="btn" id="open">Offene Karten wiederholen</button><button class="btn ghost" id="all">Alle Karten</button><button class="btn ghost" id="reset">Fächer zurücksetzen</button></div></div>`;
-      $("#open").onclick = () => build(true); $("#all").onclick = () => build(false);
-      $("#reset").onclick = () => { pool().forEach(k => delete box[id(k)]); store.set(key, box); build(false); };
-      bindHead(); return;
+      el.innerHTML = `<div class="cards-wrap"><div class="note">${modus === "plan" ? "Geschafft – alle fälligen Karten für heute sind durch." : "Durchgang fertig."} ${richtig} von ${deck.length} gewusst.</div>
+        <div class="row"><button class="btn" id="lt-ueb">Zur Übersicht</button></div></div>`;
+      $("#lt-ueb").onclick = uebersicht; return;
     }
-    const k = deck[pos], card = t.karten[k];
-    const quelle = (t.teile || []).find(x => x.id === card.teil)?.quelle;
-    el.innerHTML = `<div class="cards-wrap">${head()}
-      <div class="row" style="justify-content:space-between"><span class="label">Karte ${pos+1} / ${deck.length}</span><span class="label">Fach ${boxOf(k)}</span></div>
-      <div class="prog"><i style="width:${pos/deck.length*100}%"></i></div>
+    const k = deck[pos], card = t.karten[k], zz = z(k), quelle = (t.teile || []).find(x => x.id === card.teil)?.quelle;
+    el.innerHTML = `<div class="cards-wrap">
+      <div class="row" style="justify-content:space-between"><span class="label">${modus === "plan" ? "Heute" : "Frei üben"} · Karte ${pos + 1} / ${deck.length}</span><span class="label">${zz ? "Fach " + zz.b : "neu"}</span></div>
+      <div class="prog"><i style="width:${pos / deck.length * 100}%"></i></div>
       <div class="flip" id="flip" tabindex="0" role="button" aria-label="Karte umdrehen">
         <div class="flip-in">
           <div class="face"><span class="label">${quelle ? esc(quelle) : "Begriff"}</span><h3>${esc(card.v)}</h3><span class="label">Tippen zum Umdrehen</span></div>
           <div class="face back"><span class="label">${esc(card.v)}</span><p>${esc(card.r)}</p>${videoLinks(card)}${fundstelle(t, card) ? `<span class="label fund-k">${esc(fundstelle(t, card))}</span>` : ""}</div>
         </div></div>
-      <div class="row" style="justify-content:center"><button class="btn bad" id="no">Nochmal</button><button class="btn good" id="yes">Gewusst</button></div>
-      <div class="boxes"><span>Fach 1: ${c[0]}</span><span>Fach 2: ${c[1]}</span><span>Fach 3: ${c[2]}</span></div>
+      <div class="row" style="justify-content:center"><button class="btn bad" id="no">Nicht gewusst</button><button class="btn good" id="yes">Gewusst</button></div>
+      <div class="row" style="justify-content:center"><button class="linkbtn" id="lt-ueb">Zur Übersicht</button></div>
     </div>`;
-    tex(el); bindHead(); const f = $("#flip"); f.onclick = () => f.classList.toggle("on");
+    tex(el); const f = $("#flip"); f.onclick = () => f.classList.toggle("on");
     f.onkeydown = e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); f.classList.toggle("on"); } };
-    $("#yes").onclick = () => { box[id(k)] = Math.min(3, boxOf(k) + 1); store.set(key, box); pos++; draw(); };
-    $("#no").onclick = () => { box[id(k)] = 1; store.set(key, box); pos++; draw(); };
+    const h = heuteTag();
+    $("#yes").onclick = () => { if (!zz) L.neuHeute++; const b = Math.min(5, (zz?.b || 0) + 1); L.karten[card.v] = {b, f: h + LEITNER_TAGE[b]}; richtig++; speichern(); pos++; karte(); };
+    $("#no").onclick = () => { if (!zz) L.neuHeute++; L.karten[card.v] = {b: 1, f: h}; speichern(); if (modus === "plan") deck.push(k); pos++; karte(); };
+    $("#lt-ueb").onclick = uebersicht;
   }
-  build(false);
+  uebersicht();
 }
 
 /* ---------- Mindmap ---------- */
@@ -889,6 +995,7 @@ function Zuordnen(t, el){
 
 /*__RECHNER_JS__*/
 /*__BUCH_JS__*/
+/*__SPIELE_JS__*/
 /*__SYSTEM_JS__*/
 
 /*__EDITOR_JS__*/
