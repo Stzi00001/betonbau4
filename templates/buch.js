@@ -63,6 +63,15 @@ const BUCHFN = {
     }
   },
   /* steilerer Druckstrebenwinkel in Stufen von 0,2 (wie im Buch), bis die lineare Interaktion erfüllt ist */
+  /* Sektorenmethode: Flächen der 16 Sektoren (je Quadrant 4 × 22,5°) einer rechteckigen Lasteinzugsfläche um die Stütze;
+     links/rechts xl, xr und oben/unten yo, yu (Abstände der Lastscheiden von der Stützenmitte). Reihenfolge je Quadrant ab der x-Achse. */
+  sektoren(xl, xr, yo, yu){
+    const bis = (ax, by, t) => { if (t >= Math.PI / 2 - 1e-12) return ax * by; const q = Math.tan(t); return ax * q <= by ? ax * ax * q / 2 : ax * by - by * by / (2 * q); };
+    const out = [];
+    for (const [ax, by] of [[xr, yo], [xl, yo], [xl, yu], [xr, yu]])
+      for (let i = 0; i < 4; i++) out.push(bis(ax, by, (i + 1) * Math.PI / 8) - bis(ax, by, i * Math.PI / 8));
+    return out;
+  },
   cotStufe(summe, nfcd){
     for (const c of [1.8, 1.6, 1.4, 1.2, 1.0]) if (summe / (nfcd / (c + 1 / c)) <= 1) return c;
     return 1.0;
@@ -79,7 +88,7 @@ function Buch(t, el){
     el.innerHTML = `<p class="note">Rechenbeispiele aus ${quellen.map(esc).join(" und ")}. Die Ausgangswerte lassen sich um ±10 % verändern; System, Rechenweg und Ergebnisse rechnen mit.</p>
     <div class="bb-wahl">${BB.beispiele.map((b, k) => `
       <button class="bb-karte" type="button" data-k="${k}">
-        <svg viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE})[b.system] || ICON_TRAEGER}</svg>
+        <svg viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ})[b.system] || ICON_TRAEGER}</svg>
         <span class="label">${esc((b.quelle || BB.quelle).split(":")[0])} · ${esc(b.abschnitt)}</span>
         <h3>${esc(b.titel)}</h3>
         <p>${esc(b.untertitel)} · ${b.schritte.length} Schritte</p>
@@ -101,7 +110,7 @@ function Buch(t, el){
     el.innerHTML = `
     <div class="bb-top"><button class="back" id="bb-zur" type="button">← Beispiel wählen</button>
       <div class="seg qkarten bb-tabs" id="bb-sel">${BB.beispiele.map((b, i) => `<button type="button" data-k="${i}" class="${i === wahl ? "on" : ""}" title="${esc(b.untertitel)}">
-        <svg class="qsym" viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE})[b.system] || ICON_TRAEGER}</svg>
+        <svg class="qsym" viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ})[b.system] || ICON_TRAEGER}</svg>
         <span class="qt">${esc(b.titel).replace(/(Plattenbalken|Torsions|Hohlkasten)(?=\p{Ll})/gu, "$1&shy;")}</span><span class="qq">${esc((b.quelle || BB.quelle).split(":")[0])}</span></button>`).join("")}</div></div>
     <div class="bb-head"><span class="label">${esc(B.quelle || BB.quelle)} · ${esc(B.abschnitt)}</span><h3>${esc(B.untertitel)}</h3><p>${B.aufgabe}</p>
       <details class="bb-quellen" id="bb-quellen"><summary>Quelle und eigene Unterlagen <span class="bb-qn" id="bb-qn"></span></summary>
@@ -212,7 +221,7 @@ function Buch(t, el){
       const {ctx} = ctxNeu();
       $("#bb-sg").innerHTML = svgSchnitt(B, ctx).replace(/bb-(pf|pk|ms|hatch)/g, "sg-$1");
       if (v3) v3.update(ctx);
-      $("#bb-svg").innerHTML = (({kern: svgKern, balken: svgBalken, kragarm: svgKragarm, kreuz: svgKreuz, bruecke: svgBruecke, flachdecke: svgFlachdecke})[B.system] || svgTraeger)(ctx, id => { const e = B.eingaben.find(x => x.id === id); return !!e && (typeof e.wert === "string" ? p[id] !== e.wert : Math.abs(p[id] / e.wert - 1) > 0.0005); });
+      $("#bb-svg").innerHTML = (({kern: svgKern, balken: svgBalken, kragarm: svgKragarm, kreuz: svgKreuz, bruecke: svgBruecke, flachdecke: svgFlachdecke, durchstanzen: svgDurchstanzen})[B.system] || svgTraeger)(ctx, id => { const e = B.eingaben.find(x => x.id === id); return !!e && (typeof e.wert === "string" ? p[id] !== e.wert : Math.abs(p[id] / e.wert - 1) > 0.0005); });
     }
     function rechnen(){
       const {ctx, digits} = ctxNeu(); ctxJetzt = ctx; richtig.clear(); versucht.clear();
@@ -392,6 +401,7 @@ const ICON_KRAGARM = '<path d="M14 10v60" stroke-width="2"/><path d="M8 14l6-4M8
 const ICON_KREUZ = '<path d="M14 10v44" stroke-width="2"/><path d="M8 14l6-4M8 24l6-4M8 34l6-4M8 44l6-4M8 54l6-4"/><path d="M14 24L96 70" stroke-width="4"/><path d="M40 52h72" stroke-width="4"/><path d="M42 30v18M37 40l5 9 5-9M96 50v16M91 58l5 9 5-9"/>';
 const ICON_BRUECKE = '<path d="M6 22h108" stroke-width="4"/><path d="M24 24l4 26h14l4-26M74 24l4 26h14l4-26"/><path d="M20 66h80M28 60l-4 6h8zM60 60l-4 6h8zM92 60l-4 6h8z"/>';
 const ICON_FLACHDECKE = '<rect x="10" y="12" width="100" height="56" stroke-width="3"/><path d="M35 12v56M60 12v56M85 12v56M10 31h100M10 50h100" stroke-dasharray="3 3"/><path d="M33 29h4v4h-4zM58 29h4v4h-4zM83 29h4v4h-4zM33 48h4v4h-4zM58 48h4v4h-4zM83 48h4v4h-4z" fill="currentColor"/>';
+const ICON_DURCHSTANZ = '<path d="M8 30h104v12H8z" stroke-width="2.5"/><path d="M52 42v32M68 42v32" stroke-width="3"/><path d="M52 42L30 30M68 42L90 30" stroke-dasharray="4 3"/><path d="M60 64v-14M55 56l5-6 5 6"/>';
 const ICON_KERN = '<path d="M30 74h40M50 74V10" stroke-width="4"/><path d="M14 22h30M38 18l6 4-6 4M14 46h30M38 42l6 4-6 4"/><rect x="78" y="22" width="34" height="34"/><rect x="85" y="29" width="20" height="20"/>';
 
 function bbTxt(x, y, haupt, index, wert, cls = "", anchor = "start"){
@@ -886,6 +896,132 @@ function fd3dHtml(){
     <figcaption class="bb-fest">Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen, Zeiger auf die Fläche für den Wert. Stützmomente (rot) nach oben, Feldmomente (blau) nach unten; beim Überlagern zeigt die Farbe die Richtung (blau: m_xx, gelb: m_yy); Verlauf je Feld schematisch als Parabel zwischen den Stützmomenten, quer verteilt auf Gurt- und Feldstreifen.</figcaption></figure>`;
 }
 
+/* Durchstanzen (Finckh 7.5, sinngemäß): Lasteinzugsfläche mit 16 Sektoren, Rundschnitt und Ausmitte; Schnitt durch Stütze und Platte */
+function svgDurchstanzen(c, chg){
+  const k = id => chg(id) ? "chg" : "";
+  const A = BUCHFN.sektoren(c.xl, c.xr, c.yo, c.yu), Amax = Math.max(...A);
+  let s = BB_DEFS;
+  /* Grundriss */
+  const sk = Math.min(360 / c.Lx, 250 / c.Ly), ox = 50 + c.xl * sk, oy = 58 + c.yo * sk;
+  const P = (x, y) => [ox + x * sk, oy - y * sk];                   /* x nach rechts, y nach oben (Achse A oben) */
+  s += bbU(24, 24, "Lasteinzugsfläche S-B-2");
+  const ecken = [[c.xr, 0], [c.xr, c.yo], [0, c.yo], [-c.xl, c.yo], [-c.xl, 0], [-c.xl, -c.yu], [0, -c.yu], [c.xr, -c.yu]];
+  /* Sektoren: Strahlen unter k·22,5° bis zum Rand der Fläche */
+  const strahl = t => { const dx = Math.cos(t), dy = Math.sin(t), wx = dx > 0 ? c.xr : c.xl, wy = dy > 0 ? c.yo : c.yu;
+    const f = Math.min(Math.abs(dx) > 1e-9 ? wx / Math.abs(dx) : 1e9, Math.abs(dy) > 1e-9 ? wy / Math.abs(dy) : 1e9); return [dx * f, dy * f]; };
+  const ord = [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11, 15, 14, 13, 12];   /* Sektor i (gegen den Uhrzeigersinn ab +x) → Index in A */
+  for (let i = 0; i < 16; i++){
+    const t1 = i * Math.PI / 8, t2 = (i + 1) * Math.PI / 8, p1 = strahl(t1), p2 = strahl(t2);
+    const pts = [[0, 0], p1];
+    ecken.forEach(e => { const w = Math.atan2(e[1], e[0]); const ww = w < 0 ? w + 2 * Math.PI : w; if (ww > t1 + 1e-9 && ww < t2 - 1e-9) pts.push(e); });
+    pts.push(p2);
+    const Ai = A[ord[i]], an = Ai / Amax, max = Math.abs(Ai - Amax) < 1e-9;
+    s += `<polygon points="${pts.map(q => P(...q).map(v => v.toFixed(1)).join(",")).join(" ")}" class="sg ${max ? "neg" : "pos"}" opacity="${(0.25 + 0.6 * an).toFixed(2)}"/>`;
+    const tm = (t1 + t2) / 2, pm = strahl(tm), [lx, ly] = P(pm[0] * 0.62, pm[1] * 0.62);
+    s += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" class="dl" style="font-size:10.5px${max ? ";font-weight:700" : ""}">${fmt(Ai, 2)}</text>`;
+  }
+  const [rx0, ry0] = P(-c.xl, c.yo);
+  s += `<rect x="${rx0}" y="${ry0}" width="${c.Lx * sk}" height="${c.Ly * sk}" fill="none" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="7 4"/>`;
+  s += `<text x="${rx0 + 4}" y="${ry0 - 6}" class="dl" fill="var(--bad)">Lastscheide V = 0</text>`;
+  /* Rundschnitt u1 und Stütze */
+  const r2 = 2 * c.d, [ux, uy] = P(-c.a / 2 - r2, c.b / 2 + r2);
+  s += `<rect x="${ux}" y="${uy}" width="${(c.a + 2 * r2) * sk}" height="${(c.b + 2 * r2) * sk}" rx="${r2 * sk}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+  const [sx, sy] = P(-c.a / 2, c.b / 2);
+  s += `<rect x="${sx}" y="${sy}" width="${c.a * sk}" height="${c.b * sk}" fill="currentColor" class="${k("a") || k("b")}"/>`;
+  const [ulx, uly] = P(c.a / 2 + r2 * 0.7, c.b / 2 + r2 * 0.7);
+  s += `<text x="${ulx + 4}" y="${uly - 4}" class="lbl2" fill="var(--accent)">u<tspan class="ix" dy="4">1</tspan></text>`;
+  /* Ausmitte zum Schwerpunkt */
+  const gx = (c.xr - c.xl) / 2, gy = (c.yo - c.yu) / 2, [cx0, cy0] = P(0, 0), [gx1, gy1] = P(gx, gy);
+  s += `<line class="dim" x1="${cx0}" y1="${cy0}" x2="${gx1}" y2="${gy1}" stroke-width="1.6" marker-end="url(#bb-pf)"/>`;
+  s += `<circle cx="${gx1}" cy="${gy1}" r="4" fill="var(--good)"/><text x="${gx1 - 7}" y="${gy1 + 4}" text-anchor="end" class="lbl2" fill="var(--good)" style="font-weight:700">S</text>`;
+  /* Maßketten */
+  const [bx0, by0] = P(-c.xl, -c.yu), [bx1] = P(0, 0), [bx2] = P(c.xr, 0);
+  s += bbKette([bx0, bx1, bx2], by0 + 20, [fmt(c.xl, 3), fmt(c.xr, 3)], true, [k("lx"), k("lx")]);
+  const [, yy0] = P(0, c.yo), [, yy1] = P(0, 0), [, yy2] = P(0, -c.yu), [rx1] = P(c.xr, 0);
+  s += bbKette([yy0, yy1, yy2], rx1 + 20, [fmt(c.yo, 2), fmt(c.yu, 2)], false, [k("ly"), k("ly")]);
+
+  /* Schnitt durch Stütze und Platte */
+  const x0 = 500, w = 200, sc = Math.min(110 / (c.a / 2 + 2.6 * c.d), 300), yP = 110, hh = c.h * sc, cxs = x0 + w / 2;
+  s += bbU(704, 24, "Schnitt", "end");
+  s += `<rect class="conc" x="${x0}" y="${yP}" width="${w}" height="${hh}"/><rect class="hatchd" x="${x0}" y="${yP}" width="${w}" height="${hh}"/>`;
+  const aw = c.a * sc;
+  s += `<rect class="conc" x="${cxs - aw / 2}" y="${yP + hh - 1}" width="${aw}" height="70"/><rect class="hatchd" x="${cxs - aw / 2}" y="${yP + hh - 1}" width="${aw}" height="70"/>`;
+  const dd = c.d * sc, yS = yP + hh - dd / 2;                         /* Rundschnitt auf halber Nutzhöhe, 2d vom Stützenrand */
+  for (const sg of [-1, 1]){
+    const xe = cxs + sg * aw / 2, xr = xe + sg * 2 * dd;
+    s += `<line x1="${xe}" y1="${yP + hh}" x2="${xe + sg * 2 * dd * 1.0}" y2="${yP + hh - dd}" stroke="var(--bad)" stroke-width="1.6" stroke-dasharray="6 3"/>`;
+    s += `<circle cx="${xr}" cy="${yS}" r="4" fill="var(--accent)"/>`;
+  }
+  s += `<line x1="${x0 + 6}" y1="${yP + hh - dd}" x2="${x0 + w - 6}" y2="${yP + hh - dd}" stroke="var(--link)" stroke-width="2"/>`;
+  s += bbKette([cxs + aw / 2, cxs + aw / 2 + 2 * dd], yP - 14, ["2d"], true);
+  s += bbKette([yP + hh - dd, yP + hh], x0 + w + 14, [bbCm(c.d)], false);
+  s += bbKette([cxs - aw / 2, cxs + aw / 2], yP + hh + 86, [bbCm(c.a)], true, [k("a")]);
+  s += `<text x="${x0}" y="${yP + hh + 120}" class="dl">Rundschnitt u<tspan class="ix" dy="3">1</tspan><tspan dy="-3"> in 2d (gelb)</tspan></text>`;
+
+  /* Vorgaben */
+  s += `<g transform="translate(0 360)">`;
+  const t = (y, txt, cls = "") => `<text x="24" y="${y}" class="in2 ${cls}">${txt}</text>`;
+  s += t(20, `${esc(c.beton)}, ${esc(c.xk)} · h = ${fmt(c.h * 100, 0)} cm`, k("beton") || k("xk") || k("h"));
+  s += t(44, `Stütze a/b = ${fmt(c.a * 100, 0)}/${fmt(c.b * 100, 0)} cm`, k("a") || k("b"));
+  s += t(68, `Raster l<tspan class="ix" dy="4">x</tspan><tspan dy="-4"> = ${fmt(c.lx, 2)} m, l</tspan><tspan class="ix" dy="4">y</tspan><tspan dy="-4"> = ${fmt(c.ly, 2)} m</tspan>`, k("lx") || k("ly"));
+  s += t(92, `g<tspan class="ix" dy="4">k2</tspan><tspan dy="-4"> = ${fmt(c.gk2, 2)}, q</tspan><tspan class="ix" dy="4">k</tspan><tspan dy="-4"> = ${fmt(c.qk, 2)} kN/m²</tspan>`, k("gk2") || k("qk"));
+  s += t(116, `a<tspan class="ix" dy="4">s</tspan><tspan dy="-4"> = ${fmt(c.asl, 1)} cm²/m (oben, kreuzweise)</tspan>`, k("asl"));
+  s += `<text x="400" y="20" class="in2 gr">e<tspan class="ix" dy="4">d</tspan><tspan dy="-4"> = ${fmt(c.ed, 2)} kN/m²</tspan></text>
+    <text x="400" y="44" class="in2 gr">V<tspan class="ix" dy="4">Ed</tspan><tspan dy="-4"> = ${fmt(c.VEd, 0)} kN</tspan></text>
+    <text x="400" y="68" class="in2 gr">u<tspan class="ix" dy="4">1</tspan><tspan dy="-4"> = ${fmt(c.u1, 2)} m, d = ${fmt(c.dcm, 1)} cm</tspan></text>
+    <text x="400" y="92" class="in2 gr">β = ${fmt(c.beta, 3)} · v<tspan class="ix" dy="4">Ed</tspan><tspan dy="-4"> = ${fmt(c.vEd, 3)} MN/m²</tspan></text>
+    <text x="400" y="116" class="in2 ${c.vEd <= c.vRc ? "gr" : ""}" ${c.vEd <= c.vRc ? "" : 'fill="var(--bad)"'}>v<tspan class="ix" dy="4">Rd,c</tspan><tspan dy="-4"> = ${fmt(c.vRc, 3)} MN/m² ${c.vEd <= c.vRc ? "✓" : "✗"}</tspan></text>`;
+  s += `<text x="24" y="160" class="dl">Sektorflächen A<tspan class="ix" dy="3">i</tspan><tspan dy="-3"> in m², größte rot · gelb: Rundschnitt u</tspan><tspan class="ix" dy="3">1</tspan></text><text x="24" y="180" class="dl">S: Schwerpunkt der Lasteinzugsfläche, Pfeil = Ausmitte e</text>`;
+  return s + `</g>`;
+}
+/* Abb. 2: bezogene Sektorbeanspruchung und Vergleich der β-Verfahren */
+function dsSchnitt(c){
+  const A = BUCHFN.sektoren(c.xl, c.xr, c.yo, c.yu), ALE = c.Lx * c.Ly, r = A.map(x => 16 * x / ALE), mx = Math.max(...r, c.beta, 1.2);
+  let s = `<text x="14" y="20" class="ttl-u">Sektoren: v<tspan class="ix" dy="3">Ed,i</tspan><tspan dy="-3"> / v</tspan><tspan class="ix" dy="3">Ed,m</tspan></text>`;
+  const x0 = 30, y0 = 180, H = 140, bw = 22, hz = v => v / mx * H;
+  r.forEach((v, i) => { const max = Math.abs(v - Math.max(...r)) < 1e-9;
+    s += `<rect class="sg ${max ? "neg" : "pos"}" x="${x0 + i * (bw + 3)}" y="${y0 - hz(v)}" width="${bw}" height="${hz(v)}"/>`;
+    if (max) s += `<text x="${x0 + i * (bw + 3) + bw / 2}" y="${y0 - hz(v) - 4}" text-anchor="middle" class="sgv neg">${fmt(v, 2)}</text>`;
+    if (i % 4 === 0) s += `<text x="${x0 + i * (bw + 3) + 2 * bw}" y="${y0 + 16}" text-anchor="middle" class="dl">Q${i / 4 + 1}</text>`; });
+  s += `<line class="bb-gnd" x1="${x0 - 4}" y1="${y0}" x2="${x0 + 16 * (bw + 3)}" y2="${y0}"/>`;
+  s += `<line class="dim" x1="${x0 - 4}" y1="${y0 - hz(1)}" x2="${x0 + 16 * (bw + 3)}" y2="${y0 - hz(1)}" stroke-dasharray="4 3"/><text x="${x0 + 16 * (bw + 3) + 4}" y="${y0 - hz(1) + 4}" class="dl">1,0</text>`;
+  /* β-Vergleich */
+  const x2 = 490;
+  s += `<text x="${x2}" y="20" class="ttl-u">Lasterhöhungsfaktor β</text>`;
+  const kOk = c.v >= 0.8 - 1e-9 && c.v <= 1.25 + 1e-9;
+  [["konstant", 1.1, kOk], ["Sektoren", c.bS, true], ["genauer", c.beta, true]].forEach(([n, v, ok], i) => {
+    const x = x2 + 10 + i * 70;
+    s += `<rect class="sg ${i === 2 ? "neg" : "pos"}" x="${x}" y="${y0 - hz(v)}" width="44" height="${hz(v)}" ${ok ? "" : 'opacity="0.3"'}/>`
+      + `<text x="${x + 22}" y="${y0 - hz(v) - 5}" text-anchor="middle" class="sgv ${i === 2 ? "neg" : "pos"}">${fmt(v, 2)}${ok ? "" : " ✗"}</text>`
+      + `<text x="${x + 22}" y="${y0 + 16}" text-anchor="middle" class="dl">${n}</text>`;
+  });
+  s += `<line class="bb-gnd" x1="${x2}" y1="${y0}" x2="${x2 + 214}" y2="${y0}"/>`;
+  return s;
+}
+/* Bewehrungsskizze: Schnitt über der Stütze mit oberer Bewehrung und Kollapsbewehrung */
+function bewDurchstanz(c){
+  const breite = c.a + 6 * c.d, L = breite + 1.0, sk = 560 / L, x0 = 360 - L * sk / 2, y0 = 70, hh = c.h * sk, cx = 360;
+  let s = BB_DEFS;
+  s += `<rect class="conc" x="${x0}" y="${y0}" width="${L * sk}" height="${hh}"/><rect class="hatchd" x="${x0}" y="${y0}" width="${L * sk}" height="${hh}"/>`;
+  s += `<rect class="conc" x="${cx - c.a * sk / 2}" y="${y0 + hh - 1}" width="${c.a * sk}" height="120"/><rect class="hatchd" x="${cx - c.a * sk / 2}" y="${y0 + hh - 1}" width="${c.a * sk}" height="120"/>`;
+  const cs = c.cnom / 1000 * sk, r = Math.max(2.6, 0.008 * sk), sp = (c.sG || 10) / 100 * sk;
+  /* obere Lage: Stäbe im Schnitt (Punkte) und durchlaufender Stab */
+  const yo = y0 + cs + r, yo2 = yo + 2 * r + 1;
+  s += `<line x1="${x0 + 6}" y1="${yo}" x2="${x0 + L * sk - 6}" y2="${yo}" stroke="var(--bad)" stroke-width="${2 * r * 0.8}"/>`;
+  for (let x = cx - breite * sk / 2; x <= cx + breite * sk / 2 + 1e-6; x += sp) s += `<circle cx="${x}" cy="${yo2}" r="${r}" fill="var(--bad)"/>`;
+  s += `<text x="${cx}" y="${y0 - 34}" text-anchor="middle" class="lbl2" fill="var(--bad)">oben Ø16/${fmt(c.sG || 10, 1)} kreuzweise (${fmt(c.asG, 1)} cm²/m)</text>`;
+  s += bbKette([cx - breite * sk / 2, cx + breite * sk / 2], y0 - 14, [`b = a + 6d = ${fmt(breite * 100, 0)} cm`], true);
+  /* Kollapsbewehrung unten durch die Stütze */
+  const yu = y0 + hh - cs - r;
+  s += `<line x1="${cx - (c.a / 2 + 2.2 * c.d) * sk}" y1="${yu}" x2="${cx + (c.a / 2 + 2.2 * c.d) * sk}" y2="${yu}" stroke="var(--link)" stroke-width="${2 * r * 0.8}"/>`;
+  s += `<text x="${cx + c.a * sk / 2 + 14}" y="${y0 + hh + 30}" class="lbl2" fill="var(--link)">unten: Kollapsbewehrung ${c.nK} Ø16 je Richtung durch die Stütze</text>`;
+  /* Bruchkegel */
+  for (const sg of [-1, 1]){ const xe = cx + sg * c.a * sk / 2;
+    s += `<line x1="${xe}" y1="${y0 + hh}" x2="${xe + sg * 2 * c.d * sk}" y2="${y0 + hh - c.d * sk}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 3"/>`; }
+  s += bbKette([y0, y0 + hh], x0 - 12, [bbCm(c.h)], false);
+  return {svg: s, cap: `Schnitt über der Innenstütze S-B-2 – obere Lage und Kollapsbewehrung`};
+}
+
 /* Plattenbalkenbrücke (DBV Beispiel 13, sinngemäß): Regelquerschnitt, Ersatzhohlkasten des Stegs, Vorgaben, Längssystem */
 function svgBruecke(c, chg){
   const k = id => chg(id) ? "chg" : "";
@@ -963,6 +1099,7 @@ function bewehrung(B, c){
   }[B.system];
   if (B.system === "kern") return bewKern(c);
   if (B.system === "bruecke") return bewSteg(c);
+  if (B.system === "durchstanzen") return bewDurchstanz(c);
   return spec ? bewRechteck(spec()) : {svg: "", cap: ""};
 }
 function bewBeschr(x, y, tx, ty, t){
@@ -1135,6 +1272,7 @@ function svgTraeger(c, chg){
 function svgSchnitt(B, c){
   let s = BB_DEFS;
   if (B.system === "flachdecke") return s + fdStreifen(c);
+  if (B.system === "durchstanzen") return s + dsSchnitt(c);
   if (B.system === "bruecke"){
     /* 1 Schubfluss im Ersatzhohlkasten, 2 Wandschubkräfte, 3 Interaktionsdiagramm */
     const tef = c.tef, bo = c.bo, bu = c.bu, h = c.h;

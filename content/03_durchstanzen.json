@@ -1,8 +1,3024 @@
 {
-  "id": "durchstanzen",
-  "nr": 3,
-  "titel": "Durchstanznachweise",
-  "untertitel": "Durchstanzen bei Flachdecken und Fundamenten nach DIN EN 1992-1-1, Abschnitt 6.4",
-  "status": "leer",
-  "statusText": "Die Lernangebote zu diesem Thema werden aus dem Vorlesungsskript erstellt."
+ "id": "durchstanzen",
+ "nr": 3,
+ "titel": "Durchstanznachweise",
+ "untertitel": "Durchstanzen bei Flachdecken und Fundamenten nach DIN EN 1992-1-1, Abschnitt 6.4",
+ "status": "teilweise",
+ "statusText": "Skript Teil 1 und 2 sind eingearbeitet – Folien wie im Skript. Weitere Teile folgen.",
+ "teile": [
+  {
+   "id": "1",
+   "titel": "Teil 1 · Grundlagen und kritischer Rundschnitt",
+   "quelle": "Skript Durchstanzen Teil 1"
+  },
+  {
+   "id": "2",
+   "titel": "Teil 2 · Einwirkung und Lasterhöhungsfaktor β",
+   "quelle": "Skript Durchstanzen Teil 2"
+  }
+ ],
+ "karten": [
+  {
+   "v": "Warum ist Durchstanzen bei Flachdecken wichtig?",
+   "r": "Die Deckenlasten gehen direkt in die Stützen. Im Stützenbereich treffen große Querkräfte und große Biegemomente zusammen – Durchstanzen ist dort ein Sonderfall des Querkraftversagens von Platten.",
+   "folie": "2",
+   "teil": "1"
+  },
+  {
+   "v": "Wo ist Durchstanzen besonders kritisch?",
+   "r": "Bei punktförmig gestützten Platten (Flachdecken, Fundamente) und bei konzentrierten Lasteinleitungen an Wandenden und Wandecken.",
+   "folie": "2",
+   "teil": "1"
+  },
+  {
+   "v": "Querkraftversagen vs. Durchstanzversagen",
+   "r": "Querkraftversagen: Bruch entlang einer Linie quer über die Platte, typisch bei einachsig gespannten Platten. Durchstanzversagen: lokaler Bruch rund um die Stütze – die Stütze stanzt einen Kegel aus der Platte.",
+   "folie": "3",
+   "teil": "1"
+  },
+  {
+   "v": "Kennzeichen des Durchstanzversagens",
+   "r": "Kegelförmiger Ausbruchkörper um die Stütze, Neigung des Bruchkegels etwa 30° bis 35°. Das Versagen ist spröde und kündigt sich kaum an; die Schädigung kann benachbarte Bereiche mitreißen.",
+   "folie": "4",
+   "teil": "1"
+  },
+  {
+   "v": "Pipers Row Car Park (1997)",
+   "r": "Parkhaus in Wolverhampton (Baujahr 1965), Flachdecken 23 cm dick. Die oberste Decke versagte an einer Innenstütze, danach an acht weiteren Stützen. Ursachen: Mängel in Planung und Ausführung sowie vorhandene Schäden.",
+   "folie": "5–6",
+   "teil": "1"
+  },
+  {
+   "v": "Sampoong (1995) und Gretzenbach (2004)",
+   "r": "Sampoong, Seoul: Einsturz eines Kaufhauses nach Durchstanzen – zu wenig Bewehrung und nachträgliche Umbauten. Tiefgarage Gretzenbach: Einsturz bei Löscharbeiten; u. a. zu hohe Erdüberdeckung, zu hoch betonierte Stütze und Mängel im Durchstanznachweis.",
+   "folie": "7",
+   "teil": "1"
+  },
+  {
+   "v": "Rissentwicklung bis zum Durchstanzen",
+   "r": "1. Biegerisse in der Platte. 2. Daraus schräge Schubrisse Richtung Stütze. 3. Die Rissspitzen laufen zum Stützenanschnitt. 4. Die Restdruckzone wird durch Druck und Schub beansprucht. 5. Ein kegelstumpfförmiger Körper löst sich.",
+   "folie": "9",
+   "teil": "1"
+  },
+  {
+   "v": "Rissbild bei Gebrauchslast und kurz vor Bruch",
+   "r": "Bei Gebrauchslast überwiegen radiale Risse, die von der Stütze ausgehen. Kurz vor dem Bruch kommen ringförmige (tangentiale) Risse hinzu – sie markieren den späteren Durchstanzkegel.",
+   "folie": "10",
+   "teil": "1"
+  },
+  {
+   "v": "Kraftübertragung im Stützenbereich",
+   "r": "Radiale Momente erzeugen an der Unterseite zur Stütze gerichtete Druckkräfte, tangentiale Momente umlaufende Druckkräfte (Druckring). Die Biegezugbewehrung nimmt die Zugkräfte auf. Über die geöffneten Risse geht wenig Schub – der Großteil der Querkraft läuft über die Druckzone in die Stütze.",
+   "folie": "11",
+   "teil": "1"
+  },
+  {
+   "v": "Ungleichmäßige Beanspruchung",
+   "r": "Rotationssymmetrische Beanspruchung ist nur ein Idealfall. Stützengeometrie, Bewehrung und Belastung führen zu örtlich höherer Beanspruchung am Rundschnitt – erfasst über einen Lasterhöhungsfaktor $\\beta$.",
+   "folie": "13",
+   "teil": "1"
+  },
+  {
+   "v": "Ablauf des Durchstanznachweises",
+   "r": "1. Kritischer Rundschnitt $u_1$. 2. Einwirkung $v_{Ed}$ am Rundschnitt. 3. Widerstand ohne Durchstanzbewehrung $v_{Rd,ct}$. 4. Vergleich: erfüllt → fertig; sonst Längsbewehrung bzw. Abmessungen anpassen oder Durchstanzbewehrung bemessen.",
+   "folie": "14",
+   "teil": "1"
+  },
+  {
+   "v": "Grundprinzip des Nachweises",
+   "r": "Die Bemessungsquerkraft wird auf die Fläche „Rundschnittumfang mal Nutzhöhe“ bezogen und mit einem versuchsgestützten Widerstand verglichen: $v_{Ed} \\le v_{Rd,ct}$. Der Rundschnitt selbst hat keine physikalische Bedeutung.",
+   "folie": "15",
+   "teil": "1"
+  },
+  {
+   "v": "Maßgebende Nutzhöhe",
+   "r": "Maßgebend ist die Nutzhöhe, die den Hebelarm im kritischen Riss beschreibt – bei einer normalen Ortbetonstütze die Nutzhöhe am Stützenanschnitt. Einbindende Stahlstützen, Arbeitsfugen oder Stützenkopfverstärkungen können sie verändern.",
+   "folie": "16",
+   "teil": "1"
+  },
+  {
+   "v": "Lage des kritischen Rundschnitts",
+   "r": "Im Abstand $2d$ vom Rand der Lasteinleitungsfläche; $d = (d_x + d_y)/2$ ist der Mittelwert der Nutzhöhen beider Bewehrungsrichtungen. Bei Vouten können weitere Nachweisschnitte nötig sein.",
+   "folie": "17",
+   "teil": "1"
+  },
+  {
+   "v": "Rundschnitt an Innenstützen",
+   "r": "Rundstütze: Kreis mit Radius $D/2 + 2d$. Rechteckstütze: Stützenumfang plus abgerundete Ecken mit Radius $2d$. T-Stütze: entsprechend der Kontur mit Abstand $2d$ und gerundeten Ecken.",
+   "folie": "18",
+   "teil": "1"
+  },
+  {
+   "v": "Besondere Lasteinleitungen",
+   "r": "Eingelassene Stahlplatten verringern die wirksame Nutzhöhe. Bei zu hoch betonierten Stützen ist die Kraftübertragung am Anschnitt gesondert zu prüfen (Gretzenbach!). Stützenkopfverstärkungen verschieben den maßgebenden Bereich.",
+   "folie": "19",
+   "teil": "1"
+  },
+  {
+   "v": "Rundschnitt an Rand- und Eckstützen",
+   "r": "Der Rundschnitt läuft zum freien Rand hin aus. Liegt die Stütze höchstens $3d$ vom Rand entfernt, gilt der Randfall; er darf nicht größer werden als der Rundschnitt einer Innenstütze. Ab $3d$ Randabstand gilt der Normalfall.",
+   "folie": "20",
+   "teil": "1"
+  },
+  {
+   "v": "Öffnungen in Stützennähe",
+   "r": "Öffnungen, deren Abstand zum Stützenrand höchstens $6d$ beträgt, verkleinern den wirksamen Rundschnitt: Der Teil zwischen den Verbindungslinien von der Stützenmitte zu den Öffnungsrändern zählt nicht mit. Bei $l_1 > l_2$ wird die Öffnung mit der Breite $\\sqrt{l_1\\,l_2}$ angesetzt.",
+   "folie": "21–22",
+   "teil": "1"
+  },
+  {
+   "v": "Zusammenfassung Teil 1",
+   "r": "Durchstanzen ist ein lokales, sprödes Querkraftversagen. Bemessen wird mit einem kritischen Rundschnitt im Abstand $2d$ und einem empirischen Widerstand; der Rundschnitt hängt von Stützenlage, Nutzhöhe und Öffnungen ab.",
+   "folie": "23",
+   "teil": "1"
+  },
+  {
+   "v": "Warum ist die Schubbeanspruchung am Rundschnitt ungleichmäßig?",
+   "r": "Bei ausmittiger Lasteinleitung wirkt neben der Querkraft $V_{Ed}$ ein Moment $M_{Ed}$. Es erhöht die Beanspruchung auf der einen Seite des Rundschnitts und verringert sie auf der anderen.",
+   "folie": "2–3",
+   "teil": "2"
+  },
+  {
+   "v": "Einwirkung aus Querkraft und Moment",
+   "r": "$v_{Ed} = \\dfrac{V_{Ed}}{u_1\\,d} + \\dfrac{M_{Ed}}{W}$ – analog zu Biegung mit Normalkraft am Kreisring. $W$ ist das Widerstandsmoment des Rundschnitts.",
+   "folie": "4",
+   "teil": "2"
+  },
+  {
+   "v": "Vereinfachung mit dem Lasterhöhungsfaktor",
+   "r": "Für übliche ausgesteifte Hochbauten: $v_{Ed} = \\beta\\,V_{Ed}/(u_1\\,d)$. Der Faktor $\\beta \\ge 1$ hebt den Mittelwert auf die maßgebende örtliche Spitze.",
+   "folie": "5",
+   "teil": "2"
+  },
+  {
+   "v": "Herleitung von β",
+   "r": "$v_{Ed} = v_{Ed,V} + v_{Ed,M,\\max} = v_{Ed,V}\\,(1 + v_{Ed,M,\\max}/v_{Ed,V}) = \\beta\\,v_{Ed,V}$, also $\\beta = 1 + v_{Ed,M,\\max}/v_{Ed,V}$.",
+   "folie": "6",
+   "teil": "2"
+  },
+  {
+   "v": "Vier Verfahren für β",
+   "r": "1. Konstante Faktoren (regelmäßige, ausgesteifte Systeme). 2. Sektorenmethode über Lasteinzugsflächen. 3. Vollplastische Schubspannungsverteilung. 4. Genauere Gleichungen für runde bzw. rechteckige Innenstützen.",
+   "folie": "7",
+   "teil": "2"
+  },
+  {
+   "v": "Voraussetzungen konstanter Faktoren",
+   "r": "Ausgesteiftes Tragwerk, annähernd gleiche Spannweiten $0{,}8 \\le l_1/l_2 \\le 1{,}25$ und $0{,}8 \\le l_x/l_y \\le 1{,}25$, Randstützen mit kleiner Ausmitte $e/c < 1{,}2$, nur Gleichlasten.",
+   "folie": "8",
+   "teil": "2"
+  },
+  {
+   "v": "Konstante Faktoren nach Stützenlage",
+   "r": "Innenstütze $\\beta = 1{,}10$; Randstütze $1{,}40$; Eckstütze $1{,}50$; Wandende $1{,}35$; Wandecke $1{,}20$.",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "v": "Bewertung der konstanten Faktoren",
+   "r": "Schnell und einfach, aber die Voraussetzungen müssen geprüft werden – bei unregelmäßigen Stützweiten oder abweichender Belastung sind sie in der Praxis oft nicht erfüllt.",
+   "folie": "10",
+   "teil": "2"
+  },
+  {
+   "v": "Grundidee der Sektorenmethode",
+   "r": "Die Lasteinzugsfläche $A_{LE}$ (begrenzt durch die Lastscheiden $V_{Ed} = 0$) wird in Sektoren $A_i$ zerlegt, jedem Sektor ein Teilumfang $u_i$ zugeordnet. Möglichst 3–4 Sektoren je Quadrant; maßgebend ist der Sektor mit der größten bezogenen Querkraft.",
+   "folie": "11–12",
+   "teil": "2"
+  },
+  {
+   "v": "Sektorenmethode: Formeln",
+   "r": "$V_{Ed} = e_d\\,A_{LE}$, $v_{Ed,i} = e_d\\,A_i/(u_i\\,d)$, $v_{Ed,m} = V_{Ed}/(u_1\\,d)$ und $\\beta = \\max_i (v_{Ed,i}/v_{Ed,m})$.",
+   "folie": "13",
+   "teil": "2"
+  },
+  {
+   "v": "Sektorenmethode an der regelmäßigen Innenstütze",
+   "r": "16 Sektoren à 22,5°. Im quadratischen Quadranten: $A_1 + A_4 = l^2 \\tan 22{,}5°$, $A_2 = A_3 = l^2\\,(1 - \\tan 22{,}5°)/2$. Damit $\\beta = 2\\,(1 - \\tan 22{,}5°) \\approx 1{,}17$ – etwas mehr als der konstante Wert 1,10.",
+   "folie": "14–16",
+   "teil": "2"
+  },
+  {
+   "v": "Vollplastische Schubspannungsverteilung",
+   "r": "Für einachsige Ausmitte: $\\beta = 1 + k\\,\\dfrac{M_{Ed}}{V_{Ed}}\\,\\dfrac{u_1}{W_1} \\ge 1{,}10$. Nur der Anteil $k\\,M_{Ed}$ erzeugt zusätzliche Schubspannungen.",
+   "folie": "17",
+   "teil": "2"
+  },
+  {
+   "v": "Beiwert k",
+   "r": "Abhängig vom Seitenverhältnis der Stütze $c_1/c_2$ ($c_1$ parallel zur Ausmitte): $\\le 0{,}5 \\to 0{,}45$; $1{,}0 \\to 0{,}60$; $2{,}0 \\to 0{,}70$; $\\ge 3{,}0 \\to 0{,}80$.",
+   "folie": "18",
+   "teil": "2"
+  },
+  {
+   "v": "Bedeutung von k und W₁",
+   "r": "$k\\,M_{Ed}$ geht über Schub in die Stütze, $(1 - k)\\,M_{Ed}$ über Biegung und Torsion. $W_1 = \\int_0^{u_1} e\\,\\mathrm{d}l$ ist das vollplastische Widerstandsmoment des Rundschnitts ($e$: Abstand des Umfangselements von der Schwerachse).",
+   "folie": "19–20",
+   "teil": "2"
+  },
+  {
+   "v": "Genaueres Verfahren: runde Innenstütze",
+   "r": "$\\beta = 1 + 0{,}6\\,\\pi\\,\\dfrac{e}{D + 4d} \\ge 1{,}10$ mit der resultierenden Ausmitte $e = \\sqrt{e_x^2 + e_y^2}$ – bei Kreisstützen spielt die Richtung keine Rolle.",
+   "folie": "21",
+   "teil": "2"
+  },
+  {
+   "v": "Genaueres Verfahren: rechteckige Innenstütze",
+   "r": "Bei zweiachsiger Ausmitte: $\\beta = 1 + 1{,}8\\,\\sqrt{(e_y/b_z)^2 + (e_z/b_y)^2} \\ge 1{,}10$. $b_y$, $b_z$ sind die Abmessungen des kritischen Rundschnitts (Stützenseite + $4d$).",
+   "folie": "22–23",
+   "teil": "2"
+  },
+  {
+   "v": "Vergleich der Verfahren",
+   "r": "Konstante Faktoren: schnell, enge Grenzen. Sektorenmethode: tatsächliche Lasteinzugsfläche. Plastischer Ansatz: Moment und Widerstandsmoment. Genauere Formeln: speziell für runde und rechteckige Innenstützen.",
+   "folie": "24",
+   "teil": "2"
+  }
+ ],
+ "formeln": [
+  {
+   "name": "Mittlere Nutzhöhe",
+   "f": "d = \\dfrac{d_x + d_y}{2}",
+   "e": "Mittelwert beider Bewehrungsrichtungen",
+   "folie": "17",
+   "teil": "1"
+  },
+  {
+   "name": "Abstand des kritischen Rundschnitts",
+   "f": "a = 2\\,d",
+   "e": "vom Rand der Lasteinleitungsfläche",
+   "folie": "17",
+   "teil": "1"
+  },
+  {
+   "name": "Grundnachweis",
+   "f": "v_{Ed} \\le v_{Rd,ct}",
+   "e": "Einwirkung je Länge und Nutzhöhe am Rundschnitt",
+   "folie": "15",
+   "teil": "1"
+  },
+  {
+   "name": "Rundschnitt Rechteckstütze (innen)",
+   "f": "u_1 = 2\\,(c_1 + c_2) + 4\\pi\\,d",
+   "e": "$u_0 = 2\\,(c_1 + c_2)$ plus vier Viertelkreise mit $r = 2d$",
+   "folie": "18",
+   "teil": "1"
+  },
+  {
+   "name": "Rundschnitt Rundstütze (innen)",
+   "f": "u_1 = \\pi\\,(D + 4\\,d)",
+   "e": "Kreis mit Radius $D/2 + 2d$",
+   "folie": "18",
+   "teil": "1"
+  },
+  {
+   "name": "Rundschnitt Randstütze",
+   "f": "u_1 = 2\\,c_1 + c_2 + 2\\pi\\,d",
+   "e": "Stütze bündig am Rand, $c_2$ parallel zum Rand",
+   "folie": "20",
+   "teil": "1"
+  },
+  {
+   "name": "Rundschnitt Eckstütze",
+   "f": "u_1 = c_1 + c_2 + \\pi\\,d",
+   "e": "Stütze bündig in der Ecke",
+   "folie": "20",
+   "teil": "1"
+  },
+  {
+   "name": "Grenzen Rand und Öffnung",
+   "f": "a_{Rand} \\le 3\\,d, \\qquad a_{Öffnung} \\le 6\\,d",
+   "e": "Randfall bzw. Abzug für Öffnungen",
+   "folie": "20–21",
+   "teil": "1"
+  },
+  {
+   "name": "Einwirkung aus V und M",
+   "f": "v_{Ed} = \\dfrac{V_{Ed}}{u_1\\,d} + \\dfrac{M_{Ed}}{W}",
+   "e": "exzentrische Lasteinleitung",
+   "folie": "4",
+   "teil": "2"
+  },
+  {
+   "name": "Einwirkung mit Lasterhöhungsfaktor",
+   "f": "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}",
+   "e": "übliche ausgesteifte Hochbauten",
+   "folie": "5",
+   "teil": "2"
+  },
+  {
+   "name": "Definition von β",
+   "f": "\\beta = 1 + \\dfrac{v_{Ed,M,\\max}}{v_{Ed,V}}",
+   "e": "Spitze aus Moment bezogen auf den Mittelwert",
+   "folie": "6",
+   "teil": "2"
+  },
+  {
+   "name": "Konstante Faktoren",
+   "f": "\\beta = 1{,}10 \\ /\\ 1{,}40 \\ /\\ 1{,}50 \\ /\\ 1{,}35 \\ /\\ 1{,}20",
+   "e": "Innen / Rand / Ecke / Wandende / Wandecke",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "name": "Sektorenmethode",
+   "f": "\\beta = \\max_i \\dfrac{v_{Ed,i}}{v_{Ed,m}}, \\quad v_{Ed,i} = \\dfrac{e_d\\,A_i}{u_i\\,d}, \\quad v_{Ed,m} = \\dfrac{V_{Ed}}{u_1\\,d}",
+   "e": "$V_{Ed} = e_d\\,A_{LE}$",
+   "folie": "13",
+   "teil": "2"
+  },
+  {
+   "name": "Regelmäßige Innenstütze (Sektoren)",
+   "f": "\\beta = 2\\,(1 - \\tan 22{,}5°) \\approx 1{,}17",
+   "e": "quadratische Einzugsfläche, 16 Sektoren",
+   "folie": "16",
+   "teil": "2"
+  },
+  {
+   "name": "Vollplastische Verteilung",
+   "f": "\\beta = 1 + k\\,\\dfrac{M_{Ed}}{V_{Ed}}\\,\\dfrac{u_1}{W_1} \\ge 1{,}10",
+   "e": "$W_1 = \\int_0^{u_1} e\\,\\mathrm{d}l$, $k$ nach $c_1/c_2$",
+   "folie": "17–19",
+   "teil": "2"
+  },
+  {
+   "name": "Runde Innenstütze",
+   "f": "\\beta = 1 + 0{,}6\\,\\pi\\,\\dfrac{e}{D + 4d} \\ge 1{,}10",
+   "e": "$e = \\sqrt{e_x^2 + e_y^2}$",
+   "folie": "21",
+   "teil": "2"
+  },
+  {
+   "name": "Rechteckige Innenstütze",
+   "f": "\\beta = 1 + 1{,}8\\,\\sqrt{\\left(\\dfrac{e_y}{b_z}\\right)^2 + \\left(\\dfrac{e_z}{b_y}\\right)^2} \\ge 1{,}10",
+   "e": "$b_y$, $b_z$: Maße des Rundschnitts",
+   "folie": "22–23",
+   "teil": "2"
+  }
+ ],
+ "paare": [
+  {
+   "a": "$2d$",
+   "b": "Abstand des kritischen Rundschnitts vom Stützenrand",
+   "folie": "17",
+   "teil": "1"
+  },
+  {
+   "a": "$(d_x + d_y)/2$",
+   "b": "maßgebende mittlere Nutzhöhe",
+   "folie": "17",
+   "teil": "1"
+  },
+  {
+   "a": "30° bis 35°",
+   "b": "Neigung des Durchstanzkegels",
+   "folie": "4",
+   "teil": "1"
+  },
+  {
+   "a": "$\\le 3d$",
+   "b": "Randabstand, ab dem der Randfall gilt",
+   "folie": "20",
+   "teil": "1"
+  },
+  {
+   "a": "$\\le 6d$",
+   "b": "Öffnungen, die den Rundschnitt verkleinern",
+   "folie": "21",
+   "teil": "1"
+  },
+  {
+   "a": "$\\sqrt{l_1\\,l_2}$",
+   "b": "Ersatzbreite einer Öffnung mit $l_1 > l_2$",
+   "folie": "22",
+   "teil": "1"
+  },
+  {
+   "a": "$\\pi\\,(D + 4d)$",
+   "b": "Rundschnitt einer Rundstütze",
+   "folie": "18",
+   "teil": "1"
+  },
+  {
+   "a": "Druckring",
+   "b": "umlaufende Druckkräfte an der Plattenunterseite",
+   "folie": "11–12",
+   "teil": "1"
+  },
+  {
+   "a": "Pipers Row",
+   "b": "Parkhaus-Einsturz 1997 in Wolverhampton",
+   "folie": "5",
+   "teil": "1"
+  },
+  {
+   "a": "Gretzenbach",
+   "b": "Tiefgarage, zu hoch betonierte Stütze",
+   "folie": "7–8",
+   "teil": "1"
+  },
+  {
+   "a": "Lasterhöhungsfaktor $\\beta$",
+   "b": "ungleichmäßige Beanspruchung am Rundschnitt",
+   "folie": "13",
+   "teil": "1"
+  },
+  {
+   "a": "$u_0$",
+   "b": "Umfang der Lasteinleitungsfläche",
+   "folie": "18",
+   "teil": "1"
+  },
+  {
+   "a": "$\\beta = 1{,}10$",
+   "b": "Innenstütze, konstanter Faktor",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "a": "$\\beta = 1{,}40$",
+   "b": "Randstütze, konstanter Faktor",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "a": "$\\beta = 1{,}50$",
+   "b": "Eckstütze, konstanter Faktor",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "a": "$\\beta = 1{,}35$",
+   "b": "Wandende",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "a": "$\\beta = 1{,}20$",
+   "b": "Wandecke",
+   "folie": "9",
+   "teil": "2"
+  },
+  {
+   "a": "$e/c < 1{,}2$",
+   "b": "Randstützen mit geringer Ausmitte",
+   "folie": "8",
+   "teil": "2"
+  },
+  {
+   "a": "$2\\,(1 - \\tan 22{,}5°)$",
+   "b": "Sektorenmethode an regelmäßiger Innenstütze",
+   "folie": "16",
+   "teil": "2"
+  },
+  {
+   "a": "$k = 0{,}60$",
+   "b": "quadratische Stütze, $c_1/c_2 = 1$",
+   "folie": "18",
+   "teil": "2"
+  },
+  {
+   "a": "$(1 - k)\\,M_{Ed}$",
+   "b": "Anteil über Biegung und Torsion",
+   "folie": "19",
+   "teil": "2"
+  },
+  {
+   "a": "$\\sqrt{e_x^2 + e_y^2}$",
+   "b": "resultierende Ausmitte der Rundstütze",
+   "folie": "21",
+   "teil": "2"
+  }
+ ],
+ "mindmap": {
+  "t": "Durchstanzen",
+  "c": [
+   {
+    "t": "Teil 1 · Grundlagen",
+    "folie": "2–23",
+    "c": [
+     {
+      "t": "Phänomen",
+      "folie": "2–4",
+      "c": [
+       {
+        "t": "Sonderfall Querkraftversagen"
+       },
+       {
+        "t": "Kegel 30°–35°"
+       },
+       {
+        "t": "spröde, ohne Ankündigung"
+       }
+      ]
+     },
+     {
+      "t": "Schadensfälle",
+      "folie": "5–8",
+      "c": [
+       {
+        "t": "Pipers Row 1997"
+       },
+       {
+        "t": "Sampoong 1995"
+       },
+       {
+        "t": "Gretzenbach 2004"
+       }
+      ]
+     },
+     {
+      "t": "Tragverhalten",
+      "folie": "9–13",
+      "c": [
+       {
+        "t": "Biege- → Schubrisse"
+       },
+       {
+        "t": "Druckring, Druckzone"
+       },
+       {
+        "t": "ungleichmäßig → $\\beta$"
+       }
+      ]
+     },
+     {
+      "t": "Nachweis",
+      "folie": "14–15",
+      "c": [
+       {
+        "t": "$u_1$ → $v_{Ed}$ → $v_{Rd,ct}$"
+       },
+       {
+        "t": "$v_{Ed} \\le v_{Rd,ct}$"
+       }
+      ]
+     },
+     {
+      "t": "Rundschnitt",
+      "folie": "16–22",
+      "c": [
+       {
+        "t": "Abstand $2d$, $d = (d_x + d_y)/2$"
+       },
+       {
+        "t": "Rund-, Rechteck-, T-Stütze"
+       },
+       {
+        "t": "Rand/Ecke: $\\le 3d$"
+       },
+       {
+        "t": "Öffnungen: $\\le 6d$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 2 · Lasterhöhungsfaktor β",
+    "folie": "2–25",
+    "c": [
+     {
+      "t": "Einwirkung",
+      "folie": "3–6",
+      "c": [
+       {
+        "t": "$v_{Ed} = V/(u_1 d) + M/W$"
+       },
+       {
+        "t": "$v_{Ed} = \\beta V_{Ed}/(u_1 d)$"
+       },
+       {
+        "t": "$\\beta = 1 + v_M/v_V$"
+       }
+      ]
+     },
+     {
+      "t": "Konstante Faktoren",
+      "folie": "8–10",
+      "c": [
+       {
+        "t": "Innen 1,10 · Rand 1,40 · Ecke 1,50"
+       },
+       {
+        "t": "Wandende 1,35 · Wandecke 1,20"
+       },
+       {
+        "t": "nur regelmäßig, ausgesteift, Gleichlast"
+       }
+      ]
+     },
+     {
+      "t": "Sektorenmethode",
+      "folie": "11–16",
+      "c": [
+       {
+        "t": "$A_{LE}$ in Sektoren $A_i$"
+       },
+       {
+        "t": "$\\beta = \\max v_i/v_m$"
+       },
+       {
+        "t": "regelmäßig: 1,17"
+       }
+      ]
+     },
+     {
+      "t": "Plastisch",
+      "folie": "17–20",
+      "c": [
+       {
+        "t": "$1 + k\\,(M/V)(u_1/W_1)$"
+       },
+       {
+        "t": "$k$ = 0,45 … 0,80"
+       }
+      ]
+     },
+     {
+      "t": "Genauer (innen)",
+      "folie": "21–23",
+      "c": [
+       {
+        "t": "rund: $1 + 0{,}6\\pi\\,e/(D + 4d)$"
+       },
+       {
+        "t": "rechteckig: $1 + 1{,}8\\sqrt{\\dots}$"
+       },
+       {
+        "t": "immer $\\ge 1{,}10$"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "2",
+   "f": "Wo treffen bei Flachdecken große Querkräfte und Momente zusammen?",
+   "r": "Im Stützenbereich",
+   "falsch": {
+    "leicht": [
+     "In Feldmitte"
+    ],
+    "mittel": [
+     "Am freien Deckenrand",
+     "In den Feldstreifen"
+    ],
+    "schwer": [
+     "Zwischen zwei Stützen",
+     "An den Momentennullpunkten"
+    ]
+   },
+   "tipp": "Wohin fließt die Last?",
+   "erkl": "Die Last geht direkt in die Stütze – dort konzentrieren sich Querkraft und Stützmoment."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "3",
+   "f": "Wie sieht ein Durchstanzversagen aus?",
+   "r": "Lokaler Bruchkegel um die Stütze",
+   "falsch": {
+    "leicht": [
+     "Riss quer über die ganze Platte"
+    ],
+    "mittel": [
+     "Abplatzen am Plattenrand",
+     "Knicken der Stütze"
+    ],
+    "schwer": [
+     "Längsriss entlang der Stützenreihe",
+     "Biegebruch in Feldmitte der Platte"
+    ]
+   },
+   "tipp": "Die Stütze „stanzt“ durch die Platte.",
+   "erkl": "Beim Durchstanzen löst sich ein kegelförmiger Körper rund um die Stütze."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "4",
+   "f": "Wie kündigt sich Durchstanzen an?",
+   "r": "Kaum – es versagt spröde",
+   "falsch": {
+    "leicht": [
+     "Durch große Durchbiegungen"
+    ],
+    "mittel": [
+     "Durch Fließen der Bewehrung",
+     "Durch breite Biegerisse im Feld"
+    ],
+    "schwer": [
+     "Durch langsames Kriechen",
+     "Durch Knicken der Stütze"
+    ]
+   },
+   "tipp": "Denk an die Schadensfälle.",
+   "erkl": "Durchstanzen ist ein sprödes Versagen ohne nennenswerte Vorankündigung."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "4",
+   "f": "Welche Neigung hat der Durchstanzkegel etwa?",
+   "r": "30° bis 35°",
+   "falsch": {
+    "leicht": [
+     "90°"
+    ],
+    "mittel": [
+     "45° bis 60°",
+     "10° bis 15°"
+    ],
+    "schwer": [
+     "20° bis 25°",
+     "40° bis 45°"
+    ]
+   },
+   "tipp": "Flacher als 45°.",
+   "erkl": "Der Bruchkegel ist mit etwa 30°–35° recht flach geneigt."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "17",
+   "f": "In welchem Abstand vom Stützenrand liegt der kritische Rundschnitt?",
+   "r": "$2d$",
+   "falsch": {
+    "leicht": [
+     "$h$"
+    ],
+    "mittel": [
+     "$d$",
+     "$3d$"
+    ],
+    "schwer": [
+     "$1{,}5\\,d$",
+     "$0{,}5\\,d$"
+    ]
+   },
+   "tipp": "Zweimal die Nutzhöhe.",
+   "erkl": "Nach DIN EN 1992-1-1 liegt der kritische Rundschnitt im Abstand $2d$."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "17",
+   "f": "Welche Nutzhöhe wird für den Rundschnitt verwendet?",
+   "r": "Mittelwert aus $d_x$ und $d_y$",
+   "falsch": {
+    "leicht": [
+     "Plattendicke $h$"
+    ],
+    "mittel": [
+     "Die kleinere der beiden Nutzhöhen",
+     "Die größere der beiden Nutzhöhen"
+    ],
+    "schwer": [
+     "Nur $d_x$ der äußeren Lage",
+     "Der Wert $0{,}9 \\cdot d_y$ der inneren Lage"
+    ]
+   },
+   "tipp": "Zwei Bewehrungslagen.",
+   "erkl": "$d = (d_x + d_y)/2$."
+  },
+  {
+   "d": 1,
+   "teil": "1",
+   "folie": "5",
+   "f": "Wo stand der Pipers Row Car Park?",
+   "r": "Wolverhampton, Großbritannien",
+   "falsch": {
+    "leicht": [
+     "Seoul, Südkorea"
+    ],
+    "mittel": [
+     "Gretzenbach, Schweiz",
+     "Berlin, Deutschland"
+    ],
+    "schwer": [
+     "London, Großbritannien",
+     "Zürich, Schweiz"
+    ]
+   },
+   "tipp": "Parkhaus von 1965.",
+   "erkl": "Das Parkhaus in Wolverhampton versagte 1997 durch Durchstanzen."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "10",
+   "f": "Welche Risse kommen kurz vor dem Durchstanzbruch hinzu?",
+   "r": "Ringförmige (tangentiale) Risse",
+   "falsch": {
+    "mittel": [
+     "Nur radiale Risse",
+     "Risse an der Plattenunterseite im Feld"
+    ],
+    "schwer": [
+     "Schwindrisse am Rand",
+     "Längsrisse entlang der Bewehrung"
+    ]
+   },
+   "tipp": "Sie umschließen die Stütze.",
+   "erkl": "Bei Gebrauchslast überwiegen radiale Risse; kurz vor dem Bruch treten ringförmige Risse auf."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "11",
+   "f": "Wie gelangt im Bruchzustand der Großteil der Querkraft in die Stütze?",
+   "r": "Über die Betondruckzone",
+   "falsch": {
+    "mittel": [
+     "Über die geöffneten Schubrisse",
+     "Über die obere Biegebewehrung"
+    ],
+    "schwer": [
+     "Über die Stützenbügel",
+     "Über die Plattenränder"
+    ]
+   },
+   "tipp": "Über offene Risse geht wenig.",
+   "erkl": "Die Schubübertragung über die Risse ist begrenzt – die Querkraft läuft über die Druckzone."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "12",
+   "f": "Was ist der Druckring?",
+   "r": "Umlaufende Druckkräfte an der Plattenunterseite um die Stütze",
+   "falsch": {
+    "mittel": [
+     "Ein einbetonierter Stahlring im Stützenkopf",
+     "Die obere Bewehrungslage über der Stütze"
+    ],
+    "schwer": [
+     "Die Rundschnittlinie im Abstand $2d$ um die Stütze",
+     "Die Zugzone an der Oberseite über der Stütze"
+    ]
+   },
+   "tipp": "Tangentiale Momente.",
+   "erkl": "Tangentiale Momente erzeugen an der Unterseite einen ringförmigen Druckbereich um die Stütze."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "14",
+   "f": "Was ist zu tun, wenn $v_{Ed} > v_{Rd,ct}$ ist?",
+   "r": "Widerstand erhöhen (Bewehrung, Abmessungen)",
+   "falsch": {
+    "mittel": [
+     "Nichts – der Nachweis ist trotzdem erfüllt",
+     "Nur die Betondeckung der Platte erhöhen"
+    ],
+    "schwer": [
+     "Den Rundschnitt einfach auf $3d$ vergrößern",
+     "Den Lasterhöhungsfaktor $\\beta$ weglassen"
+    ]
+   },
+   "tipp": "Ablaufdiagramm, Abzweig „nein“.",
+   "erkl": "Der Widerstand muss erhöht werden – über mehr Längsbewehrung, dickere Platte bzw. Stütze oder Durchstanzbewehrung."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "18",
+   "f": "Wie verläuft der Rundschnitt an einer Rechteckstütze?",
+   "r": "Parallel zu den Seiten mit gerundeten Ecken",
+   "falsch": {
+    "mittel": [
+     "Als Kreis um die Stützenmitte",
+     "Mit scharfen Ecken im Abstand $2d$"
+    ],
+    "schwer": [
+     "Nur parallel zu den langen Seiten",
+     "Als Quadrat mit Seitenlänge $4d$"
+    ]
+   },
+   "tipp": "Viertelkreise an den Ecken.",
+   "erkl": "Rechteckstütze: gerade Abschnitte parallel zu den Seiten und Viertelkreise mit $r = 2d$ an den Ecken."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "20",
+   "f": "Ab welchem Randabstand gilt bei Randstützen wieder der Normalfall?",
+   "r": "Ab $3d$",
+   "falsch": {
+    "mittel": [
+     "Ab $d$",
+     "Ab $6d$"
+    ],
+    "schwer": [
+     "Ab $2d$",
+     "Ab $h$"
+    ]
+   },
+   "tipp": "Zwischen $2d$ und $6d$.",
+   "erkl": "Ist die Stütze mehr als $3d$ vom Rand entfernt, gilt der Rundschnitt der Innenstütze."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "21",
+   "f": "Welche Öffnungen sind beim Rundschnitt zu berücksichtigen?",
+   "r": "Abstand zum Stützenrand höchstens $6d$",
+   "falsch": {
+    "mittel": [
+     "Alle Öffnungen im ganzen Deckenfeld",
+     "Nur Öffnungen innerhalb von $2d$"
+    ],
+    "schwer": [
+     "Abstand zum Stützenrand höchstens $3d$",
+     "Nur Öffnungen größer als 1 m² Fläche"
+    ]
+   },
+   "tipp": "Größer als der Randabstand.",
+   "erkl": "Öffnungen bis $6d$ vom Stützenrand verkleinern den wirksamen Rundschnitt."
+  },
+  {
+   "d": 2,
+   "teil": "1",
+   "folie": "19",
+   "f": "Warum war in Gretzenbach die zu hoch betonierte Stütze kritisch?",
+   "r": "Geschalte Stützenflächen übertragen die Kraft schlechter",
+   "falsch": {
+    "mittel": [
+     "Die Stütze war insgesamt zu kurz",
+     "Die Platte wurde an der Stütze dicker"
+    ],
+    "schwer": [
+     "Die Nutzhöhe der Platte wurde dadurch größer",
+     "Der kritische Rundschnitt wurde zu groß"
+    ]
+   },
+   "tipp": "Arbeitsfuge oberhalb der Schalungsebene.",
+   "erkl": "Über die geschalten Seitenflächen kann die Druckkraft nur eingeschränkt eingeleitet werden – der Widerstand sinkt."
+  },
+  {
+   "d": 3,
+   "teil": "1",
+   "folie": "15",
+   "f": "Welche Bedeutung hat die Lage des kritischen Rundschnitts?",
+   "r": "Rechengröße, an Versuchen kalibriert",
+   "falsch": {
+    "mittel": [
+     "Sie gibt den tatsächlichen Riss genau wieder",
+     "Sie entspricht dem Bewehrungsende"
+    ],
+    "schwer": [
+     "Sie ist die Lage des Druckrings",
+     "Sie liegt immer am Stützenanschnitt"
+    ]
+   },
+   "tipp": "Empirisches Konzept.",
+   "erkl": "Der Rundschnitt hat keine physikalische Bedeutung; zusammen mit dem Widerstand ergibt er einen an Versuchen kalibrierten Rechenwert."
+  },
+  {
+   "d": 3,
+   "teil": "1",
+   "folie": "16",
+   "f": "Was gilt bei einer eingelassenen Stahlplatte als Lasteinleitung?",
+   "r": "Die wirksame Nutzhöhe ist kleiner",
+   "falsch": {
+    "mittel": [
+     "Der Rundschnitt entfällt",
+     "Die Nutzhöhe ist größer"
+    ],
+    "schwer": [
+     "Der Abstand wird $3d$",
+     "Es gilt immer $\\beta = 1{,}0$"
+    ]
+   },
+   "tipp": "Die Platte sitzt in der Decke.",
+   "erkl": "Eine eingelassene Stahlplatte verkürzt den Hebelarm – $d$ ist entsprechend abzumindern."
+  },
+  {
+   "d": 3,
+   "teil": "1",
+   "folie": "22",
+   "f": "Wie wird eine Öffnung mit $l_1 > l_2$ angesetzt?",
+   "r": "Mit der Ersatzbreite $\\sqrt{l_1\\,l_2}$",
+   "falsch": {
+    "mittel": [
+     "Mit der vollen Breite $l_1$",
+     "Gar nicht – sie zählt nicht"
+    ],
+    "schwer": [
+     "Mit der kleineren Breite $l_2$",
+     "Mit dem Mittelwert $(l_1 + l_2)/2$"
+    ]
+   },
+   "tipp": "Geometrisches Mittel.",
+   "erkl": "Liegt die längere Seite quer, wird die Öffnung mit $\\sqrt{l_1\\,l_2}$ berücksichtigt."
+  },
+  {
+   "d": 3,
+   "teil": "1",
+   "folie": "13",
+   "f": "Wodurch wird die ungleichmäßige Beanspruchung am Rundschnitt erfasst?",
+   "r": "Durch den Lasterhöhungsfaktor $\\beta$",
+   "falsch": {
+    "mittel": [
+     "Durch einen größeren Abstand des Rundschnitts",
+     "Durch eine kleinere Nutzhöhe"
+    ],
+    "schwer": [
+     "Durch den Teilsicherheitsbeiwert $\\gamma_c$",
+     "Durch den Maßstabsfaktor $k$"
+    ]
+   },
+   "tipp": "Thema von Teil 2.",
+   "erkl": "Die örtlich höhere Beanspruchung wird über $\\beta \\ge 1$ berücksichtigt."
+  },
+  {
+   "d": 1,
+   "teil": "2",
+   "folie": "5",
+   "f": "Wie lautet die Einwirkung am Rundschnitt mit Lasterhöhungsfaktor?",
+   "r": "$v_{Ed} = \\beta\\,V_{Ed}/(u_1\\,d)$",
+   "falsch": {
+    "leicht": [
+     "$v_{Ed} = V_{Ed} \\cdot u_1 \\cdot d$"
+    ],
+    "mittel": [
+     "$v_{Ed} = V_{Ed}/(\\beta\\,u_1\\,d)$",
+     "$v_{Ed} = \\beta\\,V_{Ed}/u_0$"
+    ],
+    "schwer": [
+     "$v_{Ed} = \\beta\\,V_{Ed}/(u_0\\,d)$",
+     "$v_{Ed} = V_{Ed}/(u_1\\,h)$"
+    ]
+   },
+   "tipp": "Querkraft je Länge und Nutzhöhe, erhöht.",
+   "erkl": "$\\beta$ erhöht die mittlere Beanspruchung $V_{Ed}/(u_1\\,d)$ auf den maßgebenden Wert."
+  },
+  {
+   "d": 1,
+   "teil": "2",
+   "folie": "9",
+   "f": "Welcher konstante Faktor gilt für eine Innenstütze?",
+   "r": "$\\beta = 1{,}10$",
+   "falsch": {
+    "leicht": [
+     "$\\beta = 2{,}0$"
+    ],
+    "mittel": [
+     "$\\beta = 1{,}40$",
+     "$\\beta = 1{,}50$"
+    ],
+    "schwer": [
+     "$\\beta = 1{,}20$",
+     "$\\beta = 1{,}35$"
+    ]
+   },
+   "tipp": "Der kleinste Wert.",
+   "erkl": "Innenstützen in regelmäßigen Systemen: $\\beta = 1{,}10$."
+  },
+  {
+   "d": 1,
+   "teil": "2",
+   "folie": "9",
+   "f": "Welcher konstante Faktor gilt für eine Eckstütze?",
+   "r": "$\\beta = 1{,}50$",
+   "falsch": {
+    "leicht": [
+     "$\\beta = 1{,}00$"
+    ],
+    "mittel": [
+     "$\\beta = 1{,}10$",
+     "$\\beta = 1{,}40$"
+    ],
+    "schwer": [
+     "$\\beta = 1{,}35$",
+     "$\\beta = 1{,}20$"
+    ]
+   },
+   "tipp": "Der größte Wert.",
+   "erkl": "Eckstütze 1,50, Randstütze 1,40, Innenstütze 1,10."
+  },
+  {
+   "d": 1,
+   "teil": "2",
+   "folie": "7",
+   "f": "Wodurch entsteht eine ungleichmäßige Schubbeanspruchung am Rundschnitt?",
+   "r": "Durch ein Moment aus ausmittiger Lasteinleitung",
+   "falsch": {
+    "leicht": [
+     "Durch Schwinden"
+    ],
+    "mittel": [
+     "Durch eine zu große Betondeckung",
+     "Durch die Höhe der Stütze"
+    ],
+    "schwer": [
+     "Durch die Längsbewehrung allein",
+     "Durch Temperaturänderungen der Decke"
+    ]
+   },
+   "tipp": "Exzentrizität.",
+   "erkl": "Ein Moment $M_{Ed}$ überlagert sich der Querkraft – auf einer Seite des Rundschnitts steigt die Beanspruchung."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "8",
+   "f": "Welche Voraussetzung gilt NICHT für konstante Faktoren?",
+   "r": "Einzellasten auf der Decke sind erlaubt",
+   "falsch": {
+    "mittel": [
+     "Ausgesteiftes Tragwerk",
+     "$0{,}8 \\le l_x/l_y \\le 1{,}25$"
+    ],
+    "schwer": [
+     "Randstützen mit $e/c < 1{,}2$",
+     "$0{,}8 \\le l_1/l_2 \\le 1{,}25$"
+    ]
+   },
+   "tipp": "Welche Last ist vorausgesetzt?",
+   "erkl": "Konstante Faktoren gelten nur für Gleichlasten – Einzellasten schließen sie aus."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "11",
+   "f": "Wodurch wird die Lasteinzugsfläche bei der Sektorenmethode begrenzt?",
+   "r": "Durch die Lastscheiden mit $V_{Ed} = 0$",
+   "falsch": {
+    "mittel": [
+     "Durch die Stützenachsen",
+     "Durch den Rundschnitt $u_1$"
+    ],
+    "schwer": [
+     "Durch die Momentennullpunkte",
+     "Durch die Gurtstreifen"
+    ]
+   },
+   "tipp": "Querkraft-Nulldurchgänge.",
+   "erkl": "Die Lasteinzugsfläche reicht bis zu den Linien, an denen die Querkraft null ist."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "13",
+   "f": "Wie wird β bei der Sektorenmethode bestimmt?",
+   "r": "Größte Sektorbeanspruchung durch Mittelwert",
+   "falsch": {
+    "mittel": [
+     "Mittelwert durch kleinste Sektorbeanspruchung",
+     "Summe aller Sektoren"
+    ],
+    "schwer": [
+     "Größte Sektorfläche durch $A_{LE}$",
+     "Konstant 1,10"
+    ]
+   },
+   "tipp": "$\\max_i$.",
+   "erkl": "$\\beta = \\max_i (v_{Ed,i}/v_{Ed,m})$."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "16",
+   "f": "Welches β liefert die Sektorenmethode an einer regelmäßigen Innenstütze?",
+   "r": "$\\approx 1{,}17$",
+   "falsch": {
+    "mittel": [
+     "$\\approx 1{,}10$",
+     "$\\approx 1{,}50$"
+    ],
+    "schwer": [
+     "$\\approx 1{,}05$",
+     "$\\approx 1{,}40$"
+    ]
+   },
+   "tipp": "$2\\,(1 - \\tan 22{,}5°)$.",
+   "erkl": "$2\\,(1 - 0{,}414) = 1{,}17$ – etwas über dem konstanten Wert 1,10."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "11",
+   "f": "Wie viele Sektoren sollten je Quadrant mindestens gewählt werden?",
+   "r": "Drei bis vier",
+   "falsch": {
+    "mittel": [
+     "Einer je Quadrant",
+     "Zwanzig"
+    ],
+    "schwer": [
+     "Zwei",
+     "Acht bis zehn"
+    ]
+   },
+   "tipp": "Nach Vorlage.",
+   "erkl": "Empfohlen sind 3–4 Sektoren je Quadrant."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "18",
+   "f": "Welcher Beiwert $k$ gilt für eine quadratische Stütze?",
+   "r": "$k = 0{,}60$",
+   "falsch": {
+    "mittel": [
+     "$k = 0{,}45$",
+     "$k = 0{,}80$"
+    ],
+    "schwer": [
+     "$k = 0{,}70$",
+     "$k = 1{,}00$"
+    ]
+   },
+   "tipp": "$c_1/c_2 = 1$.",
+   "erkl": "Tabelle: $c_1/c_2 = 1{,}0 \\to k = 0{,}60$."
+  },
+  {
+   "d": 2,
+   "teil": "2",
+   "folie": "21",
+   "f": "Wie wird die Ausmitte bei einer runden Innenstütze angesetzt?",
+   "r": "Resultierend: $e = \\sqrt{e_x^2 + e_y^2}$",
+   "falsch": {
+    "mittel": [
+     "Nur die größere der beiden Ausmitten",
+     "Die Summe $e_x + e_y$"
+    ],
+    "schwer": [
+     "Nur die Ausmitte in $x$-Richtung",
+     "Mittelwert $(e_x + e_y)/2$ der Ausmitten"
+    ]
+   },
+   "tipp": "Rotationssymmetrie.",
+   "erkl": "Bei Kreisstützen zählt nur der Betrag des resultierenden Momentenvektors."
+  },
+  {
+   "d": 3,
+   "teil": "2",
+   "folie": "19",
+   "f": "Was passiert mit dem Anteil $(1 - k)\\,M_{Ed}$?",
+   "r": "Er geht über Biegung und Torsion in die Stütze",
+   "falsch": {
+    "mittel": [
+     "Er erzeugt zusätzliche Schubspannungen",
+     "Er wird vernachlässigt, weil er null ist"
+    ],
+    "schwer": [
+     "Er erhöht $u_1$",
+     "Er wird über die Kollapsbewehrung abgetragen"
+    ]
+   },
+   "tipp": "Nur $k\\,M$ erzeugt Schub.",
+   "erkl": "Nur $k\\,M_{Ed}$ wirkt als Schub am Rundschnitt; der Rest läuft über Biegung und Torsion."
+  },
+  {
+   "d": 3,
+   "teil": "2",
+   "folie": "22–23",
+   "f": "Was sind $b_y$ und $b_z$ in der Formel für rechteckige Innenstützen?",
+   "r": "Abmessungen des kritischen Rundschnitts",
+   "falsch": {
+    "mittel": [
+     "Abmessungen der Stütze",
+     "Feldweiten"
+    ],
+    "schwer": [
+     "Gurtstreifenbreiten",
+     "Breiten der Lasteinzugsfläche"
+    ]
+   },
+   "tipp": "Abb. 17.",
+   "erkl": "$b_y$ und $b_z$ sind die Außenmaße des Rundschnitts, also Stützenseite plus $4d$."
+  },
+  {
+   "d": 3,
+   "teil": "2",
+   "folie": "21–22",
+   "f": "Welche Untergrenze gilt bei den genaueren Formeln für β?",
+   "r": "$\\beta \\ge 1{,}10$",
+   "falsch": {
+    "mittel": [
+     "$\\beta \\ge 1{,}00$",
+     "$\\beta \\ge 1{,}50$"
+    ],
+    "schwer": [
+     "$\\beta \\ge 1{,}17$",
+     "keine"
+    ]
+   },
+   "tipp": "Wie der konstante Innenwert.",
+   "erkl": "Rund-, Rechteck- und plastischer Ansatz: jeweils mindestens 1,10."
+  },
+  {
+   "d": 3,
+   "teil": "2",
+   "folie": "10",
+   "f": "Warum sind konstante Faktoren in der Praxis oft nicht anwendbar?",
+   "r": "Die Spannweiten sind meist zu unregelmäßig",
+   "falsch": {
+    "mittel": [
+     "Sie sind zu ungenau für Innenstützen",
+     "Sie gelten nur für Fundamente"
+    ],
+    "schwer": [
+     "Sie erfordern FEM",
+     "Sie gelten nur für Rundstützen"
+    ]
+   },
+   "tipp": "Voraussetzungen.",
+   "erkl": "Die Bedingungen (regelmäßige Spannweiten, Gleichlast, ausgesteift) sind oft nicht eingehalten."
+  }
+ ],
+ "aufgaben": [
+  {
+   "titel": "Kritischer Rundschnitt einer Rechteckstütze",
+   "teil": "1",
+   "text": "Eine Innenstütze $#c1:0#/#c2:0#\\,\\mathrm{cm}$ trägt eine Flachdecke mit den Nutzhöhen $d_x = #dx:0#\\,\\mathrm{mm}$ und $d_y = #dy:0#\\,\\mathrm{mm}$ (Stäbe Ø#phi:0#). Bestimmen Sie die mittlere Nutzhöhe, den Stützenumfang $u_0$ und den kritischen Rundschnitt $u_1$.",
+   "params": {
+    "c1": {
+     "werte": [
+      25,
+      30,
+      35,
+      40,
+      45
+     ]
+    },
+    "c2": {
+     "werte": [
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "dx": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    },
+    "phi": {
+     "werte": [
+      10,
+      12,
+      14,
+      16
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Mittlere Nutzhöhe",
+     "folie": "17",
+     "formel": [
+      "d = \\dfrac{d_x + d_y}{2}"
+     ],
+     "einsetzen": [
+      "d = \\dfrac{#dx:0# + #dy:0#}{2} = #d:1#\\,\\mathrm{mm}"
+     ],
+     "werte": [
+      {
+       "id": "dy",
+       "expr": "dx - phi",
+       "d": 0
+      },
+      {
+       "id": "d",
+       "expr": "(dx + dy)/2",
+       "d": 1,
+       "frage": true,
+       "label": "d",
+       "einheit": "mm"
+      }
+     ]
+    },
+    {
+     "titel": "Umfang der Stütze",
+     "folie": "18",
+     "formel": [
+      "u_0 = 2\\,(c_1 + c_2)"
+     ],
+     "einsetzen": [
+      "u_0 = 2 \\cdot (#c1:0# + #c2:0#) = #u0:0#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "u0",
+       "expr": "2*(c1 + c2)",
+       "d": 0,
+       "frage": true,
+       "label": "u_0",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Kritischer Rundschnitt",
+     "folie": "17–18",
+     "text": "Gerade Abschnitte wie $u_0$, dazu vier Viertelkreise mit Radius $2d$ – zusammen ein Vollkreis.",
+     "formel": [
+      "u_1 = u_0 + 2\\pi \\cdot 2d = u_0 + 4\\pi\\,d"
+     ],
+     "einsetzen": [
+      "u_1 = #u0:0#\\,\\mathrm{cm} + 4\\pi \\cdot #dcm:2#\\,\\mathrm{cm} = #u1:1#\\,\\mathrm{cm} = #u1m:2#\\,\\mathrm{m}"
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 2
+      },
+      {
+       "id": "u1",
+       "expr": "u0 + 4*Math.PI*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "u_1",
+       "einheit": "cm"
+      },
+      {
+       "id": "u1m",
+       "expr": "u1/100",
+       "d": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Rundschnitt an Rund-, Rand- und Eckstütze",
+   "teil": "1",
+   "text": "Die mittlere Nutzhöhe einer Flachdecke beträgt $d = #d:0#\\,\\mathrm{mm}$. Bestimmen Sie den kritischen Rundschnitt für eine runde Innenstütze mit $D = #D:0#\\,\\mathrm{cm}$, eine bündig am Rand stehende Randstütze $#c:0#/#c:0#\\,\\mathrm{cm}$ und eine Eckstütze gleicher Größe.",
+   "params": {
+    "d": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    },
+    "D": {
+     "werte": [
+      30,
+      35,
+      40,
+      45,
+      50
+     ]
+    },
+    "c": {
+     "werte": [
+      25,
+      30,
+      35,
+      40
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Rundstütze",
+     "folie": "18",
+     "text": "Kreis mit dem Radius $D/2 + 2d$.",
+     "formel": [
+      "u_1 = \\pi\\,(D + 4d)"
+     ],
+     "einsetzen": [
+      "u_1 = \\pi \\cdot (#D:0# + 4 \\cdot #dcm:1#)\\,\\mathrm{cm} = #uR:1#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "uR",
+       "expr": "Math.PI*(D + 4*dcm)",
+       "d": 1,
+       "frage": true,
+       "label": "u_{1,rund}",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Randstütze",
+     "folie": "20",
+     "text": "Der Rundschnitt endet am freien Rand: drei Stützenseiten (zwei senkrecht, eine parallel zum Rand) und zwei Viertelkreise.",
+     "formel": [
+      "u_1 = 2\\,c_1 + c_2 + 2\\pi\\,d"
+     ],
+     "einsetzen": [
+      "u_1 = 2 \\cdot #c:0# + #c:0# + 2\\pi \\cdot #dcm:1# = #uRa:1#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "uRa",
+       "expr": "3*c + 2*Math.PI*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "u_{1,Rand}",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Eckstütze",
+     "folie": "20",
+     "text": "Zwei Stützenseiten und ein Viertelkreis.",
+     "formel": [
+      "u_1 = c_1 + c_2 + \\pi\\,d"
+     ],
+     "einsetzen": [
+      "u_1 = #c:0# + #c:0# + \\pi \\cdot #dcm:1# = #uE:1#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "uE",
+       "expr": "2*c + Math.PI*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "u_{1,Ecke}",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Vergleich mit einer Innenstütze",
+     "folie": "20",
+     "text": "Der Randfall darf nicht größer sein als der Rundschnitt einer gleich großen Innenstütze.",
+     "formel": [
+      "u_{1,innen} = 4\\,c + 4\\pi\\,d"
+     ],
+     "einsetzen": [
+      "u_{1,innen} = 4 \\cdot #c:0# + 4\\pi \\cdot #dcm:1# = #uI:1#\\,\\mathrm{cm} \\quad (\\text{Rand: } #pR:0#\\,\\%,\\ \\text{Ecke: } #pE:0#\\,\\%)"
+     ],
+     "werte": [
+      {
+       "id": "uI",
+       "expr": "4*c + 4*Math.PI*dcm",
+       "d": 1
+      },
+      {
+       "id": "pR",
+       "expr": "uRa/uI*100",
+       "d": 0
+      },
+      {
+       "id": "pE",
+       "expr": "uE/uI*100",
+       "d": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Randabstand und Öffnung",
+   "teil": "1",
+   "text": "Eine Stütze steht $a_R = #aR:0#\\,\\mathrm{cm}$ vom freien Deckenrand entfernt; in $a_O = #aO:0#\\,\\mathrm{cm}$ Abstand vom Stützenrand liegt eine Öffnung $l_1/l_2 = #l1:0#/#l2:0#\\,\\mathrm{cm}$ ($l_1$ radial zur Stütze). Die Decke hat $d = #d:0#\\,\\mathrm{mm}$. Prüfen Sie, ob Rand- und Öffnungsregel greifen, und geben Sie die Ersatzbreite der Öffnung an.",
+   "params": {
+    "aR": {
+     "min": 40,
+     "max": 120,
+     "step": 5
+    },
+    "aO": {
+     "min": 60,
+     "max": 220,
+     "step": 10
+    },
+    "l1": {
+     "werte": [
+      30,
+      40,
+      60,
+      80
+     ]
+    },
+    "l2": {
+     "werte": [
+      30,
+      40,
+      50
+     ]
+    },
+    "d": {
+     "min": 180,
+     "max": 280,
+     "step": 10
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Randabstand",
+     "folie": "20",
+     "formel": [
+      "a_R \\le 3d \\;\\Rightarrow\\; \\text{Randfall}"
+     ],
+     "einsetzen": [
+      "3d = 3 \\cdot #dcm:1# = #d3:1#\\,\\mathrm{cm}",
+      {
+       "wenn": "aR <= d3",
+       "t": "\\quad a_R = #aR:0#\\,\\mathrm{cm} \\le 3d \\;\\Rightarrow\\; \\text{Randfall: Rundschnitt zum Rand führen}"
+      },
+      {
+       "wenn": "aR > d3",
+       "t": "\\quad a_R = #aR:0#\\,\\mathrm{cm} > 3d \\;\\Rightarrow\\; \\text{Normalfall wie Innenstütze}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "d3",
+       "expr": "3*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "3d",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Öffnung berücksichtigen?",
+     "folie": "21",
+     "formel": [
+      "a_O \\le 6d"
+     ],
+     "einsetzen": [
+      "6d = 6 \\cdot #dcm:1# = #d6:1#\\,\\mathrm{cm}",
+      {
+       "wenn": "aO <= d6",
+       "t": "\\quad a_O = #aO:0#\\,\\mathrm{cm} \\le 6d \\;\\Rightarrow\\; \\text{Rundschnitt abmindern}"
+      },
+      {
+       "wenn": "aO > d6",
+       "t": "\\quad a_O = #aO:0#\\,\\mathrm{cm} > 6d \\;\\Rightarrow\\; \\text{Öffnung ohne Einfluss}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "d6",
+       "expr": "6*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "6d",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Ersatzbreite der Öffnung",
+     "folie": "22",
+     "text": "Für $l_1 \\le l_2$ zählt die Breite $l_1$, für $l_1 > l_2$ das geometrische Mittel.",
+     "formel": [
+      "b_O = l_1 \\ (l_1 \\le l_2), \\qquad b_O = \\sqrt{l_1\\,l_2} \\ (l_1 > l_2)"
+     ],
+     "einsetzen": [
+      {
+       "wenn": "l1 <= l2",
+       "t": "l_1 = #l1:0# \\le l_2 = #l2:0# \\;\\Rightarrow\\; b_O = #bO:1#\\,\\mathrm{cm}"
+      },
+      {
+       "wenn": "l1 > l2",
+       "t": "l_1 = #l1:0# > l_2 = #l2:0# \\;\\Rightarrow\\; b_O = \\sqrt{#l1:0# \\cdot #l2:0#} = #bO:1#\\,\\mathrm{cm}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "bO",
+       "expr": "l1 <= l2 ? l1 : Math.sqrt(l1*l2)",
+       "d": 1,
+       "frage": true,
+       "label": "b_O",
+       "einheit": "cm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Einwirkung mit konstantem Faktor",
+   "teil": "2",
+   "text": "Eine #lage# einer regelmäßigen, ausgesteiften Flachdecke ($l_x/l_y$ innerhalb $0{,}8 \\dots 1{,}25$, Gleichlast) erhält $V_{Ed} = #V:0#\\,\\mathrm{kN}$. Der kritische Rundschnitt ist $u_1 = #u1:2#\\,\\mathrm{m}$, die mittlere Nutzhöhe $d = #d:0#\\,\\mathrm{mm}$. Bestimmen Sie $\\beta$ und $v_{Ed}$.",
+   "params": {
+    "art": {
+     "werte": [
+      0,
+      1,
+      2
+     ]
+    },
+    "V": {
+     "min": 250,
+     "max": 900,
+     "step": 10
+    },
+    "u1": {
+     "min": 2.0,
+     "max": 5.0,
+     "step": 0.05
+    },
+    "d": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Konstanter Faktor",
+     "folie": "9",
+     "text": "Innenstütze 1,10 – Randstütze 1,40 – Eckstütze 1,50.",
+     "formel": [
+      "\\beta = \\beta(\\text{Stützenlage})"
+     ],
+     "einsetzen": [
+      "\\text{#lage#: } \\beta = #b:2#"
+     ],
+     "werte": [
+      {
+       "id": "lage",
+       "expr": "['Innenstütze', 'Randstütze', 'Eckstütze'][art]"
+      },
+      {
+       "id": "b",
+       "expr": "[1.10, 1.40, 1.50][art]",
+       "d": 2,
+       "frage": true,
+       "label": "\\beta",
+       "einheit": "–"
+      }
+     ]
+    },
+    {
+     "titel": "Mittlere Beanspruchung",
+     "folie": "4–5",
+     "formel": [
+      "v_{Ed,V} = \\dfrac{V_{Ed}}{u_1\\,d}"
+     ],
+     "einsetzen": [
+      "v_{Ed,V} = \\dfrac{#VMN:3#\\,\\mathrm{MN}}{#u1:2#\\,\\mathrm{m} \\cdot #dm:3#\\,\\mathrm{m}} = #vV:3#\\,\\mathrm{MN/m^2}"
+     ],
+     "werte": [
+      {
+       "id": "VMN",
+       "expr": "V/1000",
+       "d": 3
+      },
+      {
+       "id": "dm",
+       "expr": "d/1000",
+       "d": 3
+      },
+      {
+       "id": "vV",
+       "expr": "VMN/(u1*dm)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Ed,V}",
+       "einheit": "MN/m²"
+      }
+     ]
+    },
+    {
+     "titel": "Maßgebende Einwirkung",
+     "folie": "5",
+     "formel": [
+      "v_{Ed} = \\beta \\cdot v_{Ed,V}"
+     ],
+     "einsetzen": [
+      "v_{Ed} = #b:2# \\cdot #vV:3# = #vEd:3#\\,\\mathrm{MN/m^2}"
+     ],
+     "werte": [
+      {
+       "id": "vEd",
+       "expr": "b*vV",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Ed}",
+       "einheit": "MN/m²"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "β an einer runden Innenstütze",
+   "teil": "2",
+   "text": "Eine runde Innenstütze ($D = #D:0#\\,\\mathrm{cm}$) einer Flachdecke mit $d = #d:0#\\,\\mathrm{mm}$ wird mit den Ausmitten $e_x = #ex:1#\\,\\mathrm{cm}$ und $e_y = #ey:1#\\,\\mathrm{cm}$ belastet. Bestimmen Sie $\\beta$ nach dem genaueren Verfahren.",
+   "params": {
+    "D": {
+     "werte": [
+      30,
+      35,
+      40,
+      45,
+      50,
+      60
+     ]
+    },
+    "d": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    },
+    "ex": {
+     "min": 0,
+     "max": 25,
+     "step": 0.5
+    },
+    "ey": {
+     "min": 0,
+     "max": 25,
+     "step": 0.5
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Resultierende Ausmitte",
+     "folie": "21",
+     "formel": [
+      "e = \\sqrt{e_x^2 + e_y^2}"
+     ],
+     "einsetzen": [
+      "e = \\sqrt{#ex:1#^2 + #ey:1#^2} = #e:2#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "e",
+       "expr": "Math.hypot(ex, ey)",
+       "d": 2,
+       "frage": true,
+       "label": "e",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Lasterhöhungsfaktor",
+     "folie": "21",
+     "formel": [
+      "\\beta = 1 + 0{,}6\\,\\pi\\,\\dfrac{e}{D + 4d} \\ge 1{,}10"
+     ],
+     "einsetzen": [
+      "\\beta = 1 + 0{,}6\\pi \\cdot \\dfrac{#e:2#}{#D:0# + 4 \\cdot #dcm:1#} = #b0:3#",
+      {
+       "wenn": "b0 < 1.1",
+       "t": "\\quad < 1{,}10 \\;\\Rightarrow\\; \\beta = 1{,}10"
+      },
+      {
+       "wenn": "b0 >= 1.1",
+       "t": "\\quad \\ge 1{,}10 \\;\\checkmark"
+      }
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "b0",
+       "expr": "1 + 0.6*Math.PI*e/(D + 4*dcm)",
+       "d": 3
+      },
+      {
+       "id": "b",
+       "expr": "Math.max(1.1, b0)",
+       "d": 3,
+       "frage": true,
+       "label": "\\beta",
+       "einheit": "–"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "β an einer rechteckigen Innenstütze",
+   "teil": "2",
+   "text": "Eine rechteckige Innenstütze $c_y/c_z = #cy:0#/#cz:0#\\,\\mathrm{cm}$ ($c_y$ in $y$-, $c_z$ in $z$-Richtung) trägt eine Decke mit $d = #d:0#\\,\\mathrm{mm}$. Der Schwerpunkt der Lasteinzugsfläche liegt um $e_y = #ey:1#\\,\\mathrm{cm}$ und $e_z = #ez:1#\\,\\mathrm{cm}$ neben der Stützenmitte. Bestimmen Sie die Rundschnittmaße und $\\beta$.",
+   "params": {
+    "cy": {
+     "werte": [
+      30,
+      35,
+      40,
+      50
+     ]
+    },
+    "cz": {
+     "werte": [
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "d": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    },
+    "ey": {
+     "min": 0,
+     "max": 30,
+     "step": 0.5
+    },
+    "ez": {
+     "min": 0,
+     "max": 30,
+     "step": 0.5
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Abmessungen des Rundschnitts",
+     "folie": "23",
+     "text": "Stützenseite plus zweimal $2d$.",
+     "formel": [
+      "b_y = c_y + 4d, \\qquad b_z = c_z + 4d"
+     ],
+     "einsetzen": [
+      "b_y = #cy:0# + 4 \\cdot #dcm:1# = #by:1#\\,\\mathrm{cm}, \\qquad b_z = #cz:0# + 4 \\cdot #dcm:1# = #bz:1#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "by",
+       "expr": "cy + 4*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "b_y",
+       "einheit": "cm"
+      },
+      {
+       "id": "bz",
+       "expr": "cz + 4*dcm",
+       "d": 1
+      }
+     ]
+    },
+    {
+     "titel": "Lasterhöhungsfaktor",
+     "folie": "22",
+     "formel": [
+      "\\beta = 1 + 1{,}8\\,\\sqrt{\\left(\\dfrac{e_y}{b_z}\\right)^2 + \\left(\\dfrac{e_z}{b_y}\\right)^2} \\ge 1{,}10"
+     ],
+     "einsetzen": [
+      "\\beta = 1 + 1{,}8 \\cdot \\sqrt{\\left(\\dfrac{#ey:1#}{#bz:1#}\\right)^2 + \\left(\\dfrac{#ez:1#}{#by:1#}\\right)^2} = #b0:3#",
+      {
+       "wenn": "b0 < 1.1",
+       "t": "\\quad < 1{,}10 \\;\\Rightarrow\\; \\beta = 1{,}10"
+      },
+      {
+       "wenn": "b0 >= 1.1",
+       "t": "\\quad \\ge 1{,}10 \\;\\checkmark"
+      }
+     ],
+     "werte": [
+      {
+       "id": "b0",
+       "expr": "1 + 1.8*Math.sqrt(Math.pow(ey/bz, 2) + Math.pow(ez/by, 2))",
+       "d": 3
+      },
+      {
+       "id": "b",
+       "expr": "Math.max(1.1, b0)",
+       "d": 3,
+       "frage": true,
+       "label": "\\beta",
+       "einheit": "–"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Vollplastischer Ansatz an einer Rechteckstütze",
+   "teil": "2",
+   "text": "An einer rechteckigen Innenstütze $c_1/c_2 = #c1:0#/#c2:0#\\,\\mathrm{cm}$ ($c_1$ parallel zur Ausmitte) wirken $V_{Ed} = #V:0#\\,\\mathrm{kN}$ und $M_{Ed} = #M:0#\\,\\mathrm{kNm}$; $d = #d:0#\\,\\mathrm{mm}$. Das vollplastische Widerstandsmoment des Rundschnitts einer Rechteckstütze ist $W_1 = c_1^2/2 + c_1 c_2 + 4 c_2 d + 16 d^2 + 2\\pi d c_1$. Bestimmen Sie $k$ (linear interpoliert), $u_1$, $W_1$ und $\\beta$.",
+   "params": {
+    "c1": {
+     "werte": [
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "c2": {
+     "werte": [
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    "V": {
+     "min": 300,
+     "max": 900,
+     "step": 10
+    },
+    "M": {
+     "min": 10,
+     "max": 90,
+     "step": 5
+    },
+    "d": {
+     "min": 180,
+     "max": 300,
+     "step": 5
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Beiwert k",
+     "folie": "18",
+     "text": "Tabelle: ≤ 0,5 → 0,45; 1,0 → 0,60; 2,0 → 0,70; ≥ 3,0 → 0,80; dazwischen linear.",
+     "formel": [
+      "k = k\\left(c_1/c_2\\right)"
+     ],
+     "einsetzen": [
+      "\\dfrac{c_1}{c_2} = \\dfrac{#c1:0#}{#c2:0#} = #r:2# \\;\\Rightarrow\\; k = #k:3#"
+     ],
+     "werte": [
+      {
+       "id": "r",
+       "expr": "c1/c2",
+       "d": 2
+      },
+      {
+       "id": "k",
+       "expr": "r <= 0.5 ? 0.45 : r <= 1 ? 0.45 + (r - 0.5)*0.3 : r <= 2 ? 0.6 + (r - 1)*0.1 : r <= 3 ? 0.7 + (r - 2)*0.1 : 0.8",
+       "d": 3,
+       "frage": true,
+       "label": "k",
+       "einheit": "–"
+      }
+     ]
+    },
+    {
+     "titel": "Rundschnitt und Widerstandsmoment",
+     "folie": "18–19",
+     "formel": [
+      "u_1 = 2\\,(c_1 + c_2) + 4\\pi d, \\qquad W_1 = \\tfrac{c_1^2}{2} + c_1 c_2 + 4 c_2 d + 16 d^2 + 2\\pi d c_1"
+     ],
+     "einsetzen": [
+      "u_1 = 2 \\cdot (#c1:0# + #c2:0#) + 4\\pi \\cdot #dcm:1# = #u1:1#\\,\\mathrm{cm}",
+      "W_1 = \\tfrac{#c1:0#^2}{2} + #c1:0# \\cdot #c2:0# + 4 \\cdot #c2:0# \\cdot #dcm:1# + 16 \\cdot #dcm:1#^2 + 2\\pi \\cdot #dcm:1# \\cdot #c1:0# = #W1:0#\\,\\mathrm{cm^2}"
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "u1",
+       "expr": "2*(c1 + c2) + 4*Math.PI*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "u_1",
+       "einheit": "cm"
+      },
+      {
+       "id": "W1",
+       "expr": "c1*c1/2 + c1*c2 + 4*c2*dcm + 16*dcm*dcm + 2*Math.PI*dcm*c1",
+       "d": 0,
+       "frage": true,
+       "label": "W_1",
+       "einheit": "cm²"
+      }
+     ]
+    },
+    {
+     "titel": "Lasterhöhungsfaktor",
+     "folie": "17",
+     "text": "$M_{Ed}/V_{Ed}$ in cm einsetzen, damit die Einheiten zu $u_1/W_1$ in 1/cm passen.",
+     "formel": [
+      "\\beta = 1 + k\\,\\dfrac{M_{Ed}}{V_{Ed}}\\,\\dfrac{u_1}{W_1} \\ge 1{,}10"
+     ],
+     "einsetzen": [
+      "\\dfrac{M_{Ed}}{V_{Ed}} = \\dfrac{#M:0#\\,\\mathrm{kNm}}{#V:0#\\,\\mathrm{kN}} = #eM:2#\\,\\mathrm{cm}",
+      "\\beta = 1 + #k:3# \\cdot #eM:2# \\cdot \\dfrac{#u1:1#}{#W1:0#} = #b0:3#",
+      {
+       "wenn": "b0 < 1.1",
+       "t": "\\quad < 1{,}10 \\;\\Rightarrow\\; \\beta = 1{,}10"
+      },
+      {
+       "wenn": "b0 >= 1.1",
+       "t": "\\quad \\ge 1{,}10 \\;\\checkmark"
+      }
+     ],
+     "werte": [
+      {
+       "id": "eM",
+       "expr": "M/V*100",
+       "d": 2
+      },
+      {
+       "id": "b0",
+       "expr": "1 + k*eM*u1/W1",
+       "d": 3
+      },
+      {
+       "id": "b",
+       "expr": "Math.max(1.1, b0)",
+       "d": 3,
+       "frage": true,
+       "label": "\\beta",
+       "einheit": "–"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "buchbeispiele": {
+  "quelle": "Finckh: Stahlbetonkonstruktion",
+  "auflage": "Springer Vieweg 2023",
+  "beispiele": [
+   {
+    "id": "durchstanzen",
+    "titel": "Innenstütze ohne Durchstanzbewehrung",
+    "untertitel": "Rundschnitt, Lasterhöhungsfaktor β, Nachweis v_Ed ≤ v_Rd,c, Mindestmoment, Kollapsbewehrung",
+    "quelle": "Finckh: Stahlbetonkonstruktion",
+    "auflage": "Springer Vieweg 2023",
+    "abschnitt": "Abschn. 7.5, S. 300–307",
+    "kap": "7.5",
+    "system": "durchstanzen",
+    "abb2": "Lasterhöhungsfaktor: Sektorbeanspruchung und Vergleich der Verfahren",
+    "aufgabe": "Flachdecke einer offenen Lagerhalle (C30/37, XC3), $h = 30\\,\\mathrm{cm}$, Stützenraster 4,00 m in $x$ und 5,50 m in $y$, Rechteckstützen 30 × 40 cm. Für die maßgebende Innenstütze S-B-2 wird der Durchstanznachweis ohne Durchstanzbewehrung geführt: Lasteinzugsfläche und Stützenkraft, kritischer Rundschnitt, Lasterhöhungsfaktor nach drei Verfahren, Durchstanzwiderstand, erforderliche Längsbewehrung, Mindestmoment und Kollapsbewehrung. Aus der Biegebemessung liegen über der Stütze 9 cm²/m kreuzweise.",
+    "fest": [
+     [
+      "Beton",
+      "C30/37, XC3"
+     ],
+     [
+      "Bewehrung",
+      "B500, Ø16 kreuzweise"
+     ],
+     [
+      "Stütze",
+      "Innenstütze S-B-2"
+     ],
+     [
+      "System",
+      "ausgesteift, 4 × 3 Felder"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C30/37",
+      "werte": [
+       "C25/30",
+       "C30/37",
+       "C35/45",
+       "C40/50",
+       "C45/55"
+      ]
+     },
+     {
+      "id": "xk",
+      "label": "Expositionsklasse",
+      "typ": "auswahl",
+      "wert": "XC3",
+      "werte": [
+       "XC1",
+       "XC2",
+       "XC3",
+       "XC4"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "a",
+      "label": "Stützenseite $a$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "b",
+      "label": "Stützenseite $b$",
+      "einheit": "m",
+      "wert": 0.4,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "lx",
+      "label": "Stützweite $l_x$",
+      "einheit": "m",
+      "wert": 4.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "ly",
+      "label": "Stützweite $l_y$",
+      "einheit": "m",
+      "wert": 5.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gk2",
+      "label": "Ausbaulast $g_{k2}$",
+      "einheit": "kN/m²",
+      "wert": 0.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk",
+      "label": "Verkehrslast $q_k$",
+      "einheit": "kN/m²",
+      "wert": 5.0,
+      "step": 0.1,
+      "d": 2
+     },
+     {
+      "id": "asl",
+      "label": "Obere Bewehrung $a_s$",
+      "einheit": "cm²/m",
+      "wert": 9.0,
+      "step": 0.1,
+      "d": 1
+     }
+    ],
+    "konstanten": {},
+    "ergebnisse": [
+     {
+      "titel": "Stützenkraft",
+      "wert": "VEd",
+      "d": 0,
+      "einheit": "kN",
+      "sub": "$A_{LE} = #ALE:2#\\,\\mathrm{m^2}$"
+     },
+     {
+      "titel": "Kritischer Rundschnitt",
+      "wert": "u1",
+      "d": 2,
+      "einheit": "m",
+      "sub": "$d = #dcm:1#\\,\\mathrm{cm}$"
+     },
+     {
+      "titel": "Lasterhöhungsfaktor",
+      "wert": "beta",
+      "d": 3,
+      "einheit": "",
+      "sub": "Sektoren: $#bS:2#$"
+     },
+     {
+      "titel": "Durchstanznachweis",
+      "wert": "eta",
+      "d": 2,
+      "eta": "eta",
+      "einheit": "",
+      "sub": "$v_{Ed} = #vEd:3#$, $v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}$"
+     },
+     {
+      "titel": "Obere Bewehrung",
+      "wert": "asG",
+      "d": 1,
+      "einheit": "cm²/m",
+      "sub": "erforderlich $#ase:1#\\,\\mathrm{cm^2/m}$"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "7.5.2 Lastermittlung",
+      "seite": 302,
+      "titel": "Bemessungslast der Decke",
+      "frage": "Bestimme die Bemessungsflächenlast $e_d$ aus Eigengewicht, Ausbaulast und Verkehrslast.",
+      "formel": [
+       "e_d = 1{,}35 \\cdot (25\\,\\mathrm{kN/m^3} \\cdot h + g_{k2}) + 1{,}5 \\cdot q_k"
+      ],
+      "einsetzen": [
+       "e_d = 1{,}35 \\cdot (25 \\cdot #h:2# + #gk2:2#) + 1{,}5 \\cdot #qk:2# = #ed:2#\\,\\mathrm{kN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "ed",
+        "label": "e_d",
+        "einheit": "kN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "ed",
+        "expr": "1.35*(25*h + gk2) + 1.5*qk",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.2 Lastermittlung",
+      "seite": 302,
+      "titel": "Lasteinzugsfläche und Stützenkraft",
+      "skript": "Skript Durchstanzen Teil 2, Folie 11–13",
+      "frage": "Bestimme die Lasteinzugsfläche der Innenstütze S-B-2 aus den Querkraft-Nulldurchgängen und daraus $V_{Ed}$.",
+      "text": "Abb. 7.31: In $x$ (Vierfeldträger, $l_x$) liegen die Nulldurchgänge $0{,}607\\,l_x$ links und $0{,}536\\,l_x$ rechts der Stütze, in $y$ (Dreifeldträger, $l_y$) $0{,}6\\,l_y$ und $0{,}5\\,l_y$.",
+      "formel": [
+       "L_x = (0{,}607 + 0{,}536)\\,l_x, \\qquad L_y = (0{,}6 + 0{,}5)\\,l_y, \\qquad V_{Ed} = e_d \\cdot L_x \\cdot L_y"
+      ],
+      "einsetzen": [
+       "L_x = #xl:3# + #xr:3# = #Lx:3#\\,\\mathrm{m}, \\qquad L_y = #yo:2# + #yu:2# = #Ly:2#\\,\\mathrm{m}",
+       "V_{Ed} = #ed:2# \\cdot #Lx:3# \\cdot #Ly:2# = #VEd:0#\\,\\mathrm{kN}"
+      ],
+      "pruefen": [
+       {
+        "id": "ALE",
+        "label": "A_{LE}",
+        "einheit": "m²"
+       },
+       {
+        "id": "VEd",
+        "label": "V_{Ed}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "xl",
+        "expr": "0.607*lx",
+        "d": 3
+       },
+       {
+        "id": "xr",
+        "expr": "0.536*lx",
+        "d": 3
+       },
+       {
+        "id": "yo",
+        "expr": "0.6*ly",
+        "d": 2
+       },
+       {
+        "id": "yu",
+        "expr": "0.5*ly",
+        "d": 2
+       },
+       {
+        "id": "Lx",
+        "expr": "xl + xr",
+        "d": 3
+       },
+       {
+        "id": "Ly",
+        "expr": "yo + yu",
+        "d": 2
+       },
+       {
+        "id": "ALE",
+        "expr": "Lx*Ly",
+        "d": 2
+       },
+       {
+        "id": "VEd",
+        "expr": "ed*ALE",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.3 Kritischer Rundschnitt",
+      "seite": 302,
+      "titel": "Statische Nutzhöhen",
+      "skript": "Skript Durchstanzen Teil 1, Folie 16–17",
+      "frage": "Bestimme die Nutzhöhen der beiden Lagen (Ø16, #xk#) und die mittlere Nutzhöhe.",
+      "formel": [
+       "d_y = h - c_{nom} - \\dfrac{\\phi}{2}, \\qquad d_x = h - c_{nom} - \\phi - \\dfrac{\\phi}{2}, \\qquad d = \\dfrac{d_x + d_y}{2}"
+      ],
+      "einsetzen": [
+       "c_{nom} = #cmin:0# + #dc:0# = #cnom:0#\\,\\mathrm{mm}",
+       "d_y = #hcm:1# - #cnomcm:1# - 0{,}8 = #dycm:1#\\,\\mathrm{cm}, \\qquad d_x = #hcm:1# - #cnomcm:1# - 1{,}6 - 0{,}8 = #dxcm:1#\\,\\mathrm{cm}",
+       "d = \\dfrac{#dxcm:1# + #dycm:1#}{2} = #dcm:1#\\,\\mathrm{cm}"
+      ],
+      "notiz": "Im Buch sind die Indizes x und y bei den Formeln vertauscht; die Zahlen (25,7 / 24,1 / 24,9 cm) sind richtig.",
+      "pruefen": [
+       {
+        "id": "dcm",
+        "label": "d",
+        "einheit": "cm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "cmin",
+        "expr": "Math.max(expo(xk).cdur, 16)",
+        "d": 0
+       },
+       {
+        "id": "dc",
+        "expr": "expo(xk).dc",
+        "d": 0
+       },
+       {
+        "id": "cnom",
+        "expr": "cmin + dc",
+        "d": 0
+       },
+       {
+        "id": "cnomcm",
+        "expr": "cnom/10",
+        "d": 1
+       },
+       {
+        "id": "hcm",
+        "expr": "h*100",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "hcm - cnomcm - 0.8",
+        "d": 1
+       },
+       {
+        "id": "dxcm",
+        "expr": "hcm - cnomcm - 2.4",
+        "d": 1
+       },
+       {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 1
+       },
+       {
+        "id": "d",
+        "expr": "dcm/100",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.3 Kritischer Rundschnitt",
+      "seite": 302,
+      "titel": "Kritischer Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 1, Folie 17–18",
+      "frage": "Berechne den Stützenumfang $u_0$ und den kritischen Rundschnitt $u_1$ im Abstand $2d$.",
+      "text": "Rechteckstütze $a/b$: gerade Abschnitte wie die Stützenseiten, an den Ecken Viertelkreise mit Radius $2d$. Die vereinfachte Form gilt, solange $u_0 \\le 12\\,d$.",
+      "formel": [
+       "u_0 = 2\\,(a + b), \\qquad u_1 = u_0 + 2\\pi \\cdot 2d"
+      ],
+      "einsetzen": [
+       "u_0 = 2 \\cdot (#acm:0# + #bcm:0#) = #u0:0#\\,\\mathrm{cm} \\le 12\\,d = #d12:0#\\,\\mathrm{cm}",
+       {
+        "wenn": "u0 <= d12",
+        "t": "\\quad\\checkmark"
+       },
+       {
+        "wenn": "u0 > d12",
+        "t": "\\quad\\text{überschritten – Rundschnitt gesondert festlegen}"
+       },
+       "u_1 = #u0:0# + 4\\pi \\cdot #dcm:1# = #u1cm:1#\\,\\mathrm{cm} = #u1:2#\\,\\mathrm{m}"
+      ],
+      "pruefen": [
+       {
+        "id": "u1",
+        "label": "u_1",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "acm",
+        "expr": "a*100",
+        "d": 0
+       },
+       {
+        "id": "bcm",
+        "expr": "b*100",
+        "d": 0
+       },
+       {
+        "id": "u0",
+        "expr": "2*(acm + bcm)",
+        "d": 0
+       },
+       {
+        "id": "d12",
+        "expr": "12*dcm",
+        "d": 0
+       },
+       {
+        "id": "u1cm",
+        "expr": "u0 + 4*Math.PI*dcm",
+        "d": 1
+       },
+       {
+        "id": "u1",
+        "expr": "u1cm/100",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.4 Belastung im kritischen Rundschnitt",
+      "seite": 303,
+      "titel": "β mit konstanten Faktoren?",
+      "skript": "Skript Durchstanzen Teil 2, Folie 8–9",
+      "frage": "Prüfe, ob der konstante Faktor $\\beta = 1{,}10$ für die Innenstütze verwendet werden darf.",
+      "formel": [
+       "0{,}8 \\le \\dfrac{l_y}{l_x} \\le 1{,}25"
+      ],
+      "einsetzen": [
+       "\\dfrac{l_y}{l_x} = \\dfrac{#ly:2#}{#lx:2#} = #v:3#",
+       {
+        "wenn": "v >= 0.8 - 1e-9 && v <= 1.25 + 1e-9",
+        "t": "\\quad\\checkmark\\ \\beta = 1{,}10 \\text{ wäre zulässig}"
+       },
+       {
+        "wenn": "!(v >= 0.8 - 1e-9 && v <= 1.25 + 1e-9)",
+        "t": "\\quad\\text{außerhalb – konstanter Faktor nicht zulässig}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "v",
+        "label": "l_y/l_x",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "v",
+        "expr": "ly/lx",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.4 Belastung im kritischen Rundschnitt",
+      "seite": 303,
+      "titel": "β mit der Sektorenmethode",
+      "skript": "Skript Durchstanzen Teil 2, Folie 11–13",
+      "frage": "Teile jeden Quadranten der Lasteinzugsfläche in vier 22,5°-Sektoren, suche die größte Sektorfläche und bestimme $\\beta$.",
+      "text": "Wie im Buch wird jedem Sektor vereinfacht $u_1/16$ zugeordnet. Die Sektorfläche ergibt sich aus dem Rechteck des Quadranten und den Strahlen unter 22,5°, 45° und 67,5° (Abb. 7.33).",
+      "formel": [
+       "v_{Ed,m} = \\dfrac{V_{Ed}}{u_1}, \\qquad v_{Ed,\\max} = e_d\\,\\dfrac{A_{i,\\max}}{u_1/16}, \\qquad \\beta = \\dfrac{v_{Ed,\\max}}{v_{Ed,m}}"
+      ],
+      "einsetzen": [
+       "v_{Ed,m} = \\dfrac{#VEd:0#\\,\\mathrm{kN}}{#u1:2#\\,\\mathrm{m}} = #vm:1#\\,\\mathrm{kN/m}",
+       "A_{i,\\max} = #Amax:2#\\,\\mathrm{m^2} \\;\\Rightarrow\\; v_{Ed,\\max} = #ed:2# \\cdot \\dfrac{#Amax:2#}{#u1:2#/16} = #vmax:1#\\,\\mathrm{kN/m}",
+       "\\beta_{Sektor} = \\dfrac{#vmax:1#}{#vm:1#} = #bS:2#"
+      ],
+      "notiz": "Das Buch nennt β = 1,62 „anwendbar, aber weit auf der sicheren Seite“ und rechnet mit dem genaueren Verfahren weiter.",
+      "pruefen": [
+       {
+        "id": "Amax",
+        "label": "A_{i,\\max}",
+        "einheit": "m²"
+       },
+       {
+        "id": "bS",
+        "label": "\\beta",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "vm",
+        "expr": "VEd/u1",
+        "d": 1
+       },
+       {
+        "id": "Amax",
+        "expr": "Math.max(...sektoren(xl, xr, yo, yu))",
+        "d": 2
+       },
+       {
+        "id": "vmax",
+        "expr": "ed*Amax/(u1/16)",
+        "d": 1
+       },
+       {
+        "id": "bS",
+        "expr": "vmax/vm",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.4 Belastung im kritischen Rundschnitt",
+      "seite": 304,
+      "titel": "β mit dem genaueren Verfahren",
+      "skript": "Skript Durchstanzen Teil 2, Folie 22–23",
+      "frage": "Bestimme die Ausmitten der Lasteinzugsfläche zur Stützenmitte und $\\beta$ nach der Formel für rechteckige Innenstützen.",
+      "text": "Die Ausmitte ist der Abstand vom Schwerpunkt der Lasteinzugsfläche zur Stützenmitte (Abb. 7.34). $b_z = b + 4d$ und $b_y = a + 4d$ sind die Maße des Rundschnitts.",
+      "formel": [
+       "e_y = \\dfrac{L_{x,l} - L_{x,r}}{2}, \\quad e_z = \\dfrac{L_{y,o} - L_{y,u}}{2}, \\quad \\beta = 1 + 1{,}8\\,\\sqrt{\\left(\\dfrac{e_y}{b_z}\\right)^2 + \\left(\\dfrac{e_z}{b_y}\\right)^2} \\ge 1{,}10"
+      ],
+      "einsetzen": [
+       "e_y = \\dfrac{#xl:3# - #xr:3#}{2} = #ey:1#\\,\\mathrm{cm}, \\qquad e_z = \\dfrac{#yo:2# - #yu:2#}{2} = #ez:1#\\,\\mathrm{cm}",
+       "b_z = #bcm:0# + 4 \\cdot #dcm:1# = #bz:1#\\,\\mathrm{cm}, \\qquad b_y = #acm:0# + 4 \\cdot #dcm:1# = #by:1#\\,\\mathrm{cm}",
+       "\\beta = 1 + 1{,}8 \\cdot \\sqrt{\\left(\\dfrac{#ey:1#}{#bz:1#}\\right)^2 + \\left(\\dfrac{#ez:1#}{#by:1#}\\right)^2} = #b0:3#",
+       {
+        "wenn": "b0 < 1.1",
+        "t": "\\quad < 1{,}10 \\;\\Rightarrow\\; \\beta = 1{,}10"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "beta",
+        "label": "\\beta",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "ey",
+        "expr": "(xl - xr)/2*100",
+        "d": 1
+       },
+       {
+        "id": "ez",
+        "expr": "(yo - yu)/2*100",
+        "d": 1
+       },
+       {
+        "id": "bz",
+        "expr": "bcm + 4*dcm",
+        "d": 1
+       },
+       {
+        "id": "by",
+        "expr": "acm + 4*dcm",
+        "d": 1
+       },
+       {
+        "id": "b0",
+        "expr": "1 + 1.8*Math.sqrt(Math.pow(ey/bz, 2) + Math.pow(ez/by, 2))",
+        "d": 3
+       },
+       {
+        "id": "beta",
+        "expr": "Math.max(1.1, b0)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.4 Belastung im kritischen Rundschnitt",
+      "seite": 305,
+      "titel": "Einwirkung im kritischen Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 2, Folie 5",
+      "frage": "Berechne $v_{Ed}$ mit dem $\\beta$ aus dem genaueren Verfahren.",
+      "formel": [
+       "v_{Ed} = \\dfrac{\\beta \\cdot V_{Ed}}{u_1 \\cdot d}"
+      ],
+      "einsetzen": [
+       "v_{Ed} = \\dfrac{#beta:3# \\cdot #VEdMN:3#\\,\\mathrm{MN}}{#u1:2#\\,\\mathrm{m} \\cdot #d:3#\\,\\mathrm{m}} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "VEdMN",
+        "expr": "VEd/1000",
+        "d": 3
+       },
+       {
+        "id": "vEd",
+        "expr": "beta*VEdMN/(u1*d)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.5 Nachweis Durchstanzen",
+      "seite": 305,
+      "titel": "Vorfaktor und Maßstabsfaktor",
+      "frage": "Bestimme $C_{Rd,c}$ (Innenstütze, abhängig von $u_0/d$) und den Maßstabsfaktor $k$.",
+      "text": "Für Innenstützen mit $u_0/d < 4$ wird $C_{Rd,c}$ abgemindert.",
+      "formel": [
+       "C_{Rd,c} = \\dfrac{0{,}18}{\\gamma_C} = 0{,}12 \\ \\ (u_0/d \\ge 4), \\qquad C_{Rd,c} = \\dfrac{0{,}18}{\\gamma_C}\\left(0{,}1\\,\\dfrac{u_0}{d} + 0{,}6\\right) \\ \\ (u_0/d < 4)",
+       "k = 1 + \\sqrt{\\dfrac{200}{d\\,[\\mathrm{mm}]}} \\le 2{,}0"
+      ],
+      "einsetzen": [
+       "\\dfrac{u_0}{d} = \\dfrac{#u0:0#}{#dcm:1#} = #u0d:2#",
+       {
+        "wenn": "u0d >= 4",
+        "t": "\\ge 4 \\;\\Rightarrow\\; C_{Rd,c} = 0{,}12"
+       },
+       {
+        "wenn": "u0d < 4",
+        "t": "< 4 \\;\\Rightarrow\\; C_{Rd,c} = 0{,}12 \\cdot (0{,}1 \\cdot #u0d:2# + 0{,}6) = #CRd:3#"
+       },
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k:2# \\le 2{,}0"
+      ],
+      "notiz": "Im Buch fehlt in der Formel für k die Wurzel; gerechnet ist richtig (k = 1,90).",
+      "pruefen": [
+       {
+        "id": "k",
+        "label": "k",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "u0d",
+        "expr": "u0/dcm",
+        "d": 2
+       },
+       {
+        "id": "CRd",
+        "expr": "u0d >= 4 ? 0.12 : 0.12*(0.1*u0d + 0.6)",
+        "d": 3
+       },
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.5 Nachweis Durchstanzen",
+      "seite": 305,
+      "titel": "Längsbewehrungsgrad",
+      "frage": "Berechne den Bewehrungsgrad aus der vorhandenen oberen Bewehrung $a_{s} = #asl:1#\\,\\mathrm{cm^2/m}$ (kreuzweise) und prüfe die Grenzen.",
+      "formel": [
+       "\\rho_l = \\sqrt{\\rho_{ly} \\cdot \\rho_{lz}} \\le \\min\\left(0{,}02;\\ 0{,}5\\,\\dfrac{f_{cd}}{f_{yd}}\\right), \\qquad \\rho_{li} = \\dfrac{a_s}{100\\,\\mathrm{cm} \\cdot d}"
+      ],
+      "einsetzen": [
+       "\\rho_l = \\dfrac{#asl:1#}{100 \\cdot #dcm:1#} = #rho:4#",
+       "\\min\\left(0{,}02;\\ 0{,}5 \\cdot \\dfrac{#fcd:1#}{435}\\right) = #rhomax:4#"
+      ],
+      "notiz": "Im Buch fehlt die Wurzel über dem Produkt; bei gleicher Bewehrung in beiden Richtungen ändert das nichts. Wie im Buch wird für beide Richtungen die mittlere Nutzhöhe verwendet.",
+      "pruefen": [
+       {
+        "id": "rho",
+        "label": "\\rho_l",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "fcd",
+        "expr": "0.85*fck/1.5",
+        "d": 1
+       },
+       {
+        "id": "rhomax",
+        "expr": "Math.min(0.02, 0.5*fcd/435)",
+        "d": 4
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(asl/(100*dcm), rhomax)",
+        "d": 4
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.5 Nachweis Durchstanzen",
+      "seite": 306,
+      "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+      "frage": "Berechne $v_{min}$ und $v_{Rd,c}$ (ohne Normalspannung, $\\sigma_{cp} = 0$) und führe den Nachweis.",
+      "formel": [
+       "v_{min} = \\dfrac{0{,}0525}{\\gamma_C}\\,k^{3/2}\\,f_{ck}^{1/2} \\quad (d \\le 600\\,\\mathrm{mm})",
+       "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min}"
+      ],
+      "einsetzen": [
+       "v_{min} = 0{,}035 \\cdot #k:2#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = #CRd:3# \\cdot #k:2# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc0:3#\\,\\mathrm{MN/m^2} \\;\\Rightarrow\\; v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} = #vEd:3# \\le v_{Rd,c} = #vRc:3# \\quad\\checkmark\\ \\text{Nachweis erfüllt}"
+       },
+       {
+        "wenn": "vEd > vRc",
+        "t": "v_{Ed} = #vEd:3# > v_{Rd,c} = #vRc:3# \\quad\\text{nicht erfüllt}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc0",
+        "expr": "CRd*k*Math.cbrt(100*rho*fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(vRc0, vmin)",
+        "d": 3
+       },
+       {
+        "id": "eta",
+        "expr": "vEd/vRc",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.5 Nachweis Durchstanzen",
+      "seite": 306,
+      "titel": "Erforderliche Längsbewehrung",
+      "frage": "Bestimme die Längsbewehrung, mit der der Nachweis ohne Durchstanzbewehrung gelingt, und wähle Stäbe Ø16.",
+      "text": "Gleichung für $v_{Rd,c}$ nach $\\rho_l$ auflösen; gewählt wird ein Stababstand von Ø16, der mindestens $a_{s,erf}$ liefert.",
+      "formel": [
+       "\\rho_{l,erf} = \\dfrac{1}{100\\,f_{ck}}\\left(\\dfrac{v_{Ed}}{C_{Rd,c}\\,k}\\right)^3, \\qquad a_{s,erf} = \\rho_{l,erf} \\cdot 100\\,\\mathrm{cm} \\cdot d"
+      ],
+      "einsetzen": [
+       {
+        "wenn": "vEd <= vRc",
+        "t": "\\text{Nachweis bereits erfüllt – vorhandene Bewehrung } #asl:1#\\,\\mathrm{cm^2/m} \\text{ genügt}"
+       },
+       {
+        "wenn": "vEd > vRc",
+        "t": "\\rho_{l,erf} = \\dfrac{1}{100 \\cdot #fck:0#}\\left(\\dfrac{#vEd:3#}{#CRd:3# \\cdot #k:2#}\\right)^3 = #rhoe:4#"
+       },
+       {
+        "wenn": "vEd > vRc && rhoe <= rhomax",
+        "t": "a_{s,erf} = #rhoe:4# \\cdot 100 \\cdot #dcm:1# = #ase:1#\\,\\mathrm{cm^2/m} \\;\\Rightarrow\\; \\text{gewählt } \\varnothing 16/#sG:1# = #asG:1#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "vEd > vRc && rhoe > rhomax",
+        "t": "> \\rho_{l,\\max} = #rhomax:4# \\;\\Rightarrow\\; \\text{Durchstanzbewehrung oder dickere Platte erforderlich}"
+       }
+      ],
+      "notiz": "Im Buch heißt der Wert Δρ bzw. Δa_s, gemeint ist aber die gesamte erforderliche Bewehrung (18,2 cm²/m, gewählt Ø16/10 = 20 cm²/m).",
+      "pruefen": [
+       {
+        "id": "ase",
+        "label": "a_{s,erf}",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "rhoe",
+        "expr": "Math.pow(vEd/(CRd*k), 3)/(100*fck)",
+        "d": 4
+       },
+       {
+        "id": "ase",
+        "expr": "vEd > vRc ? rhoe*100*dcm : asl",
+        "d": 1
+       },
+       {
+        "id": "sG",
+        "expr": "[25, 20, 15, 12.5, 10, 7.5].find(s => 201.1/s >= ase - 1e-9) || 7.5",
+        "d": 1
+       },
+       {
+        "id": "asG",
+        "expr": "vEd > vRc ? 201.1/sG : asl",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.6 Mindestmomente",
+      "seite": 306,
+      "titel": "Mindestmoment",
+      "skript": "Skript Flachdecken Teil 2, Folie 29–31",
+      "frage": "Bestimme das Mindestmoment an der Innenstütze und die zugehörige Bewehrung (Näherung mit $z = 0{,}9\\,d$).",
+      "formel": [
+       "m_{Ed} = \\eta \\cdot V_{Ed} = 0{,}125 \\cdot V_{Ed}, \\qquad a_{s,erf} = \\dfrac{m_{Ed}}{0{,}9\\,d \\cdot f_{yd}}"
+      ],
+      "einsetzen": [
+       "m_{Ed} = 0{,}125 \\cdot #VEd:0# = #mEd:1#\\,\\mathrm{kNm/m}",
+       "a_{s,erf} = \\dfrac{#mEdc:0#\\,\\mathrm{kNcm/m}}{0{,}9 \\cdot #dcm:1#\\,\\mathrm{cm} \\cdot 43{,}5\\,\\mathrm{kN/cm^2}} = #asm:1#\\,\\mathrm{cm^2/m}",
+       {
+        "wenn": "asm <= asG",
+        "t": "\\le #asG:1#\\,\\mathrm{cm^2/m} \\text{ vorhanden} \\;\\Rightarrow\\; \\text{nicht maßgebend}"
+       },
+       {
+        "wenn": "asm > asG",
+        "t": "> #asG:1#\\,\\mathrm{cm^2/m} \\text{ vorhanden} \\;\\Rightarrow\\; \\text{maßgebend – Bewehrung erhöhen}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "mEd",
+        "label": "m_{Ed}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "mEd",
+        "expr": "0.125*VEd",
+        "d": 1
+       },
+       {
+        "id": "mEdc",
+        "expr": "mEd*100",
+        "d": 0
+       },
+       {
+        "id": "asm",
+        "expr": "mEdc/(0.9*dcm*43.5)",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.5.7 Kollapsbewehrung",
+      "seite": 306,
+      "titel": "Kollapsbewehrung",
+      "frage": "Bestimme die untere Kollapsbewehrung über der Stütze aus der charakteristischen Stützenkraft.",
+      "text": "Sie verhindert nach einem Durchstanzen den fortschreitenden Einsturz; die Stäbe laufen in der unteren Lage durch die Stütze und werden außerhalb des Stanzkegels verankert.",
+      "formel": [
+       "e_k = 25 \\cdot h + g_{k2} + q_k, \\qquad V_{Ek} = e_k \\cdot A_{LE}, \\qquad A_{s,erf} = \\dfrac{V_{Ek}}{f_{yk}}"
+      ],
+      "einsetzen": [
+       "e_k = 25 \\cdot #h:2# + #gk2:2# + #qk:2# = #ek:2#\\,\\mathrm{kN/m^2}, \\qquad V_{Ek} = #ek:2# \\cdot #ALE:2# = #VEk:0#\\,\\mathrm{kN}",
+       "A_{s,erf} = \\dfrac{#VEk:0#\\,\\mathrm{kN}}{50\\,\\mathrm{kN/cm^2}} = #AsK:2#\\,\\mathrm{cm^2} \\;\\Rightarrow\\; \\text{gewählt } #nK:0#\\,\\varnothing 16 = #AsKg:2#\\,\\mathrm{cm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "AsK",
+        "label": "A_{s,erf}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "ek",
+        "expr": "25*h + gk2 + qk",
+        "d": 2
+       },
+       {
+        "id": "VEk",
+        "expr": "ek*ALE",
+        "d": 0
+       },
+       {
+        "id": "AsK",
+        "expr": "VEk/50",
+        "d": 2
+       },
+       {
+        "id": "nK",
+        "expr": "Math.max(2, Math.ceil(AsK/2.011 - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "AsKg",
+        "expr": "nK*2.011",
+        "d": 2
+       }
+      ]
+     }
+    ],
+    "einheiten": {}
+   }
+  ]
+ }
 }
