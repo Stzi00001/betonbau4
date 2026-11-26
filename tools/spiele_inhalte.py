@@ -86,6 +86,20 @@ ABLAEUFE = {
             "Stützenumfang $u_0$",
             "Rundschnitt im Abstand $2d$ mit gerundeten Ecken",
             "Abzüge für Rand ($\\le 3d$) und Öffnungen ($\\le 6d$)"]},
+
+    {"titel": "Widerstandsnachweis ohne Durchstanzbewehrung", "quelle": "Skript Durchstanzen Teil 3, Folie 14", "schritte": [
+        "$V_{Ed}$, $u_1$, $d$ und $\\beta$ übernehmen",
+        "Maßstabsfaktor $k$ und Längsbewehrungsgrad $\\rho_l$",
+        "Vorfaktor $C_{Rd,c}$ und ggf. $\\sigma_{cp}$",
+        "$v_{Rd,c}$ berechnen, Mindestwert $v_{min}$ beachten",
+        "$v_{Ed}$ mit $v_{Rd,c}$ vergleichen"]},
+    {"titel": "Beispiel Innenstütze S-B-2", "quelle": "Skript Durchstanzen Teil 4, Folie 2", "schritte": [
+        "System und Belastung der Flachdecke",
+        "Lasteinzugsfläche und Bemessungsquerkraft",
+        "Statische Nutzhöhen und kritischer Rundschnitt",
+        "Lasterhöhungsbeiwert $\\beta$",
+        "Durchstanznachweis und erforderliche Längsbewehrung",
+        "Mindestmomente, Kollapsbewehrung und Bewehrungsskizze"]},
     ],
 }
 
@@ -158,6 +172,9 @@ BEGRIFFE = {
         ("Stützenkopf", "Verstärkung, die den Bruchkegel vergrößert"),
         ("Schubriss", "Schräger Riss Richtung Stütze vor dem Bruch"),
         ("Exzentrizität", "Anderes Wort für Ausmitte $e$"),
+        ("Vorfaktor", "$C_{Rd,c}$, allgemein 0,12"),
+        ("Resttragfähigkeit", "Ziel der Kollapsbewehrung"),
+        ("Normalspannung", "$\\sigma_{cp}$, Druck positiv"),
     ],
 }
 

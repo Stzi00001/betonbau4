@@ -4,7 +4,7 @@
  "titel": "Durchstanznachweise",
  "untertitel": "Durchstanzen bei Flachdecken und Fundamenten nach DIN EN 1992-1-1, Abschnitt 6.4",
  "status": "teilweise",
- "statusText": "Skript Teil 1 und 2 sind eingearbeitet – Folien wie im Skript. Weitere Teile folgen.",
+ "statusText": "Skript Teil 1 bis 4 sind eingearbeitet – Folien wie im Skript. Weitere Teile (Durchstanzbewehrung) folgen.",
  "teile": [
   {
    "id": "1",
@@ -15,6 +15,16 @@
    "id": "2",
    "titel": "Teil 2 · Einwirkung und Lasterhöhungsfaktor β",
    "quelle": "Skript Durchstanzen Teil 2"
+  },
+  {
+   "id": "3",
+   "titel": "Teil 3 · Nachweis ohne Durchstanzbewehrung",
+   "quelle": "Skript Durchstanzen Teil 3"
+  },
+  {
+   "id": "4",
+   "titel": "Teil 4 · Beispiel ohne Durchstanzbewehrung",
+   "quelle": "Skript Durchstanzen Teil 4"
   }
  ],
  "karten": [
@@ -233,6 +243,126 @@
    "r": "Konstante Faktoren: schnell, enge Grenzen. Sektorenmethode: tatsächliche Lasteinzugsfläche. Plastischer Ansatz: Moment und Widerstandsmoment. Genauere Formeln: speziell für runde und rechteckige Innenstützen.",
    "folie": "24",
    "teil": "2"
+  },
+  {
+   "v": "Bemessungsablauf in vier Teilen",
+   "r": "Teil 1: Rundschnitt $u_1$ und Nutzhöhe $d$. Teil 2: Einwirkung $v_{Ed}$ und $\\beta$. Teil 3: Widerstand $v_{Rd,c}$. Zusätzlich: Mindestmomente und Kollapsbewehrung.",
+   "folie": "2",
+   "teil": "3"
+  },
+  {
+   "v": "Nachweisbedingung ohne Durchstanzbewehrung",
+   "r": "$v_{Ed} = \\beta\\,V_{Ed}/(u_1\\,d) \\le v_{Rd,c}$. Einwirkung und Widerstand werden als Spannungen verglichen, z. B. in N/mm² bzw. MN/m².",
+   "folie": "3–4",
+   "teil": "3"
+  },
+  {
+   "v": "Durchstanzwiderstand $v_{Rd,c}$",
+   "r": "$v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} + 0{,}10\\,\\sigma_{cp} \\ge v_{min} + 0{,}10\\,\\sigma_{cp}$ – wie beim Querkraftnachweis ohne Querkraftbewehrung, aber mit eigenem Vorfaktor. Die Gleichung ist nicht dimensionsrein: $f_{ck}$ und $\\sigma_{cp}$ in N/mm².",
+   "folie": "5",
+   "teil": "3"
+  },
+  {
+   "v": "Einflussgrößen auf $v_{Rd,c}$",
+   "r": "Vorfaktor $C_{Rd,c}$ (Stützengeometrie), Maßstabsfaktor $k$ (Nutzhöhe), Längsbewehrungsgrad $\\rho_l$, Betonfestigkeit $f_{ck}$, Normalspannung $\\sigma_{cp}$ (Druck positiv) und der Mindestwert $v_{min}$.",
+   "folie": "6",
+   "teil": "3"
+  },
+  {
+   "v": "Vorfaktor $C_{Rd,c}$",
+   "r": "Allgemein $C_{Rd,c} = 0{,}18/\\gamma_C = 0{,}12$. Bei Innenstützen mit $u_0/d < 4$ abgemindert: $C_{Rd,c} = \\dfrac{0{,}18}{\\gamma_C}\\left(0{,}1\\,\\dfrac{u_0}{d} + 0{,}6\\right) \\le \\dfrac{0{,}15}{\\gamma_C}$. Dafür wird $u_0$ (Stützenumfang) gebraucht, im Nachweis selbst $u_1$.",
+   "folie": "7–8",
+   "teil": "3"
+  },
+  {
+   "v": "Maßstabsfaktor $k$",
+   "r": "$k = 1 + \\sqrt{200/d} \\le 2{,}0$ mit $d$ in mm. Dickere Platten haben einen kleineren Faktor; bis $d = 200\\,\\mathrm{mm}$ gilt $k = 2{,}0$.",
+   "folie": "9",
+   "teil": "3"
+  },
+  {
+   "v": "Längsbewehrungsgrad $\\rho_l$",
+   "r": "Geometrisches Mittel beider Richtungen: $\\rho_l = \\sqrt{\\rho_{ly}\\,\\rho_{lz}} \\le 0{,}02$ und $\\le 0{,}5\\,f_{cd}/f_{yd}$. Gemittelt über eine Breite Stützenabmessung plus $3d$ je Seite; nur verankerte Zugbewehrung zählt.",
+   "folie": "10–11",
+   "teil": "3"
+  },
+  {
+   "v": "Mindestdurchstanzwiderstand",
+   "r": "$v_{min} = \\dfrac{0{,}0525}{\\gamma_C}\\,k^{3/2}\\,f_{ck}^{1/2}$ für $d \\le 600\\,\\mathrm{mm}$ und $\\dfrac{0{,}0375}{\\gamma_C}\\,k^{3/2}\\,f_{ck}^{1/2}$ für $d > 800\\,\\mathrm{mm}$.",
+   "folie": "12",
+   "teil": "3"
+  },
+  {
+   "v": "Betonnormalspannung $\\sigma_{cp}$",
+   "r": "$\\sigma_{cp} = (\\sigma_{cy} + \\sigma_{cz})/2$ mit $\\sigma_{cy} = N_{Ed,y}/A_{cy}$, $\\sigma_{cz} = N_{Ed,z}/A_{cz}$. Druck positiv; aus Normalkraft oder Vorspannung. Sie erhöht den Widerstand um $0{,}10\\,\\sigma_{cp}$.",
+   "folie": "13",
+   "teil": "3"
+  },
+  {
+   "v": "Ablauf des Widerstandsnachweises",
+   "r": "1. $V_{Ed}$, $u_1$, $d$, $\\beta$ übernehmen. 2. $k$ und $\\rho_l$. 3. $C_{Rd,c}$ und ggf. $\\sigma_{cp}$. 4. $v_{Rd,c}$ mit Mindestwert $v_{min}$. 5. $v_{Ed}$ mit $v_{Rd,c}$ vergleichen.",
+   "folie": "14",
+   "teil": "3"
+  },
+  {
+   "v": "Was tun, wenn $v_{Ed} > v_{Rd,c}$?",
+   "r": "Längsbewehrung erhöhen (größeres $\\rho_l$) oder Bauteilabmessungen anpassen (dickere Platte, größere Stütze). Alternativ Durchstanzbewehrung mit gesonderten Nachweisen.",
+   "folie": "15",
+   "teil": "3"
+  },
+  {
+   "v": "Mindestmomente im Stützenbereich",
+   "r": "$m_{Ed,z} = \\eta_z\\,V_{Ed}$ und $m_{Ed,y} = \\eta_y\\,V_{Ed}$ sichern die räumliche Tragwirkung. Maßgebend, wenn die Schnittgrößenermittlung keine größeren Momente liefert; angesetzt über festgelegte Breiten (innen $0{,}3\\,l$, am Rand $0{,}15\\,l$).",
+   "folie": "16–18",
+   "teil": "3"
+  },
+  {
+   "v": "Kollapsbewehrung",
+   "r": "Untere Stäbe direkt über der Stütze, beidseits des möglichen Durchstanzkegels verankert. Sie sichern eine Resttragfähigkeit nach lokalem Versagen und verhindern einen fortschreitenden Einsturz – ersetzen aber keinen nicht erfüllten Durchstanznachweis.",
+   "folie": "19–21",
+   "teil": "3"
+  },
+  {
+   "v": "Beispiel: System",
+   "r": "Innenstütze S-B-2 einer Flachdecke $h = 30\\,\\mathrm{cm}$, Stütze $30 \\times 40\\,\\mathrm{cm}$, C30/37, XC3, Raster $4{,}00 \\times 5{,}50\\,\\mathrm{m}$. Ausbaulast $0{,}5$, Verkehrslast $5\\,\\mathrm{kN/m^2}$; vorhandene obere Bewehrung $9\\,\\mathrm{cm^2/m}$ kreuzweise.",
+   "folie": "3–5",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: Last und Stützenkraft",
+   "r": "$e_d = 1{,}35\\,(25 \\cdot 0{,}30 + 0{,}5) + 1{,}5 \\cdot 5 = 18{,}3\\,\\mathrm{kN/m^2}$, Lasteinzugsfläche $6{,}05 \\times 4{,}572\\,\\mathrm{m}$, $V_{Ed} = 506\\,\\mathrm{kN}$.",
+   "folie": "6–7",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: Nutzhöhe und Rundschnitt",
+   "r": "Ø16: $d_y = 25{,}7$, $d_x = 24{,}1$, $d_{eff} = 24{,}9\\,\\mathrm{cm}$. $u_0 = 140\\,\\mathrm{cm}$, $u_1 = 140 + 4\\pi \\cdot 24{,}9 = 452{,}9\\,\\mathrm{cm} \\approx 4{,}53\\,\\mathrm{m}$.",
+   "folie": "8–9",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: drei Wege zu β",
+   "r": "Konstant 1,10 nicht zulässig ($l_y/l_x = 1{,}375 > 1{,}25$). Sektorenmethode: größter Sektor 2,81 m², $\\beta = 181{,}6/112 = 1{,}62$ (sehr sicher). Genaueres Verfahren mit $e_y = 14{,}2$, $e_z = 27{,}5\\,\\mathrm{cm}$: $\\beta = 1{,}423$ – damit wird weitergerechnet.",
+   "folie": "11–17",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: Nachweis",
+   "r": "$v_{Ed} = 1{,}423 \\cdot 506/(4{,}53 \\cdot 0{,}249) = 0{,}636\\,\\mathrm{MN/m^2}$. $C_{Rd,c} = 0{,}12$, $k = 1{,}90$, $\\rho_l = 0{,}0036$, $v_{min} = 0{,}50$, $v_{Rd,c} = 0{,}50\\,\\mathrm{MN/m^2}$ – Nachweis nicht erfüllt.",
+   "folie": "18–23",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: erforderliche Längsbewehrung",
+   "r": "Aus $0{,}228\\,(3000\\,\\rho_l)^{1/3} = 0{,}636$ folgt $\\rho_l = 0{,}0073$, also $a_s = 18{,}2\\,\\mathrm{cm^2/m}$; gewählt Ø16/10 $= 20\\,\\mathrm{cm^2/m}$. (Im Skript als Δ bezeichnet, gemeint ist die gesamte erforderliche Bewehrung.)",
+   "folie": "24",
+   "teil": "4"
+  },
+  {
+   "v": "Beispiel: Mindestmoment und Kollapsbewehrung",
+   "r": "$m_{Ed} = 0{,}125 \\cdot 506 = 63\\,\\mathrm{kNm/m} \\to 6{,}5\\,\\mathrm{cm^2/m}$, nicht maßgebend. Kollaps: $e_k = 13\\,\\mathrm{kN/m^2}$, $V_{Ek} = 360\\,\\mathrm{kN}$, $A_s = 360/50 = 7{,}2\\,\\mathrm{cm^2}$, gewählt 4 Ø16 $= 8\\,\\mathrm{cm^2}$.",
+   "folie": "25–28",
+   "teil": "4"
   }
  ],
  "formeln": [
@@ -354,6 +484,99 @@
    "e": "$b_y$, $b_z$: Maße des Rundschnitts",
    "folie": "22–23",
    "teil": "2"
+  },
+  {
+   "name": "Nachweis ohne Durchstanzbewehrung",
+   "gl": "18",
+   "f": "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d} \\le v_{Rd,c}",
+   "e": "Einwirkung und Widerstand als Spannung",
+   "folie": "3",
+   "teil": "3"
+  },
+  {
+   "name": "Durchstanzwiderstand",
+   "gl": "19",
+   "f": "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} + 0{,}10\\,\\sigma_{cp} \\ge v_{min} + 0{,}10\\,\\sigma_{cp}",
+   "e": "$f_{ck}$, $\\sigma_{cp}$ in N/mm²",
+   "folie": "5",
+   "teil": "3"
+  },
+  {
+   "name": "Vorfaktor allgemein",
+   "gl": "20",
+   "f": "C_{Rd,c} = \\dfrac{0{,}18}{\\gamma_C} = 0{,}12",
+   "e": "$\\gamma_C = 1{,}5$",
+   "folie": "7",
+   "teil": "3"
+  },
+  {
+   "name": "Vorfaktor Innenstütze, $u_0/d < 4$",
+   "gl": "21",
+   "f": "C_{Rd,c} = \\dfrac{0{,}18}{\\gamma_C}\\left(0{,}1\\,\\dfrac{u_0}{d} + 0{,}6\\right) \\le \\dfrac{0{,}15}{\\gamma_C}",
+   "e": "$u_0$ Umfang der Lasteinleitungsfläche",
+   "folie": "7–8",
+   "teil": "3"
+  },
+  {
+   "name": "Maßstabsfaktor",
+   "gl": "22",
+   "f": "k = 1 + \\sqrt{\\dfrac{200}{d}} \\le 2{,}0",
+   "e": "$d$ in mm",
+   "folie": "9",
+   "teil": "3"
+  },
+  {
+   "name": "Längsbewehrungsgrad",
+   "gl": "23",
+   "f": "\\rho_l = \\sqrt{\\rho_{ly}\\,\\rho_{lz}} \\le \\min\\left(0{,}02;\\ 0{,}5\\,\\dfrac{f_{cd}}{f_{yd}}\\right)",
+   "e": "Breite: Stütze plus $3d$ je Seite",
+   "folie": "10–11",
+   "teil": "3"
+  },
+  {
+   "name": "Mindestwiderstand",
+   "gl": "24",
+   "f": "v_{min} = \\dfrac{0{,}0525}{\\gamma_C}\\,k^{3/2}\\,f_{ck}^{1/2}",
+   "e": "für $d \\le 600\\,\\mathrm{mm}$ ($0{,}0375$ für $d > 800\\,\\mathrm{mm}$)",
+   "folie": "12",
+   "teil": "3"
+  },
+  {
+   "name": "Betonnormalspannung",
+   "gl": "26–27",
+   "f": "\\sigma_{cp} = \\dfrac{\\sigma_{cy} + \\sigma_{cz}}{2}, \\quad \\sigma_{cy} = \\dfrac{N_{Ed,y}}{A_{cy}}",
+   "e": "Druck positiv",
+   "folie": "13",
+   "teil": "3"
+  },
+  {
+   "name": "Mindestmomente",
+   "gl": "28",
+   "f": "m_{Ed,z} = \\eta_z\\,V_{Ed}, \\qquad m_{Ed,y} = \\eta_y\\,V_{Ed}",
+   "e": "$\\eta$ nach Stützenlage",
+   "folie": "16",
+   "teil": "3"
+  },
+  {
+   "name": "Kollapsbewehrung",
+   "f": "A_{s,erf} = \\dfrac{V_{Ek}}{f_{yk}}, \\qquad V_{Ek} = e_k \\cdot A_{LE}",
+   "e": "charakteristische Stützenkraft",
+   "folie": "27–28",
+   "teil": "4"
+  },
+  {
+   "name": "Erforderlicher Bewehrungsgrad",
+   "f": "\\rho_{l,erf} = \\dfrac{1}{100\\,f_{ck}}\\left(\\dfrac{v_{Ed}}{C_{Rd,c}\\,k}\\right)^3",
+   "e": "aus $v_{Rd,c} = v_{Ed}$ aufgelöst",
+   "folie": "24",
+   "teil": "4"
+  },
+  {
+   "name": "Bewehrung aus Mindestmoment (Näherung)",
+   "f": "a_{s,erf} = \\dfrac{m_{Ed}}{0{,}9\\,d \\cdot f_{yd}}",
+   "e": "Hebelarm $z \\approx 0{,}9\\,d$",
+   "folie": "26",
+   "teil": "4"
   }
  ],
  "paare": [
@@ -488,6 +711,90 @@
    "b": "resultierende Ausmitte der Rundstütze",
    "folie": "21",
    "teil": "2"
+  },
+  {
+   "a": "$C_{Rd,c} = 0{,}12$",
+   "b": "Vorfaktor bei Flachdecken allgemein",
+   "folie": "7",
+   "teil": "3"
+  },
+  {
+   "a": "$u_0/d < 4$",
+   "b": "abgeminderter Vorfaktor an Innenstützen",
+   "folie": "7–8",
+   "teil": "3"
+  },
+  {
+   "a": "$k \\le 2{,}0$",
+   "b": "Obergrenze des Maßstabsfaktors",
+   "folie": "9",
+   "teil": "3"
+  },
+  {
+   "a": "$\\sqrt{\\rho_{ly}\\,\\rho_{lz}}$",
+   "b": "maßgebender Längsbewehrungsgrad",
+   "folie": "10",
+   "teil": "3"
+  },
+  {
+   "a": "$\\rho_l \\le 0{,}02$",
+   "b": "Obergrenze des Bewehrungsgrads",
+   "folie": "10",
+   "teil": "3"
+  },
+  {
+   "a": "Stütze $+\\,3d$ je Seite",
+   "b": "Breite zur Mittelung der Bewehrung",
+   "folie": "11",
+   "teil": "3"
+  },
+  {
+   "a": "$v_{min}$",
+   "b": "unterer Grenzwert des Widerstands",
+   "folie": "12",
+   "teil": "3"
+  },
+  {
+   "a": "$0{,}10\\,\\sigma_{cp}$",
+   "b": "Zuschlag aus Druck-Normalspannung",
+   "folie": "13",
+   "teil": "3"
+  },
+  {
+   "a": "Kollapsbewehrung",
+   "b": "Resttragfähigkeit nach Durchstanzen",
+   "folie": "19",
+   "teil": "3"
+  },
+  {
+   "a": "$\\beta = 1{,}423$",
+   "b": "genaueres Verfahren im Beispiel",
+   "folie": "17",
+   "teil": "4"
+  },
+  {
+   "a": "$\\beta = 1{,}62$",
+   "b": "Sektorenmethode im Beispiel",
+   "folie": "15",
+   "teil": "4"
+  },
+  {
+   "a": "$v_{Ed} = 0{,}636\\,\\mathrm{MN/m^2}$",
+   "b": "Einwirkung im Beispiel",
+   "folie": "18",
+   "teil": "4"
+  },
+  {
+   "a": "Ø16/10",
+   "b": "gewählte obere Bewehrung im Beispiel",
+   "folie": "24",
+   "teil": "4"
+  },
+  {
+   "a": "4 Ø16",
+   "b": "Kollapsbewehrung im Beispiel",
+   "folie": "28",
+   "teil": "4"
   }
  ],
  "mindmap": {
@@ -647,6 +954,141 @@
        },
        {
         "t": "immer $\\ge 1{,}10$"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 3 · Widerstand ohne Bewehrung",
+    "folie": "2–22",
+    "c": [
+     {
+      "t": "Nachweis",
+      "folie": "3–4",
+      "c": [
+       {
+        "t": "$v_{Ed} \\le v_{Rd,c}$"
+       },
+       {
+        "t": "als Spannung in N/mm²"
+       }
+      ]
+     },
+     {
+      "t": "$v_{Rd,c}$",
+      "folie": "5–13",
+      "c": [
+       {
+        "t": "$C_{Rd,c}\\,k\\,(100\\rho_l f_{ck})^{1/3}$"
+       },
+       {
+        "t": "$C_{Rd,c} = 0{,}12$ bzw. abgemindert"
+       },
+       {
+        "t": "$k = 1 + \\sqrt{200/d} \\le 2$"
+       },
+       {
+        "t": "$\\rho_l = \\sqrt{\\rho_{ly}\\rho_{lz}} \\le 0{,}02$"
+       },
+       {
+        "t": "$\\ge v_{min}$, $+0{,}10\\,\\sigma_{cp}$"
+       }
+      ]
+     },
+     {
+      "t": "Nicht erfüllt",
+      "folie": "15",
+      "c": [
+       {
+        "t": "mehr Längsbewehrung"
+       },
+       {
+        "t": "Abmessungen"
+       },
+       {
+        "t": "Durchstanzbewehrung"
+       }
+      ]
+     },
+     {
+      "t": "Mindestmomente",
+      "folie": "16–18",
+      "c": [
+       {
+        "t": "$m_{Ed} = \\eta\\,V_{Ed}$"
+       },
+       {
+        "t": "Breiten $0{,}3\\,l$ / $0{,}15\\,l$"
+       }
+      ]
+     },
+     {
+      "t": "Kollapsbewehrung",
+      "folie": "19–21",
+      "c": [
+       {
+        "t": "unten, durch die Stütze"
+       },
+       {
+        "t": "ersetzt keinen Nachweis"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 4 · Beispiel S-B-2",
+    "folie": "2–30",
+    "c": [
+     {
+      "t": "Einwirkung",
+      "folie": "5–10",
+      "c": [
+       {
+        "t": "$e_d = 18{,}3$, $V_{Ed} = 506\\,\\mathrm{kN}$"
+       },
+       {
+        "t": "$d = 24{,}9\\,\\mathrm{cm}$, $u_1 = 4{,}53\\,\\mathrm{m}$"
+       }
+      ]
+     },
+     {
+      "t": "β",
+      "folie": "11–17",
+      "c": [
+       {
+        "t": "konstant: unzulässig"
+       },
+       {
+        "t": "Sektoren: 1,62"
+       },
+       {
+        "t": "genauer: 1,423"
+       }
+      ]
+     },
+     {
+      "t": "Nachweis",
+      "folie": "18–24",
+      "c": [
+       {
+        "t": "$0{,}636 > 0{,}50$"
+       },
+       {
+        "t": "Ø16/10 statt 9 cm²/m"
+       }
+      ]
+     },
+     {
+      "t": "Konstruktion",
+      "folie": "25–29",
+      "c": [
+       {
+        "t": "Mindestmoment nicht maßgebend"
+       },
+       {
+        "t": "Kollaps 4 Ø16"
        }
       ]
      }
@@ -1333,6 +1775,385 @@
    },
    "tipp": "Voraussetzungen.",
    "erkl": "Die Bedingungen (regelmäßige Spannweiten, Gleichlast, ausgesteift) sind oft nicht eingehalten."
+  },
+  {
+   "d": 1,
+   "teil": "3",
+   "folie": "3",
+   "f": "Wie lautet der Nachweis ohne Durchstanzbewehrung?",
+   "r": "$v_{Ed} \\le v_{Rd,c}$",
+   "falsch": {
+    "leicht": [
+     "$V_{Ed} \\ge V_{Rd}$"
+    ],
+    "mittel": [
+     "$v_{Ed} \\ge v_{Rd,c}$",
+     "$v_{Ed} \\le v_{min}$"
+    ],
+    "schwer": [
+     "$\\beta \\le v_{Rd,c}$",
+     "$u_1 \\le u_0$"
+    ]
+   },
+   "tipp": "Einwirkung höchstens Widerstand.",
+   "erkl": "Die Einwirkung am kritischen Rundschnitt darf den Durchstanzwiderstand nicht überschreiten."
+  },
+  {
+   "d": 1,
+   "teil": "3",
+   "folie": "7",
+   "f": "Wie groß ist der Vorfaktor $C_{Rd,c}$ bei Flachdecken allgemein?",
+   "r": "$0{,}12$",
+   "falsch": {
+    "leicht": [
+     "$1{,}5$"
+    ],
+    "mittel": [
+     "$0{,}18$",
+     "$0{,}15$"
+    ],
+    "schwer": [
+     "$0{,}10$",
+     "$0{,}035$"
+    ]
+   },
+   "tipp": "$0{,}18/\\gamma_C$.",
+   "erkl": "$C_{Rd,c} = 0{,}18/1{,}5 = 0{,}12$."
+  },
+  {
+   "d": 1,
+   "teil": "3",
+   "folie": "9",
+   "f": "Bis zu welchem Wert ist der Maßstabsfaktor $k$ begrenzt?",
+   "r": "$2{,}0$",
+   "falsch": {
+    "leicht": [
+     "$10$"
+    ],
+    "mittel": [
+     "$1{,}0$",
+     "$1{,}5$"
+    ],
+    "schwer": [
+     "$2{,}5$",
+     "$3{,}0$"
+    ]
+   },
+   "tipp": "Wie beim Querkraftnachweis.",
+   "erkl": "$k = 1 + \\sqrt{200/d} \\le 2{,}0$."
+  },
+  {
+   "d": 1,
+   "teil": "3",
+   "folie": "9",
+   "f": "In welcher Einheit wird $d$ in die Formel für $k$ eingesetzt?",
+   "r": "Millimeter",
+   "falsch": {
+    "leicht": [
+     "Kilometer"
+    ],
+    "mittel": [
+     "Meter",
+     "Zentimeter"
+    ],
+    "schwer": [
+     "Dezimeter",
+     "ohne Einheit, als $d/h$"
+    ]
+   },
+   "tipp": "Die 200 ist ein Längenmaß.",
+   "erkl": "Die Formel ist nicht dimensionsrein – $d$ in mm."
+  },
+  {
+   "d": 1,
+   "teil": "3",
+   "folie": "19",
+   "f": "Wo liegt die Kollapsbewehrung?",
+   "r": "Unten, direkt über der Stütze",
+   "falsch": {
+    "leicht": [
+     "In der Stütze als Bügel"
+    ],
+    "mittel": [
+     "Oben im Gurtstreifen",
+     "Am Plattenrand"
+    ],
+    "schwer": [
+     "Oben über der Stütze im Gurtstreifen",
+     "Unten in Feldmitte zwischen den Stützen"
+    ]
+   },
+   "tipp": "Sie fängt die abgestürzte Platte auf.",
+   "erkl": "Untere Stäbe, die über die Stütze laufen und beidseits des Kegels verankert sind."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "10",
+   "f": "Wie wird der maßgebende Längsbewehrungsgrad aus beiden Richtungen gebildet?",
+   "r": "Geometrisches Mittel $\\sqrt{\\rho_{ly}\\,\\rho_{lz}}$",
+   "falsch": {
+    "mittel": [
+     "Summe $\\rho_{ly} + \\rho_{lz}$ beider Richtungen",
+     "Der größere der beiden Richtungswerte"
+    ],
+    "schwer": [
+     "Arithmetisches Mittel $(\\rho_{ly} + \\rho_{lz})/2$",
+     "Der kleinere der beiden Richtungswerte"
+    ]
+   },
+   "tipp": "Wurzel aus dem Produkt.",
+   "erkl": "$\\rho_l = \\sqrt{\\rho_{ly}\\,\\rho_{lz}}$, begrenzt auf 0,02 und $0{,}5\\,f_{cd}/f_{yd}$."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "11",
+   "f": "Über welche Breite wird die Längsbewehrung gemittelt?",
+   "r": "Stützenabmessung plus $3d$ je Seite",
+   "falsch": {
+    "mittel": [
+     "Die ganze Feldbreite",
+     "Nur die Stützenbreite"
+    ],
+    "schwer": [
+     "Stützenabmessung plus $2d$ je Seite",
+     "Gurtstreifenbreite $0{,}4\\,l$"
+    ]
+   },
+   "tipp": "Etwas breiter als der Rundschnitt.",
+   "erkl": "Gemittelt wird über die Stützenbreite zuzüglich $3d$ auf jeder Seite."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "7–8",
+   "f": "Wann wird $C_{Rd,c}$ an einer Innenstütze abgemindert?",
+   "r": "Wenn $u_0/d < 4$ ist",
+   "falsch": {
+    "mittel": [
+     "Wenn $u_1/d > 4$ ist",
+     "Immer bei Randstützen"
+    ],
+    "schwer": [
+     "Wenn $d > 600\\,\\mathrm{mm}$ ist",
+     "Wenn $\\beta > 1{,}5$ ist"
+    ]
+   },
+   "tipp": "Kleine Stütze, dicke Platte.",
+   "erkl": "Bei kleinem Stützenumfang im Verhältnis zur Nutzhöhe gilt $C_{Rd,c} = 0{,}12\\,(0{,}1\\,u_0/d + 0{,}6)$."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "12",
+   "f": "Was ist $v_{min}$?",
+   "r": "Untere Grenze des Durchstanzwiderstands",
+   "falsch": {
+    "mittel": [
+     "Kleinste mögliche Einwirkung am Rundschnitt",
+     "Mindestquerkraft der Stütze"
+    ],
+    "schwer": [
+     "Mindestwert des Lasterhöhungsfaktors $\\beta$",
+     "Obergrenze des Widerstands $v_{Rd,c}$"
+    ]
+   },
+   "tipp": "„≥ v_min“ in der Formel.",
+   "erkl": "$v_{Rd,c}$ darf nicht kleiner als $v_{min}$ angesetzt werden."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "13",
+   "f": "Welches Vorzeichen hat Druck bei $\\sigma_{cp}$?",
+   "r": "Positiv – Druck erhöht den Widerstand",
+   "falsch": {
+    "mittel": [
+     "Negativ – Druck mindert den Widerstand",
+     "Druck bleibt unberücksichtigt"
+    ],
+    "schwer": [
+     "Positiv – Druck mindert den Widerstand",
+     "Negativ – Druck erhöht den Widerstand"
+    ]
+   },
+   "tipp": "$+0{,}10\\,\\sigma_{cp}$.",
+   "erkl": "Druck ist positiv und erhöht $v_{Rd,c}$ um $0{,}10\\,\\sigma_{cp}$."
+  },
+  {
+   "d": 2,
+   "teil": "3",
+   "folie": "16",
+   "f": "Wann sind die Mindestmomente maßgebend?",
+   "r": "Wenn die Schnittgrößen kleinere Momente liefern",
+   "falsch": {
+    "mittel": [
+     "Immer, unabhängig von den Schnittgrößen",
+     "Nur an Rand- und Eckstützen"
+    ],
+    "schwer": [
+     "Nur bei vorgespannten Flachdecken",
+     "Nur wenn der Durchstanznachweis fehlschlägt"
+    ]
+   },
+   "tipp": "Untergrenze.",
+   "erkl": "Mindestmomente sind eine Untergrenze für die Biegebemessung im Stützenbereich."
+  },
+  {
+   "d": 3,
+   "teil": "3",
+   "folie": "21",
+   "f": "Ersetzt Kollapsbewehrung einen nicht erfüllten Durchstanznachweis?",
+   "r": "Nein, sie sichert nur die Resttragfähigkeit",
+   "falsch": {
+    "mittel": [
+     "Ja, sie ersetzt ihn vollständig",
+     "Ja, bei Innenstützen"
+    ],
+    "schwer": [
+     "Nur zusammen mit Mindestmomenten",
+     "Nur, wenn $\\beta \\le 1{,}10$"
+    ]
+   },
+   "tipp": "Wofür ist sie da?",
+   "erkl": "Sie verhindert einen fortschreitenden Einsturz nach lokalem Versagen – der reguläre Nachweis muss trotzdem erfüllt sein."
+  },
+  {
+   "d": 3,
+   "teil": "3",
+   "folie": "15",
+   "f": "Was hilft NICHT, wenn $v_{Ed} > v_{Rd,c}$?",
+   "r": "Mehr untere Feldbewehrung",
+   "falsch": {
+    "mittel": [
+     "Mehr obere Längsbewehrung über der Stütze",
+     "Dickere Platte"
+    ],
+    "schwer": [
+     "Größerer Stützenquerschnitt",
+     "Durchstanzbewehrung"
+    ]
+   },
+   "tipp": "Welche Bewehrung geht in $\\rho_l$ ein?",
+   "erkl": "In $\\rho_l$ zählt die Zugbewehrung über der Stütze (oben); untere Feldbewehrung erhöht $v_{Rd,c}$ nicht."
+  },
+  {
+   "d": 1,
+   "teil": "4",
+   "folie": "7",
+   "f": "Wie groß ist die Stützenkraft $V_{Ed}$ im Beispiel S-B-2?",
+   "r": "$506\\,\\mathrm{kN}$",
+   "falsch": {
+    "leicht": [
+     "$50\\,\\mathrm{kN}$"
+    ],
+    "mittel": [
+     "$360\\,\\mathrm{kN}$",
+     "$636\\,\\mathrm{kN}$"
+    ],
+    "schwer": [
+     "$495\\,\\mathrm{kN}$",
+     "$560\\,\\mathrm{kN}$"
+    ]
+   },
+   "tipp": "$18{,}3 \\cdot 6{,}05 \\cdot 4{,}572$.",
+   "erkl": "$V_{Ed} = e_d\\,A_{LE} = 18{,}3 \\cdot 6{,}05 \\cdot 4{,}572 = 506\\,\\mathrm{kN}$."
+  },
+  {
+   "d": 2,
+   "teil": "4",
+   "folie": "11",
+   "f": "Warum darf im Beispiel $\\beta = 1{,}10$ nicht verwendet werden?",
+   "r": "$l_y/l_x = 1{,}375 > 1{,}25$",
+   "falsch": {
+    "mittel": [
+     "Weil es eine Randstütze ist",
+     "Weil $u_0/d > 4$ ist"
+    ],
+    "schwer": [
+     "Weil $d > 200\\,\\mathrm{mm}$ ist",
+     "Weil Einzellasten wirken"
+    ]
+   },
+   "tipp": "Spannweitenverhältnis.",
+   "erkl": "Die Spannweiten unterscheiden sich um mehr als 25 % – konstante Faktoren sind unzulässig."
+  },
+  {
+   "d": 2,
+   "teil": "4",
+   "folie": "15–17",
+   "f": "Welches β wird im Beispiel weiterverwendet?",
+   "r": "$1{,}423$ (genaueres Verfahren)",
+   "falsch": {
+    "mittel": [
+     "$1{,}62$ (nach der Sektorenmethode)",
+     "$1{,}10$ (konstanter Faktor)"
+    ],
+    "schwer": [
+     "$1{,}17$ (regelmäßige Innenstütze)",
+     "$1{,}50$ (wie bei einer Eckstütze)"
+    ]
+   },
+   "tipp": "Die Sektorenmethode liegt weit auf der sicheren Seite.",
+   "erkl": "Mit dem genaueren Verfahren für rechteckige Innenstützen ergibt sich 1,423."
+  },
+  {
+   "d": 2,
+   "teil": "4",
+   "folie": "23",
+   "f": "Ist der Durchstanznachweis mit 9 cm²/m erfüllt?",
+   "r": "Nein: $0{,}50 < 0{,}636\\,\\mathrm{MN/m^2}$",
+   "falsch": {
+    "mittel": [
+     "Ja: $0{,}636 < 0{,}70\\,\\mathrm{MN/m^2}$",
+     "Ja, wegen $v_{min}$"
+    ],
+    "schwer": [
+     "Nein: der Rundschnitt $u_1$ ist zu klein",
+     "Ja, mit dem konstanten $\\beta = 1{,}10$"
+    ]
+   },
+   "tipp": "$v_{Rd,c}$ gegen $v_{Ed}$.",
+   "erkl": "$v_{Rd,c} = 0{,}50\\,\\mathrm{MN/m^2}$ ist kleiner als $v_{Ed} = 0{,}636\\,\\mathrm{MN/m^2}$."
+  },
+  {
+   "d": 3,
+   "teil": "4",
+   "folie": "24",
+   "f": "Welche obere Bewehrung wird im Beispiel gewählt?",
+   "r": "Ø16/10",
+   "falsch": {
+    "mittel": [
+     "Ø16/20",
+     "Ø12/10"
+    ],
+    "schwer": [
+     "Ø14/10",
+     "Ø20/20"
+    ]
+   },
+   "tipp": "Erforderlich sind 18,2 cm²/m.",
+   "erkl": "$\\rho_l = 0{,}0073 \\Rightarrow 18{,}2\\,\\mathrm{cm^2/m}$, gewählt Ø16/10 mit 20 cm²/m."
+  },
+  {
+   "d": 3,
+   "teil": "4",
+   "folie": "27–28",
+   "f": "Woraus wird die Kollapsbewehrung bemessen?",
+   "r": "$V_{Ek}$ durch $f_{yk}$",
+   "falsch": {
+    "mittel": [
+     "$V_{Ed}$ durch $f_{yd}$",
+     "Mindestmoment durch $0{,}9\\,d$"
+    ],
+    "schwer": [
+     "$v_{Ed} \\cdot u_1$",
+     "$V_{Ed}$ durch $f_{yk}$"
+    ]
+   },
+   "tipp": "Gebrauchslast, Fließgrenze.",
+   "erkl": "$A_s = V_{Ek}/f_{yk} = 360/50 = 7{,}2\\,\\mathrm{cm^2}$."
   }
  ],
  "aufgaben": [
@@ -2147,6 +2968,513 @@
      ]
     }
    ]
+  },
+  {
+   "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+   "teil": "3",
+   "text": "Flachdecke aus #beton#, mittlere Nutzhöhe $d = #d:0#\\,\\mathrm{mm}$, obere Bewehrung über der Stütze $a_{s,y} = #asy:1#$ und $a_{s,z} = #asz:1#\\,\\mathrm{cm^2/m}$, Innenstütze mit $u_0 = #u0:0#\\,\\mathrm{cm}$, keine Normalspannung. Bestimmen Sie $C_{Rd,c}$, $k$, $\\rho_l$, $v_{min}$ und $v_{Rd,c}$.",
+   "params": {
+    "beton": {
+     "werte": [
+      "C25/30",
+      "C30/37",
+      "C35/45",
+      "C40/50"
+     ]
+    },
+    "d": {
+     "min": 180,
+     "max": 320,
+     "step": 5
+    },
+    "asy": {
+     "min": 6,
+     "max": 25,
+     "step": 0.5
+    },
+    "asz": {
+     "min": 6,
+     "max": 25,
+     "step": 0.5
+    },
+    "u0": {
+     "werte": [
+      80,
+      100,
+      120,
+      140,
+      160,
+      200
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Vorfaktor",
+     "folie": "7–8",
+     "formel": [
+      "C_{Rd,c} = 0{,}12 \\ (u_0/d \\ge 4), \\qquad C_{Rd,c} = 0{,}12\\,(0{,}1\\,u_0/d + 0{,}6) \\le 0{,}10 \\ (u_0/d < 4)"
+     ],
+     "einsetzen": [
+      "\\dfrac{u_0}{d} = \\dfrac{#u0:0#}{#dcm:1#} = #ud:2#",
+      {
+       "wenn": "ud >= 4",
+       "t": "\\ge 4 \\;\\Rightarrow\\; C_{Rd,c} = 0{,}12"
+      },
+      {
+       "wenn": "ud < 4",
+       "t": "< 4 \\;\\Rightarrow\\; C_{Rd,c} = 0{,}12 \\cdot (0{,}1 \\cdot #ud:2# + 0{,}6) = #C:3#"
+      }
+     ],
+     "werte": [
+      {
+       "id": "fck",
+       "expr": "FCK(beton)",
+       "d": 0
+      },
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "ud",
+       "expr": "u0/dcm",
+       "d": 2
+      },
+      {
+       "id": "C",
+       "expr": "ud >= 4 ? 0.12 : Math.min(0.1, 0.12*(0.1*ud + 0.6))",
+       "d": 3,
+       "frage": true,
+       "label": "C_{Rd,c}",
+       "einheit": "–"
+      }
+     ]
+    },
+    {
+     "titel": "Maßstabsfaktor",
+     "folie": "9",
+     "formel": [
+      "k = 1 + \\sqrt{200/d} \\le 2{,}0"
+     ],
+     "einsetzen": [
+      "k = 1 + \\sqrt{\\dfrac{200}{#d:0#}} = #k:3#"
+     ],
+     "werte": [
+      {
+       "id": "k",
+       "expr": "Math.min(2, 1 + Math.sqrt(200/d))",
+       "d": 3,
+       "frage": true,
+       "label": "k",
+       "einheit": "–"
+      }
+     ]
+    },
+    {
+     "titel": "Längsbewehrungsgrad",
+     "folie": "10",
+     "formel": [
+      "\\rho_l = \\sqrt{\\rho_{ly}\\,\\rho_{lz}} \\le \\min(0{,}02;\\ 0{,}5\\,f_{cd}/f_{yd})"
+     ],
+     "einsetzen": [
+      "\\rho_{ly} = \\dfrac{#asy:1#}{100 \\cdot #dcm:1#} = #ry:4#, \\qquad \\rho_{lz} = \\dfrac{#asz:1#}{100 \\cdot #dcm:1#} = #rz:4#",
+      "\\rho_l = \\sqrt{#ry:4# \\cdot #rz:4#} = #r0:4# \\;\\Rightarrow\\; \\rho_l = #rho:4#"
+     ],
+     "werte": [
+      {
+       "id": "ry",
+       "expr": "asy/(100*dcm)",
+       "d": 4
+      },
+      {
+       "id": "rz",
+       "expr": "asz/(100*dcm)",
+       "d": 4
+      },
+      {
+       "id": "r0",
+       "expr": "Math.sqrt(ry*rz)",
+       "d": 4
+      },
+      {
+       "id": "rho",
+       "expr": "Math.min(r0, 0.02, 0.5*(0.85*fck/1.5)/435)",
+       "d": 4,
+       "frage": true,
+       "label": "\\rho_l",
+       "einheit": "–"
+      }
+     ]
+    },
+    {
+     "titel": "Mindestwiderstand",
+     "folie": "12",
+     "formel": [
+      "v_{min} = \\dfrac{0{,}0525}{1{,}5}\\,k^{3/2}\\,f_{ck}^{1/2}"
+     ],
+     "einsetzen": [
+      "v_{min} = 0{,}035 \\cdot #k:3#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{N/mm^2}"
+     ],
+     "werte": [
+      {
+       "id": "vmin",
+       "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{min}",
+       "einheit": "N/mm²"
+      }
+     ]
+    },
+    {
+     "titel": "Durchstanzwiderstand",
+     "folie": "5",
+     "formel": [
+      "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min}"
+     ],
+     "einsetzen": [
+      "v_{Rd,c} = #C:3# \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #v0:3# \\;\\Rightarrow\\; v_{Rd,c} = #vRc:3#\\,\\mathrm{N/mm^2}"
+     ],
+     "werte": [
+      {
+       "id": "v0",
+       "expr": "C*k*Math.cbrt(100*rho*fck)",
+       "d": 3
+      },
+      {
+       "id": "vRc",
+       "expr": "Math.max(v0, vmin)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Rd,c}",
+       "einheit": "N/mm²"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Vollständiger Durchstanznachweis einer Innenstütze",
+   "teil": "3",
+   "text": "Innenstütze $#c1:0#/#c2:0#\\,\\mathrm{cm}$, Stützenkraft $V_{Ed} = #V:0#\\,\\mathrm{kN}$, $\\beta = #b:2#$, Decke #beton# mit $d = #d:0#\\,\\mathrm{mm}$ und $\\rho_l = #rho:4#$. Führen Sie den Durchstanznachweis ohne Durchstanzbewehrung.",
+   "params": {
+    "c1": {
+     "werte": [
+      30,
+      35,
+      40,
+      45
+     ]
+    },
+    "c2": {
+     "werte": [
+      30,
+      40,
+      50
+     ]
+    },
+    "V": {
+     "min": 300,
+     "max": 900,
+     "step": 10
+    },
+    "b": {
+     "werte": [
+      1.1,
+      1.15,
+      1.2,
+      1.25,
+      1.35
+     ]
+    },
+    "beton": {
+     "werte": [
+      "C25/30",
+      "C30/37",
+      "C35/45"
+     ]
+    },
+    "d": {
+     "min": 190,
+     "max": 300,
+     "step": 5
+    },
+    "rho": {
+     "werte": [
+      0.004,
+      0.005,
+      0.006,
+      0.008,
+      0.01,
+      0.012
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Kritischer Rundschnitt",
+     "folie": "8",
+     "formel": [
+      "u_0 = 2\\,(c_1 + c_2), \\qquad u_1 = u_0 + 4\\pi\\,d"
+     ],
+     "einsetzen": [
+      "u_0 = 2 \\cdot (#c1:0# + #c2:0#) = #u0:0#\\,\\mathrm{cm}, \\qquad u_1 = #u0:0# + 4\\pi \\cdot #dcm:1# = #u1:1#\\,\\mathrm{cm}"
+     ],
+     "werte": [
+      {
+       "id": "fck",
+       "expr": "FCK(beton)",
+       "d": 0
+      },
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "u0",
+       "expr": "2*(c1 + c2)",
+       "d": 0
+      },
+      {
+       "id": "u1",
+       "expr": "u0 + 4*Math.PI*dcm",
+       "d": 1,
+       "frage": true,
+       "label": "u_1",
+       "einheit": "cm"
+      }
+     ]
+    },
+    {
+     "titel": "Einwirkung",
+     "folie": "3",
+     "formel": [
+      "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
+     ],
+     "einsetzen": [
+      "v_{Ed} = \\dfrac{#b:2# \\cdot #VMN:3#\\,\\mathrm{MN}}{#u1m:3#\\,\\mathrm{m} \\cdot #dm:3#\\,\\mathrm{m}} = #vEd:3#\\,\\mathrm{MN/m^2}"
+     ],
+     "werte": [
+      {
+       "id": "VMN",
+       "expr": "V/1000",
+       "d": 3
+      },
+      {
+       "id": "u1m",
+       "expr": "u1/100",
+       "d": 3
+      },
+      {
+       "id": "dm",
+       "expr": "d/1000",
+       "d": 3
+      },
+      {
+       "id": "vEd",
+       "expr": "b*VMN/(u1m*dm)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Ed}",
+       "einheit": "MN/m²"
+      }
+     ]
+    },
+    {
+     "titel": "Widerstand",
+     "folie": "5–12",
+     "formel": [
+      "k = 1 + \\sqrt{200/d} \\le 2, \\quad v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\rho_l f_{ck})^{1/3} \\ge v_{min}"
+     ],
+     "einsetzen": [
+      "u_0/d = #ud:2# \\Rightarrow C_{Rd,c} = #C:3#, \\qquad k = #k:3#, \\qquad v_{min} = #vmin:3#",
+      "v_{Rd,c} = #C:3# \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #v0:3# \\;\\Rightarrow\\; #vRc:3#\\,\\mathrm{MN/m^2}"
+     ],
+     "werte": [
+      {
+       "id": "ud",
+       "expr": "u0/dcm",
+       "d": 2
+      },
+      {
+       "id": "C",
+       "expr": "ud >= 4 ? 0.12 : Math.min(0.1, 0.12*(0.1*ud + 0.6))",
+       "d": 3
+      },
+      {
+       "id": "k",
+       "expr": "Math.min(2, 1 + Math.sqrt(200/d))",
+       "d": 3
+      },
+      {
+       "id": "vmin",
+       "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+       "d": 3
+      },
+      {
+       "id": "v0",
+       "expr": "C*k*Math.cbrt(100*rho*fck)",
+       "d": 3
+      },
+      {
+       "id": "vRc",
+       "expr": "Math.max(v0, vmin)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Rd,c}",
+       "einheit": "MN/m²"
+      }
+     ]
+    },
+    {
+     "titel": "Nachweis",
+     "folie": "14–15",
+     "formel": [
+      "v_{Ed} \\le v_{Rd,c}"
+     ],
+     "einsetzen": [
+      "\\eta = \\dfrac{#vEd:3#}{#vRc:3#} = #eta:2#",
+      {
+       "wenn": "eta <= 1",
+       "t": "\\quad\\checkmark\\ \\text{erfüllt – keine Durchstanzbewehrung nötig}"
+      },
+      {
+       "wenn": "eta > 1",
+       "t": "\\quad\\text{nicht erfüllt – Längsbewehrung, Abmessungen oder Durchstanzbewehrung}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "eta",
+       "expr": "vEd/vRc",
+       "d": 2,
+       "frage": true,
+       "label": "v_{Ed}/v_{Rd,c}",
+       "einheit": "–"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Mindestmoment und Kollapsbewehrung",
+   "teil": "4",
+   "text": "Eine Innenstütze trägt die Bemessungslast $V_{Ed} = #V:0#\\,\\mathrm{kN}$ bzw. die charakteristische Last $V_{Ek} = #Vk:0#\\,\\mathrm{kN}$; die Decke hat $d = #d:0#\\,\\mathrm{mm}$ und oben $a_{s} = #as:1#\\,\\mathrm{cm^2/m}$. Bestimmen Sie das Mindestmoment mit der zugehörigen Bewehrung und die Kollapsbewehrung aus Ø16.",
+   "params": {
+    "V": {
+     "min": 300,
+     "max": 900,
+     "step": 10
+    },
+    "d": {
+     "min": 190,
+     "max": 300,
+     "step": 5
+    },
+    "as": {
+     "min": 6,
+     "max": 20,
+     "step": 0.5
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Mindestmoment",
+     "folie": "25",
+     "formel": [
+      "m_{Ed} = 0{,}125 \\cdot V_{Ed}"
+     ],
+     "einsetzen": [
+      "m_{Ed} = 0{,}125 \\cdot #V:0# = #m:1#\\,\\mathrm{kNm/m}"
+     ],
+     "werte": [
+      {
+       "id": "Vk",
+       "expr": "Math.round(V/1.4/5)*5",
+       "d": 0
+      },
+      {
+       "id": "m",
+       "expr": "0.125*V",
+       "d": 1,
+       "frage": true,
+       "label": "m_{Ed}",
+       "einheit": "kNm/m"
+      }
+     ]
+    },
+    {
+     "titel": "Bewehrung aus dem Mindestmoment",
+     "folie": "26",
+     "formel": [
+      "a_{s,erf} = \\dfrac{m_{Ed}}{0{,}9\\,d \\cdot 43{,}5\\,\\mathrm{kN/cm^2}}"
+     ],
+     "einsetzen": [
+      "a_{s,erf} = \\dfrac{#mc:0#\\,\\mathrm{kNcm/m}}{0{,}9 \\cdot #dcm:1#\\,\\mathrm{cm} \\cdot 43{,}5} = #asm:2#\\,\\mathrm{cm^2/m}",
+      {
+       "wenn": "asm <= as",
+       "t": "\\le #as:1# \\;\\Rightarrow\\; \\text{nicht maßgebend}"
+      },
+      {
+       "wenn": "asm > as",
+       "t": "> #as:1# \\;\\Rightarrow\\; \\text{maßgebend – Bewehrung erhöhen}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "mc",
+       "expr": "m*100",
+       "d": 0
+      },
+      {
+       "id": "asm",
+       "expr": "mc/(0.9*dcm*43.5)",
+       "d": 2,
+       "frage": true,
+       "label": "a_{s,erf}",
+       "einheit": "cm²/m"
+      }
+     ]
+    },
+    {
+     "titel": "Kollapsbewehrung",
+     "folie": "27–28",
+     "formel": [
+      "A_{s,erf} = \\dfrac{V_{Ek}}{f_{yk}}"
+     ],
+     "einsetzen": [
+      "A_{s,erf} = \\dfrac{#Vk:0#\\,\\mathrm{kN}}{50\\,\\mathrm{kN/cm^2}} = #Ak:2#\\,\\mathrm{cm^2} \\;\\Rightarrow\\; #n:0#\\,\\varnothing 16 = #Ag:2#\\,\\mathrm{cm^2}"
+     ],
+     "werte": [
+      {
+       "id": "Ak",
+       "expr": "Vk/50",
+       "d": 2,
+       "frage": true,
+       "label": "A_{s,erf}",
+       "einheit": "cm²"
+      },
+      {
+       "id": "n",
+       "expr": "Math.max(2, Math.ceil(Ak/2.011 - 1e-9))",
+       "d": 0
+      },
+      {
+       "id": "Ag",
+       "expr": "n*2.011",
+       "d": 2
+      }
+     ]
+    }
+   ]
   }
  ],
  "buchbeispiele": {
@@ -2317,6 +3645,7 @@
       "abschnitt": "7.5.2 Lastermittlung",
       "seite": 302,
       "titel": "Bemessungslast der Decke",
+      "skript": "Skript Durchstanzen Teil 4, Folie 6",
       "frage": "Bestimme die Bemessungsflächenlast $e_d$ aus Eigengewicht, Ausbaulast und Verkehrslast.",
       "formel": [
        "e_d = 1{,}35 \\cdot (25\\,\\mathrm{kN/m^3} \\cdot h + g_{k2}) + 1{,}5 \\cdot q_k"
@@ -2726,6 +4055,7 @@
       "abschnitt": "7.5.5 Nachweis Durchstanzen",
       "seite": 305,
       "titel": "Vorfaktor und Maßstabsfaktor",
+      "skript": "Skript Durchstanzen Teil 4, Folie 20",
       "frage": "Bestimme $C_{Rd,c}$ (Innenstütze, abhängig von $u_0/d$) und den Maßstabsfaktor $k$.",
       "text": "Für Innenstützen mit $u_0/d < 4$ wird $C_{Rd,c}$ abgemindert.",
       "formel": [
@@ -2779,6 +4109,7 @@
       "abschnitt": "7.5.5 Nachweis Durchstanzen",
       "seite": 305,
       "titel": "Längsbewehrungsgrad",
+      "skript": "Skript Durchstanzen Teil 4, Folie 21",
       "frage": "Berechne den Bewehrungsgrad aus der vorhandenen oberen Bewehrung $a_{s} = #asl:1#\\,\\mathrm{cm^2/m}$ (kreuzweise) und prüfe die Grenzen.",
       "formel": [
        "\\rho_l = \\sqrt{\\rho_{ly} \\cdot \\rho_{lz}} \\le \\min\\left(0{,}02;\\ 0{,}5\\,\\dfrac{f_{cd}}{f_{yd}}\\right), \\qquad \\rho_{li} = \\dfrac{a_s}{100\\,\\mathrm{cm} \\cdot d}"
@@ -2817,6 +4148,7 @@
       "abschnitt": "7.5.5 Nachweis Durchstanzen",
       "seite": 306,
       "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+      "skript": "Skript Durchstanzen Teil 4, Folie 22–23",
       "frage": "Berechne $v_{min}$ und $v_{Rd,c}$ (ohne Normalspannung, $\\sigma_{cp} = 0$) und führe den Nachweis.",
       "formel": [
        "v_{min} = \\dfrac{0{,}0525}{\\gamma_C}\\,k^{3/2}\\,f_{ck}^{1/2} \\quad (d \\le 600\\,\\mathrm{mm})",
@@ -2868,6 +4200,7 @@
       "abschnitt": "7.5.5 Nachweis Durchstanzen",
       "seite": 306,
       "titel": "Erforderliche Längsbewehrung",
+      "skript": "Skript Durchstanzen Teil 4, Folie 24",
       "frage": "Bestimme die Längsbewehrung, mit der der Nachweis ohne Durchstanzbewehrung gelingt, und wähle Stäbe Ø16.",
       "text": "Gleichung für $v_{Rd,c}$ nach $\\rho_l$ auflösen; gewählt wird ein Stababstand von Ø16, der mindestens $a_{s,erf}$ liefert.",
       "formel": [
@@ -2926,7 +4259,7 @@
       "abschnitt": "7.5.6 Mindestmomente",
       "seite": 306,
       "titel": "Mindestmoment",
-      "skript": "Skript Flachdecken Teil 2, Folie 29–31",
+      "skript": "Skript Durchstanzen Teil 4, Folie 25–26",
       "frage": "Bestimme das Mindestmoment an der Innenstütze und die zugehörige Bewehrung (Näherung mit $z = 0{,}9\\,d$).",
       "formel": [
        "m_{Ed} = \\eta \\cdot V_{Ed} = 0{,}125 \\cdot V_{Ed}, \\qquad a_{s,erf} = \\dfrac{m_{Ed}}{0{,}9\\,d \\cdot f_{yd}}"
@@ -2972,6 +4305,7 @@
       "abschnitt": "7.5.7 Kollapsbewehrung",
       "seite": 306,
       "titel": "Kollapsbewehrung",
+      "skript": "Skript Durchstanzen Teil 4, Folie 27–28",
       "frage": "Bestimme die untere Kollapsbewehrung über der Stütze aus der charakteristischen Stützenkraft.",
       "text": "Sie verhindert nach einem Durchstanzen den fortschreitenden Einsturz; die Stäbe laufen in der unteren Lage durch die Stütze und werden außerhalb des Stanzkegels verankert.",
       "formel": [
@@ -3067,6 +4401,29 @@
     "Rundschnitt im Abstand $2d$ mit gerundeten Ecken",
     "Abzüge für Rand ($\\le 3d$) und Öffnungen ($\\le 6d$)"
    ]
+  },
+  {
+   "titel": "Widerstandsnachweis ohne Durchstanzbewehrung",
+   "quelle": "Skript Durchstanzen Teil 3, Folie 14",
+   "schritte": [
+    "$V_{Ed}$, $u_1$, $d$ und $\\beta$ übernehmen",
+    "Maßstabsfaktor $k$ und Längsbewehrungsgrad $\\rho_l$",
+    "Vorfaktor $C_{Rd,c}$ und ggf. $\\sigma_{cp}$",
+    "$v_{Rd,c}$ berechnen, Mindestwert $v_{min}$ beachten",
+    "$v_{Ed}$ mit $v_{Rd,c}$ vergleichen"
+   ]
+  },
+  {
+   "titel": "Beispiel Innenstütze S-B-2",
+   "quelle": "Skript Durchstanzen Teil 4, Folie 2",
+   "schritte": [
+    "System und Belastung der Flachdecke",
+    "Lasteinzugsfläche und Bemessungsquerkraft",
+    "Statische Nutzhöhen und kritischer Rundschnitt",
+    "Lasterhöhungsbeiwert $\\beta$",
+    "Durchstanznachweis und erforderliche Längsbewehrung",
+    "Mindestmomente, Kollapsbewehrung und Bewehrungsskizze"
+   ]
   }
  ],
  "begriffe": [
@@ -3157,6 +4514,18 @@
   {
    "w": "Exzentrizität",
    "h": "Anderes Wort für Ausmitte $e$"
+  },
+  {
+   "w": "Vorfaktor",
+   "h": "$C_{Rd,c}$, allgemein 0,12"
+  },
+  {
+   "w": "Resttragfähigkeit",
+   "h": "Ziel der Kollapsbewehrung"
+  },
+  {
+   "w": "Normalspannung",
+   "h": "$\\sigma_{cp}$, Druck positiv"
   }
  ]
 }

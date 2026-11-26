@@ -22,13 +22,13 @@ A_K = "7.5.7 Kollapsbewehrung"
 
 SCHRITTE = [
     # ---------------- 7.5.2
-    {"abschnitt": A_L, "seite": 302, "titel": "Bemessungslast der Decke",
+    {"abschnitt": A_L, "seite": 302, "titel": "Bemessungslast der Decke", "skript": "Skript Durchstanzen Teil 4, Folie 6",
      "frage": "Bestimme die Bemessungsflächenlast $e_d$ aus Eigengewicht, Ausbaulast und Verkehrslast.",
      "formel": [r"e_d = 1{,}35 \cdot (25\,\mathrm{kN/m^3} \cdot h + g_{k2}) + 1{,}5 \cdot q_k"],
      "einsetzen": [rf"e_d = 1{{,}}35 \cdot (25 \cdot #h:2# + #gk2:2#) + 1{{,}}5 \cdot #qk:2# = #ed:2#{kN2}"],
      "pruefen": [{"id": "ed", "label": "e_d", "einheit": "kN/m²"}],
      "werte": [{"id": "fck", "expr": "FCK(beton)", "d": 0}, {"id": "ed", "expr": "1.35*(25*h + gk2) + 1.5*qk", "d": 2}]},
-    {"abschnitt": A_L, "seite": 302, "titel": "Lasteinzugsfläche und Stützenkraft", "skript": f"{S2}, Folie 11–13",
+    {"abschnitt": A_L, "seite": 302, "titel": "Lasteinzugsfläche und Stützenkraft", "skript": "Skript Durchstanzen Teil 4, Folie 7", "skript": f"{S2}, Folie 11–13",
      "frage": "Bestimme die Lasteinzugsfläche der Innenstütze S-B-2 aus den Querkraft-Nulldurchgängen und daraus $V_{Ed}$.",
      "text": "Abb. 7.31: In $x$ (Vierfeldträger, $l_x$) liegen die Nulldurchgänge $0{,}607\\,l_x$ links und $0{,}536\\,l_x$ rechts der Stütze, in $y$ (Dreifeldträger, $l_y$) $0{,}6\\,l_y$ und $0{,}5\\,l_y$.",
      "formel": [r"L_x = (0{,}607 + 0{,}536)\,l_x, \qquad L_y = (0{,}6 + 0{,}5)\,l_y, \qquad V_{Ed} = e_d \cdot L_x \cdot L_y"],
@@ -39,7 +39,7 @@ SCHRITTE = [
                {"id": "Lx", "expr": "xl + xr", "d": 3}, {"id": "Ly", "expr": "yo + yu", "d": 2}, {"id": "ALE", "expr": "Lx*Ly", "d": 2}, {"id": "VEd", "expr": "ed*ALE", "d": 1}]},
 
     # ---------------- 7.5.3
-    {"abschnitt": A_R, "seite": 302, "titel": "Statische Nutzhöhen", "skript": f"{S1}, Folie 16–17",
+    {"abschnitt": A_R, "seite": 302, "titel": "Statische Nutzhöhen", "skript": "Skript Durchstanzen Teil 4, Folie 8", "skript": f"{S1}, Folie 16–17",
      "frage": "Bestimme die Nutzhöhen der beiden Lagen (Ø16, #xk#) und die mittlere Nutzhöhe.",
      "formel": [r"d_y = h - c_{nom} - \dfrac{\phi}{2}, \qquad d_x = h - c_{nom} - \phi - \dfrac{\phi}{2}, \qquad d = \dfrac{d_x + d_y}{2}"],
      "einsetzen": [r"c_{nom} = #cmin:0# + #dc:0# = #cnom:0#\,\mathrm{mm}",
@@ -51,7 +51,7 @@ SCHRITTE = [
                {"id": "cnomcm", "expr": "cnom/10", "d": 1}, {"id": "hcm", "expr": "h*100", "d": 1},
                {"id": "dycm", "expr": "hcm - cnomcm - 0.8", "d": 1}, {"id": "dxcm", "expr": "hcm - cnomcm - 2.4", "d": 1},
                {"id": "dcm", "expr": "(dxcm + dycm)/2", "d": 1}, {"id": "d", "expr": "dcm/100", "d": 3}]},
-    {"abschnitt": A_R, "seite": 302, "titel": "Kritischer Rundschnitt", "skript": f"{S1}, Folie 17–18",
+    {"abschnitt": A_R, "seite": 302, "titel": "Kritischer Rundschnitt", "skript": "Skript Durchstanzen Teil 4, Folie 9", "skript": f"{S1}, Folie 17–18",
      "frage": "Berechne den Stützenumfang $u_0$ und den kritischen Rundschnitt $u_1$ im Abstand $2d$.",
      "text": "Rechteckstütze $a/b$: gerade Abschnitte wie die Stützenseiten, an den Ecken Viertelkreise mit Radius $2d$. Die vereinfachte Form gilt, solange $u_0 \\le 12\\,d$.",
      "formel": [r"u_0 = 2\,(a + b), \qquad u_1 = u_0 + 2\pi \cdot 2d"],
@@ -63,7 +63,7 @@ SCHRITTE = [
                {"id": "d12", "expr": "12*dcm", "d": 0}, {"id": "u1cm", "expr": "u0 + 4*Math.PI*dcm", "d": 1}, {"id": "u1", "expr": "u1cm/100", "d": 2}]},
 
     # ---------------- 7.5.4
-    {"abschnitt": A_B, "seite": 303, "titel": "β mit konstanten Faktoren?", "skript": f"{S2}, Folie 8–9",
+    {"abschnitt": A_B, "seite": 303, "titel": "β mit konstanten Faktoren?", "skript": "Skript Durchstanzen Teil 4, Folie 11", "skript": f"{S2}, Folie 8–9",
      "frage": "Prüfe, ob der konstante Faktor $\\beta = 1{,}10$ für die Innenstütze verwendet werden darf.",
      "formel": [r"0{,}8 \le \dfrac{l_y}{l_x} \le 1{,}25"],
      "einsetzen": [r"\dfrac{l_y}{l_x} = \dfrac{#ly:2#}{#lx:2#} = #v:3#",
@@ -71,7 +71,7 @@ SCHRITTE = [
                    {"wenn": "!(v >= 0.8 - 1e-9 && v <= 1.25 + 1e-9)", "t": r"\quad\text{außerhalb – konstanter Faktor nicht zulässig}"}],
      "pruefen": [{"id": "v", "label": "l_y/l_x", "einheit": ""}],
      "werte": [{"id": "v", "expr": "ly/lx", "d": 3}]},
-    {"abschnitt": A_B, "seite": 303, "titel": "β mit der Sektorenmethode", "skript": f"{S2}, Folie 11–13",
+    {"abschnitt": A_B, "seite": 303, "titel": "β mit der Sektorenmethode", "skript": "Skript Durchstanzen Teil 4, Folie 12–15", "skript": f"{S2}, Folie 11–13",
      "frage": "Teile jeden Quadranten der Lasteinzugsfläche in vier 22,5°-Sektoren, suche die größte Sektorfläche und bestimme $\\beta$.",
      "text": "Wie im Buch wird jedem Sektor vereinfacht $u_1/16$ zugeordnet. Die Sektorfläche ergibt sich aus dem Rechteck des Quadranten und den Strahlen unter 22,5°, 45° und 67,5° (Abb. 7.33).",
      "formel": [r"v_{Ed,m} = \dfrac{V_{Ed}}{u_1}, \qquad v_{Ed,\max} = e_d\,\dfrac{A_{i,\max}}{u_1/16}, \qquad \beta = \dfrac{v_{Ed,\max}}{v_{Ed,m}}"],
@@ -82,7 +82,7 @@ SCHRITTE = [
      "pruefen": [{"id": "Amax", "label": "A_{i,\\max}", "einheit": "m²"}, {"id": "bS", "label": "\\beta", "einheit": ""}],
      "werte": [{"id": "vm", "expr": "VEd/u1", "d": 1}, {"id": "Amax", "expr": "Math.max(...sektoren(xl, xr, yo, yu))", "d": 2},
                {"id": "vmax", "expr": "ed*Amax/(u1/16)", "d": 1}, {"id": "bS", "expr": "vmax/vm", "d": 2}]},
-    {"abschnitt": A_B, "seite": 304, "titel": "β mit dem genaueren Verfahren", "skript": f"{S2}, Folie 22–23",
+    {"abschnitt": A_B, "seite": 304, "titel": "β mit dem genaueren Verfahren", "skript": "Skript Durchstanzen Teil 4, Folie 16–17", "skript": f"{S2}, Folie 22–23",
      "frage": "Bestimme die Ausmitten der Lasteinzugsfläche zur Stützenmitte und $\\beta$ nach der Formel für rechteckige Innenstützen.",
      "text": "Die Ausmitte ist der Abstand vom Schwerpunkt der Lasteinzugsfläche zur Stützenmitte (Abb. 7.34). $b_z = b + 4d$ und $b_y = a + 4d$ sind die Maße des Rundschnitts.",
      "formel": [r"e_y = \dfrac{L_{x,l} - L_{x,r}}{2}, \quad e_z = \dfrac{L_{y,o} - L_{y,u}}{2}, \quad \beta = 1 + 1{,}8\,\sqrt{\left(\dfrac{e_y}{b_z}\right)^2 + \left(\dfrac{e_z}{b_y}\right)^2} \ge 1{,}10"],
@@ -94,7 +94,7 @@ SCHRITTE = [
      "werte": [{"id": "ey", "expr": "(xl - xr)/2*100", "d": 1}, {"id": "ez", "expr": "(yo - yu)/2*100", "d": 1},
                {"id": "bz", "expr": "bcm + 4*dcm", "d": 1}, {"id": "by", "expr": "acm + 4*dcm", "d": 1},
                {"id": "b0", "expr": "1 + 1.8*Math.sqrt(Math.pow(ey/bz, 2) + Math.pow(ez/by, 2))", "d": 3}, {"id": "beta", "expr": "Math.max(1.1, b0)", "d": 3}]},
-    {"abschnitt": A_B, "seite": 305, "titel": "Einwirkung im kritischen Rundschnitt", "skript": f"{S2}, Folie 5",
+    {"abschnitt": A_B, "seite": 305, "titel": "Einwirkung im kritischen Rundschnitt", "skript": "Skript Durchstanzen Teil 4, Folie 18", "skript": f"{S2}, Folie 5",
      "frage": "Berechne $v_{Ed}$ mit dem $\\beta$ aus dem genaueren Verfahren.",
      "formel": [r"v_{Ed} = \dfrac{\beta \cdot V_{Ed}}{u_1 \cdot d}"],
      "einsetzen": [r"v_{Ed} = \dfrac{#beta:3# \cdot #VEdMN:3#\,\mathrm{MN}}{#u1:2#\,\mathrm{m} \cdot #d:3#\,\mathrm{m}} = #vEd:3#" + MN2],
@@ -102,7 +102,7 @@ SCHRITTE = [
      "werte": [{"id": "VEdMN", "expr": "VEd/1000", "d": 3}, {"id": "vEd", "expr": "beta*VEdMN/(u1*d)", "d": 3}]},
 
     # ---------------- 7.5.5
-    {"abschnitt": A_N, "seite": 305, "titel": "Vorfaktor und Maßstabsfaktor",
+    {"abschnitt": A_N, "seite": 305, "titel": "Vorfaktor und Maßstabsfaktor", "skript": "Skript Durchstanzen Teil 4, Folie 20",
      "frage": "Bestimme $C_{Rd,c}$ (Innenstütze, abhängig von $u_0/d$) und den Maßstabsfaktor $k$.",
      "text": "Für Innenstützen mit $u_0/d < 4$ wird $C_{Rd,c}$ abgemindert.",
      "formel": [r"C_{Rd,c} = \dfrac{0{,}18}{\gamma_C} = 0{,}12 \ \ (u_0/d \ge 4), \qquad C_{Rd,c} = \dfrac{0{,}18}{\gamma_C}\left(0{,}1\,\dfrac{u_0}{d} + 0{,}6\right) \ \ (u_0/d < 4)",
@@ -115,7 +115,7 @@ SCHRITTE = [
      "pruefen": [{"id": "k", "label": "k", "einheit": ""}],
      "werte": [{"id": "u0d", "expr": "u0/dcm", "d": 2}, {"id": "CRd", "expr": "u0d >= 4 ? 0.12 : 0.12*(0.1*u0d + 0.6)", "d": 3},
                {"id": "dmm", "expr": "dcm*10", "d": 0}, {"id": "k", "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))", "d": 2}]},
-    {"abschnitt": A_N, "seite": 305, "titel": "Längsbewehrungsgrad",
+    {"abschnitt": A_N, "seite": 305, "titel": "Längsbewehrungsgrad", "skript": "Skript Durchstanzen Teil 4, Folie 21",
      "frage": "Berechne den Bewehrungsgrad aus der vorhandenen oberen Bewehrung $a_{s} = #asl:1#\\,\\mathrm{cm^2/m}$ (kreuzweise) und prüfe die Grenzen.",
      "formel": [r"\rho_l = \sqrt{\rho_{ly} \cdot \rho_{lz}} \le \min\left(0{,}02;\ 0{,}5\,\dfrac{f_{cd}}{f_{yd}}\right), \qquad \rho_{li} = \dfrac{a_s}{100\,\mathrm{cm} \cdot d}"],
      "einsetzen": [r"\rho_l = \dfrac{#asl:1#}{100 \cdot #dcm:1#} = #rho:4#",
@@ -124,7 +124,7 @@ SCHRITTE = [
      "pruefen": [{"id": "rho", "label": "\\rho_l", "einheit": ""}],
      "werte": [{"id": "fcd", "expr": "0.85*fck/1.5", "d": 1}, {"id": "rhomax", "expr": "Math.min(0.02, 0.5*fcd/435)", "d": 4},
                {"id": "rho", "expr": "Math.min(asl/(100*dcm), rhomax)", "d": 4}]},
-    {"abschnitt": A_N, "seite": 306, "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+    {"abschnitt": A_N, "seite": 306, "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung", "skript": "Skript Durchstanzen Teil 4, Folie 22–23",
      "frage": "Berechne $v_{min}$ und $v_{Rd,c}$ (ohne Normalspannung, $\\sigma_{cp} = 0$) und führe den Nachweis.",
      "formel": [r"v_{min} = \dfrac{0{,}0525}{\gamma_C}\,k^{3/2}\,f_{ck}^{1/2} \quad (d \le 600\,\mathrm{mm})",
                 r"v_{Rd,c} = C_{Rd,c}\,k\,(100\,\rho_l\,f_{ck})^{1/3} \ge v_{min}"],
@@ -136,7 +136,7 @@ SCHRITTE = [
      "werte": [{"id": "vmin", "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)", "d": 3},
                {"id": "vRc0", "expr": "CRd*k*Math.cbrt(100*rho*fck)", "d": 3}, {"id": "vRc", "expr": "Math.max(vRc0, vmin)", "d": 3},
                {"id": "eta", "expr": "vEd/vRc", "d": 2}]},
-    {"abschnitt": A_N, "seite": 306, "titel": "Erforderliche Längsbewehrung",
+    {"abschnitt": A_N, "seite": 306, "titel": "Erforderliche Längsbewehrung", "skript": "Skript Durchstanzen Teil 4, Folie 24",
      "frage": "Bestimme die Längsbewehrung, mit der der Nachweis ohne Durchstanzbewehrung gelingt, und wähle Stäbe Ø16.",
      "text": "Gleichung für $v_{Rd,c}$ nach $\\rho_l$ auflösen; gewählt wird ein Stababstand von Ø16, der mindestens $a_{s,erf}$ liefert.",
      "formel": [r"\rho_{l,erf} = \dfrac{1}{100\,f_{ck}}\left(\dfrac{v_{Ed}}{C_{Rd,c}\,k}\right)^3, \qquad a_{s,erf} = \rho_{l,erf} \cdot 100\,\mathrm{cm} \cdot d"],
@@ -152,7 +152,7 @@ SCHRITTE = [
                {"id": "asG", "expr": "vEd > vRc ? 201.1/sG : asl", "d": 1}]},
 
     # ---------------- 7.5.6 / 7.5.7
-    {"abschnitt": A_M, "seite": 306, "titel": "Mindestmoment", "skript": "Skript Flachdecken Teil 2, Folie 29–31",
+    {"abschnitt": A_M, "seite": 306, "titel": "Mindestmoment", "skript": "Skript Durchstanzen Teil 4, Folie 25–26",
      "frage": "Bestimme das Mindestmoment an der Innenstütze und die zugehörige Bewehrung (Näherung mit $z = 0{,}9\\,d$).",
      "formel": [r"m_{Ed} = \eta \cdot V_{Ed} = 0{,}125 \cdot V_{Ed}, \qquad a_{s,erf} = \dfrac{m_{Ed}}{0{,}9\,d \cdot f_{yd}}"],
      "einsetzen": [r"m_{Ed} = 0{,}125 \cdot #VEd:0# = #mEd:1#\,\mathrm{kNm/m}",
@@ -161,7 +161,7 @@ SCHRITTE = [
                    {"wenn": "asm > asG", "t": r"> #asG:1#\,\mathrm{cm^2/m} \text{ vorhanden} \;\Rightarrow\; \text{maßgebend – Bewehrung erhöhen}"}],
      "pruefen": [{"id": "mEd", "label": "m_{Ed}", "einheit": "kNm/m"}],
      "werte": [{"id": "mEd", "expr": "0.125*VEd", "d": 1}, {"id": "mEdc", "expr": "mEd*100", "d": 0}, {"id": "asm", "expr": "mEdc/(0.9*dcm*43.5)", "d": 1}]},
-    {"abschnitt": A_K, "seite": 306, "titel": "Kollapsbewehrung",
+    {"abschnitt": A_K, "seite": 306, "titel": "Kollapsbewehrung", "skript": "Skript Durchstanzen Teil 4, Folie 27–28",
      "frage": "Bestimme die untere Kollapsbewehrung über der Stütze aus der charakteristischen Stützenkraft.",
      "text": "Sie verhindert nach einem Durchstanzen den fortschreitenden Einsturz; die Stäbe laufen in der unteren Lage durch die Stütze und werden außerhalb des Stanzkegels verankert.",
      "formel": [r"e_k = 25 \cdot h + g_{k2} + q_k, \qquad V_{Ek} = e_k \cdot A_{LE}, \qquad A_{s,erf} = \dfrac{V_{Ek}}{f_{yk}}"],
