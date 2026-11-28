@@ -228,6 +228,9 @@ def main():
     import shutil
     if (ROOT / "videos").is_dir():
         shutil.copytree(ROOT / "videos", DIST / "videos", dirs_exist_ok=True)
+    # Lernplattform Baumanagement (Nachhaltiges Management, Risikomanagement, Arbeitssicherheit)
+    if (ROOT / "baumanagement").is_dir():
+        shutil.copytree(ROOT / "baumanagement", DIST / "baumanagement", dirs_exist_ok=True)
 
     from excel import TABELLEN
     for t in themen:
