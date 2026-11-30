@@ -179,6 +179,7 @@ textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:1
 .empty{text-align:center;padding:60px 20px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
+@media print{header.top,nav.tabs,.noprint,.toast{display:none!important}body,html{background:#fff}main{padding:0;max-width:none}.card{box-shadow:none}.sumsheet{break-after:page}.sigsheet{break-inside:avoid}.grid.g2{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1930,6 +1931,175 @@ const klView=app=>{
  ${kl.sub?"":`<div style="text-align:center;margin:20px 0"><button class="btn pri" onclick="if(window._klc){klSubmit();window._klc=0}else{window._klc=1;toast('Zum Abgeben nochmal klicken')}">Klausur abgeben</button></div>`}`;
  if(!kl.sub){klProg();if(kl.mins)klTick()}};
 
+/* ================= AS: Zusammenfassungen & Signalwörter ================= */
+const AS_SUM={
+a1:{ziel:"Lückenlose Versorgung Verletzter vom Unfallort bis zur Klinik – auf Baustellen besonders wichtig, weil Rettungskräfte länger brauchen und Unfallstellen schwer erreichbar sind.",
+ gef:["Gesundheitsschäden durch fehlende oder unzureichende Erste Hilfe","Verzögerte Alarmierung und spätes Eintreffen des Rettungsdienstes"],
+ regel:["ArbSchG, ArbStättV","ASR A4.3 Erste-Hilfe-Räume, Mittel und Einrichtungen","DGUV Vorschrift 1 / Regel 100-001 „Grundsätze der Prävention“","DGUV Information 204-006 / 204-022"],
+ kern:[["Rettungskette","Sofortmaßnahmen + Notruf → weitergehende Erste Hilfe (Ersthelfer) → Rettungsdienst → Krankenhaus"],
+  ["Sofortmaßnahmen","Ruhe bewahren, Unfallstelle sichern, Eigenschutz, Person aus Gefahrenbereich retten"],
+  ["Notruf 112","Wo? Was? Wie viele? Welche Verletzungen? Warten auf Rückfragen. Baustelle: Adresse lt. Aushang, Flussseite/Brücke, Anfahrpunkt, Lotsen stellen"],
+  ["Ersthelfer","vom Unternehmer benannt, Aus- und Fortbildung je 9 LE (BG trägt Kosten); 2–20 Versicherte: 1, > 20: 10 % (Bau) bzw. 5 % (Verwaltung/Handel)"],
+  ["Einrichtungen","Meldeeinrichtung, Aushang „Erste Hilfe“, Verbandbuch immer; Material ≤ 100 m / 1 Geschoss; Krankentrage > 20; Sanitätsraum > 50 (≥ 20 m², Container 12,5 m²); Rettungsgeräte nach GB (Tiefe, Höhe)"]],
+ zahlen:[["Notruf","112"],["Ersthelfer 2–20","1"],["Ersthelfer > 20 (Bau)","10 %"],["Material max.","100 m / 1 Geschoss"],["Krankentrage ab","> 20 Besch."],["Sanitätsraum ab","> 50 Besch."],["Verbandkasten 1–10 / 11–50 / 51–100","1 klein / 1 groß / 2 groß"],["je weitere 50","+1 groß"]],
+ merke:"Wer zuerst da ist, sichert, meldet und hilft – die Ausstattung richtet sich nach der Zahl der Beschäftigten."},
+a2:{ziel:"Beschäftigte in Baugruben und Gräben vor Verschütten, Absturz und hineinstürzenden Teilen schützen; Leitungen, Kampfmittel und Nachbarbebauung beachten.",
+ gef:["Verschüttet werden (Erdkeil rutscht, Erdscheibe kippt)","Absturz in die Grube","Herabfallende/hineinstürzende Gegenstände, Geräte, Fahrzeuge","Anstoßen, Zwangshaltungen","Beschädigte Leitungen (Strom, Gas, Fernwärme, Wasser)","Kampfmittel, Einsturz von Nachbargebäuden"],
+ regel:["ArbStättV, UVV „Bauarbeiten“ (DGUV V 38)","DIN 4124 Baugruben und Gräben","DIN 4123 Ausschachtungen, Gründungen, Unterfangungen neben Bestand","BGI 759 Erdarbeiten nahe Leitungen, DIN 18300, DIN 1998"],
+ kern:[["Schutz gegen Verschütten","Abböschen (DIN 4124) oder Verbauen"],
+  ["Böschungswinkel ohne Nachweis","nichtbindig 45° · steif bindig 60° · Fels 80° – nur bis 5 m Tiefe, Schutzstreifen ≥ 0,60 m, Stapellast ≤ 10 kN/m², Gelände ≤ 1:10, Aufschüttung ≤ 1:2"],
+  ["Ausnahmen Gräben","bis 1,25 m senkrecht; bis 1,75 m mit Teilböschung bei steif bindigem Boden"],
+  ["Abstände an der Kante","Baugeräte ≤ 12 t: ≥ 1 m · 12–40 t: ≥ 2 m"],
+  ["Verbau","bis zur Sohle, lückenlos, Ecken/Stirnwände/Kreuzungen sichern, Überstand ≥ 10 cm (bis 2 m: 5 cm), Baugrubenverbau mit Standsicherheitsnachweis aller Bauzustände"],
+  ["Zugang & Absturz","Treppe (Leiter nur ausnahmsweise), Übergänge ab 0,80 m Grabenbreite, Absturzsicherung ab 2 m"],
+  ["Leitungen","Pläne einholen → orten/Suchschlitze → einmessen/kennzeichnen → Handschachtung → sichern"],
+  ["Kampfmittel","Bauherr klärt (Baugrundrisiko): Behörde, Luftbilder, ggf. Suche/Räumung"],
+  ["DIN 4123","Wandlast ≤ 250 kN/m; Abschnitte ≤ 1,25 m, Abstand 3 × Breite; Einbindetiefe ≥ 50 cm; Bauleiter anwesend, Beweissicherung"]],
+ zahlen:[["Böschung","45° / 60° / 80°"],["Max. Tiefe ohne Nachweis","5 m"],["Schutzstreifen","0,60 m"],["Stapellast","10 kN/m²"],["Graben senkrecht","1,25 m (1,75 m)"],["Abstand ≤ 12 t / ≤ 40 t","1 m / 2 m"],["Verbau-Überstand","10 cm (5 cm)"],["Absturzsicherung ab","2 m"]],
+ merke:"Erst böschen oder verbauen, dann hineingehen – und Lasten von der Kante fernhalten."},
+a3:{ziel:"Absturz ist die häufigste tödliche Unfallursache am Bau (2020: 41,2 % der Todesfälle) – deshalb klare Grenzwerte und eine feste Rangfolge der Schutzmaßnahmen.",
+ gef:["Ungesicherte Dach-, Decken- und Treppenkanten, Öffnungen","Nicht durchtrittsichere Bauteile (Lichtkuppeln, Faserzement, Glas)","Zu großer Abstand Gerüstbelag–Bauwerk","Ungeeignete Arbeitsmittel (Leiter)"],
+ regel:["ArbStättV mit ASR A2.1 (Absturz) und A1.6","UVV „Bauarbeiten“ (DGUV V 38, seit 01.04.2020)","DGUV Information 201-056 Anschlageinrichtungen auf Dächern","TRBS 2121, DIN 4426"],
+ kern:[["Absturzgefährdung","ab > 1,0 m; Absturzhöhe = senkrechter Abstand Kante/Arbeitsplatz – Aufprallfläche"],
+  ["Grenzwerte (UVV)","unabhängig: Wasser, Stoffe zum Versinken, Öffnungen · > 1 m: Treppen, Wandöffnungen, Bedienstände · > 2 m: übrige · > 3 m: Dächer/Decken ≤ 22,5° und ≤ 50 m² · > 5 m: bis zur Auffangeinrichtung bei 22,5°–60°"],
+  ["Geneigte Flächen","> 22,5° Abrutschen, > 60° Abstürzen"],
+  ["Rangfolge","kollektiv vor individuell: Absturzsicherung → Auffangeinrichtung → PSA gegen Absturz"],
+  ["Absturzsicherungen","Seitenschutz (1,00 m ± 0,05 / ≤ 0,47 m / Bordbrett ≥ 0,15 m), Abdeckung durchtrittsicher + unverschieblich, Absperrung ≥ 2 m (≤ 22,5°)"],
+  ["Auffangeinrichtungen","Fanggerüst, Dachfanggerüst, Schutznetz (≤ 6 m), Dachschutzwand (≥ 1 m hoch/Überstand, Höhenunterschied < 5 m)"],
+  ["PSAgA","nur wenn kollektiv nicht möglich; Anschlageinrichtung, Unterweisung + Übung, Aufsicht, Rettungskonzept (Hängetrauma!)"],
+  ["Nicht durchtrittsicher","behandeln, als wäre es nicht da; Laufstege ≥ 0,50 m; Lichtkuppel-Kranz ≥ 50 cm = sicher"]],
+ zahlen:[["Gefährdung ab","1,0 m"],["Grenzwerte","0 / 1 / 2 / 3 / 5 m"],["Neigung","22,5° / 60°"],["Geländer / Zwischen / Bord","1,00 / ≤ 0,47 / ≥ 0,15 m"],["Absperrung","≥ 2 m"],["Netz max.","6 m"],["Laufsteg","0,50 m"],["Tote durch Absturz 2020","41,2 %"]],
+ merke:"Kollektiv vor individuell – PSA nur mit Rettungskonzept."},
+a4:{ziel:"Gerüste müssen standsicher und arbeitssicher sein; Ersteller und Nutzer tragen getrennte Verantwortung.",
+ gef:["Absturz bei Auf-/Abbau und Nutzung","Umkippen (fehlende Standsicherheit/Verankerung)","Stolpern, Lasten tragen, Stoßen","Staub beim Bohren der Ankerlöcher"],
+ regel:["BetrSichV Anhang 1, TRBS 2121 Teil 1","Aufbau- und Verwendungsanleitung (AuV) des Herstellers","DGUV V 38, DGUV I 201-011","DIN EN 12811, DIN EN 12810, DIN 4420"],
+ kern:[["Brauchbarkeit","Regelausführung (Zulassung DIBt, 5 Jahre) + Plan für Auf-/Um-/Abbau – sonst Standsicherheitsnachweis"],
+  ["Klassen","Lastklassen 1–6 (0,75 … 6,00 kN/m²), Breitenklassen W06–W24, lichte Höhe ≥ 1,90 m"],
+  ["Aufbau","Unterlagsbohle + Fußplatte mittig, Spindel, Fußlängsriegel, Diagonalen (Längsaussteifung), Beläge volle Breite (Horizontalaussteifung), Abstand Fassade ≤ 30 cm, Ecken umrüsten"],
+  ["Verankerung","Wind, Knicklänge, Kippen – keine Vertikallast; keine Drähte/Stricke"],
+  ["Zugang","Treppe/Aufzug; Leitergang nur ausnahmsweise (≤ 5 m, EFH < 7 m)"],
+  ["Schutzgerüste","Fanggerüst < 22,5°, Absturz ≤ 2 m, Belag ≥ 0,90 m · Dachfanggerüst > 22,5°, ≤ 1,5 m unter Traufe, Masche ≤ 10 cm · Schutzdach 1,5 m, ≥ LK 2"],
+  ["Ersteller","Montageanweisung, Plan für Benutzung, Aufsicht befähigte Person, Prüfung + Protokoll + Kennzeichnung, Prüfung nach Sturm/Unfall"],
+  ["Nutzer","Inaugenscheinnahme + Funktionskontrolle vor Gebrauch, keine Änderungen, Mängel melden"]],
+ zahlen:[["LK 3","2,00 kN/m²"],["Abstand Fassade","≤ 30 cm"],["Lichte Höhe","≥ 1,90 m"],["Zulassung","5 Jahre"],["Fanggerüst","≤ 2 m / ≥ 0,90 m"],["Dachfanggerüst","≤ 1,5 m / ≤ 10 cm"],["Schutzdach","1,5 m, LK 2"],["Leitergang","≤ 5 m"]],
+ merke:"Ersteller baut, prüft und kennzeichnet – Nutzer kontrolliert vor Gebrauch und ändert nichts."},
+a5:{ziel:"Der SiGeKo erkennt Gefährdungen, die aus dem Zusammenwirken der Gewerke entstehen, und plant sie im SiGe-Plan räumlich und zeitlich aus.",
+ gef:["Zusammentreffen mehrerer Gewerke","Gefährdung durch ein Gewerk für andere","Örtliche Gegebenheiten","Dritte (Verkehr, Anlieger, Betrieb)"],
+ regel:["Baustellenverordnung (BaustellV) mit Anhang II","Arbeitsschutzgesetz § 4 (allgemeine Grundsätze)"],
+ kern:[["Aufgaben Planungsphase","§ 4 ArbSchG berücksichtigen, SiGe-Plan ausarbeiten (lassen), Unterlage für spätere Arbeiten"],
+  ["SiGe-Plan","Arbeitsabläufe · gewerkübergreifende Gefährdungen · räumliche/zeitliche Zuordnung · Maßnahmen (inkl. besonders gefährlicher Arbeiten) · Arbeitsschutzbestimmungen"],
+  ["gewerkbezogen ↔ gewerkübergreifend","gewerkbezogen: aus einem Gewerk; übergreifend: aus Zusammenwirken, Örtlichkeit, Dritten"],
+  ["Anhang II (Beispiele)","Gräben > 5 m, Absturz > 7 m, < 5 m zu Hochspannung, Massivbauelemente > 10 t, krebserzeugende/sehr giftige Stoffe"]],
+ zahlen:[["Graben","> 5 m"],["Absturz","> 7 m"],["Hochspannung","< 5 m"],["Massivbauelement","> 10 t"]],
+ merke:"Gewerkübergreifend = 4 Quellen: zusammen, von einem auf andere, Ort, Dritte."},
+a6:{ziel:"Leitern sind Ausnahme-Arbeitsmittel; Fahrgerüste und Hubarbeitsbühnen nur bestimmungsgemäß nach Herstelleranleitung.",
+ gef:["Hubarbeitsbühne: Umkippen, Herausschleudern, Quetschen, Übersteigen, Anfahren","Fahrgerüst: Absturz, Umkippen","Leiter: Absturz (Unfallschwerpunkt!)"],
+ regel:["BetrSichV Anhang 1 Abschn. 3, TRBS 2121 Teil 2","DGUV V 38, DGUV I 208-016 (Leitern)","DIN EN 1004 (fahrbare Arbeitsbühnen)","Betriebsanleitung des Herstellers"],
+ kern:[["Hubarbeitsbühne","nur nach Betriebsanleitung; PSAgA wenn Hersteller fordert; kein Aussteigen (Arbeitsplatz, kein Aufzug/Kran); Notablass kennen; Bediener ≥ 18, schriftlich beauftragt; Prüfung jährlich"],
+  ["Fahrgerüst","max. 8 m im Freien / 12 m innen, Aussteifung alle 4 m, Ballast/Ausleger lt. AuV; Verfahren langsam, längs, niemand oben"],
+  ["Leiter – nur Ausnahme","wenn sichere Mittel unverhältnismäßig (geringe Gefährdung/Dauer, bauliche Gründe) und GB = sicher"],
+  ["Leiter als Arbeitsplatz","Standplatz ≤ 5 m, > 2 m max. 2 h/Schicht, Stufe/Plattform"],
+  ["Leiter als Verkehrsweg","Überstand ≥ 1 m, Höhenunterschied ≤ 5 m, eine Hand frei"],
+  ["Aufstellen & Prüfen","Sprosse 65–75°, Stufe 60–70°; seit 2018 Standverbreiterung > 3 m; Prüfung mind. jährlich"]],
+ zahlen:[["Fahrgerüst","8 m / 12 m"],["Aussteifung","alle 4 m"],["Standplatz Leiter","≤ 5 m"],["> 2 m","max. 2 h"],["Überstand","≥ 1 m"],["Winkel","65–75° / 60–70°"],["Standverbreiterung ab","3 m"],["Bediener","≥ 18 J."]],
+ merke:"Leiter = Ausnahme. Hubarbeitsbühne = Arbeitsplatz, kein Ausstieg."},
+a7:{ziel:"Baustellen haben erhöhte elektrische Gefährdung (raue Nutzung, Nässe, leitfähige Umgebung) – Basisschutz und Fehlerschutz (RCD) sind Pflicht.",
+ gef:["Direktes Berühren (Freileitung, beschädigte Isolierung)","Indirektes Berühren (Fehler)","Indirekte Folgen: Absturz durch Verkrampfung, Lichtbogenblendung"],
+ regel:["DGUV Vorschrift 3, TRBS 1201","DIN VDE 0470-1 (IP-Schutzarten)","BGI 608 / BGI 514"],
+ kern:[["Wirkung","kritisch ab 25 mA (Loslassschwelle), Herzdurchströmung, > 0,2 s; 80 mA–3 A Kammerflimmern"],
+  ["Freileitung","abschalten, isolieren, abschranken, Abstand 1 / 3 / 4 / 5 m"],
+  ["Betriebsmittel","H07RN-F/H07BQ-F; Kabeltrommel IP44 + SK II; Werkzeug IP2X; Leuchte IP23 (Boden IP55); Handleuchte IP55; Stecker IPX4; Leitungen hochlegen ≥ 4,50 m"],
+  ["Anschluss","nur über Baustromverteiler/geprüften Anschlusspunkt; unbekannte Steckdose → PRCD-S"],
+  ["RCD","bis 32 A ≤ 30 mA, > 32 A ≤ 500 mA; Drehstrom bis 63 A Typ B (Frequenzumrichter), Umrüstfrist 18.05.2021"],
+  ["Prüfung","ortsveränderlich alle 3 Monate (TRBS 1201), bei < 2 % Fehlern verlängerbar, max. 1 Jahr; Elektrofachkraft"]],
+ zahlen:[["Kritisch","25 mA / 0,2 s"],["Abstand","1 / 3 / 4 / 5 m"],["RCD","30 / 500 mA"],["Typ B bis","63 A"],["Hochlegen","4,50 m"],["Prüffrist","3 Monate"],["Fehlerquote","< 2 %"],["Kabeltrommel","IP44"]],
+ merke:"Abstand oder abschalten – und jede Steckdose hinter einem RCD (Drehstrom: Typ B)."},
+a8:{ziel:"Erdbaumaschinen, Krane, Lastaufnahmeeinrichtungen, Bauaufzüge und Fahrzeuge nur bestimmungsgemäß, geprüft und von beauftragten Personen betreiben.",
+ gef:["Umkippen","Erfasst, getroffen, gequetscht werden","Herabfallende Lasten","Absturz, Abgase, Lärm, Vibration","Freileitungen, überschneidende Schwenkbereiche"],
+ regel:["BetrSichV, TRBS 1201/1203/2111-4/2121-4","BGV D6 „Krane“, DGUV R 101-005 (PAM)","DGUV G 308-001 (Stapler)","Betriebsanleitung des Herstellers"],
+ kern:[["Erdbaumaschinen","nicht in Fahr-/Schwenkbereich, Abstand ≥ 0,50 m; Sichtfeld (Person in 1 m) – sonst Kamera-Monitor (seit 2009), Spiegel, Absperrung, Einweiser; ROPS/TOPS + Gurt, FOPS/FGPS"],
+  ["Krane – Aufstellung","Abstand ≥ 1 m (≤ 12 t) / ≥ 2 m; α ≤ 30° aufgeschüttet (A ≈ 2T), ≤ 45° gewachsen (A ≈ T); A = F/σ"],
+  ["Kranführer","≥ 18, beauftragt; kein Schrägzug, nichts losreißen, nicht über Personen, arbeitstäglich prüfen, Feierabendstellung (Drehwerkbremse lösen)"],
+  ["Prüfungen Kran","Führer täglich · Sachkundiger jährlich (TDK nach Aufstellen) · Sachverständiger alle 4 Jahre"],
+  ["Anschlagmittel","2 Stränge tragend, ≤ 60°, nicht knoten; Kette ablegereif: Längung > 5 %, Verschleiß > 10 %; Rissprüfung alle 3 Jahre"],
+  ["Personentransport","nur Ausnahme: Kran ≥ 1,5 × PAM, Tragmittel 10-fach, Anzeige ≥ 14 Tage, Prüfung ≤ 3 Monate, Bergungsplan"],
+  ["Fahrzeuge/Aufzüge","Rückwärtsfahren absichern; Prüfung jährlich; Bauaufzug arbeitstäglich"]],
+ zahlen:[["Quetschabstand","0,50 m"],["Sichtfeld","1 m"],["Kran-Abstand","1 m / 2 m"],["Winkel","30° / 45°"],["Sachverständiger","4 Jahre"],["Kette","5 % / 10 %"],["Neigung Anschlag","≤ 60°"],["PAM","1,5× / 10-fach / 14 Tage"]],
+ merke:"Sehen und gesehen werden – nie unter die Last, nie in den Schwenkbereich."},
+a9:{ziel:"Gehörschäden sind irreversibel, Vibrationen schädigen Gefäße, Nerven und Wirbelsäule – Auslösewerte lösen Pflichten aus.",
+ gef:["Lärmschwerhörigkeit (ab ca. 80 dB(A))","Hand-Arm-Vibration: Weißfinger, Nerven, Gelenke","Ganzkörper-Vibration: Lendenwirbelsäule"],
+ regel:["LärmVibrationsArbSchV","TRLV Lärm, TRLV Vibrationen","Maschinenverordnung (Herstellerangaben)"],
+ kern:[["Auslösewerte Lärm","unten 80 dB(A) / 135 dB(C) → Gehörschutz bereitstellen · oben 85 dB(A) / 137 dB(C) → tragen (ohne Dämmung des Gehörschutzes)"],
+  ["Rangfolge Lärm","lärmarme Maschinen → Abstand (−6 dB je Verdopplung) → Dauer verringern → Gehörschutz (Stöpsel ~25 dB, Kapsel ~30 dB)"],
+  ["Herstellerangaben","L<sub>pA</sub>, L<sub>WA</sub> wenn L<sub>pA</sub> > 80 dB(A), C-Spitze wenn > 130 dB(C); Vibration a<sub>hv</sub> bzw. a<sub>w</sub>"],
+  ["Vibration","HAV 2,5 / 5 m/s² · GKV 0,5 / 1,15 m/s²; A(8) = a · √(T/8 h)"],
+  ["Bei Überschreitung","technische/organisatorische Maßnahmen, PSA, Minderungsprogramm, Unterweisung, Gesundheitsüberwachung"],
+  ["SiGeKo","Verfahren in Ausschreibung, lärmintensive Arbeiten zeitlich trennen, Quellen außerhalb der Arbeitsbereiche"]],
+ zahlen:[["Lärm","80 / 85 dB(A)"],["Spitze","135 / 137 dB(C)"],["Abstand ×2","−6 dB"],["Stöpsel/Kapsel","25 / 30 dB"],["HAV","2,5 / 5 m/s²"],["GKV","0,5 / 1,15 m/s²"],["Formel","A(8) = a·√(T/8)"]],
+ merke:"80 bereitstellen, 85 tragen – und bei Vibration immer A(8) rechnen."},
+a10:{ziel:"Tätigkeiten mit Gefahrstoffen erst nach fachkundiger Gefährdungsbeurteilung und umgesetzten Schutzmaßnahmen – Substitution zuerst.",
+ gef:["Einatmen (Gase, Dämpfe, Stäube)","Verschlucken","Hautresorption","Brand/Explosion (z. B. Flüssiggas, Lösemitteldämpfe)"],
+ regel:["Gefahrstoffverordnung mit AGW","GHS/CLP-Kennzeichnung, Sicherheitsdatenblatt","GISCODE, WINGIS","ArbMedVV (Pflicht-/Angebotsvorsorge)"],
+ kern:[["Gefahrstoff","mit Gefahrenklasse, explosionsfähig, daraus entstehend, mit AGW, oder am Arbeitsplatz gefährdend"],
+  ["AGW","Schichtmittelwert 8 h/5 Tage; Kurzzeitwert max. 8-fach, 4× je ≤ 15 min"],
+  ["GB-Ablauf","Infos → Verzeichnis → Exposition → Gefährdung → Substitution → Maßnahmen → Betriebsanweisung → Unterweisung → Vorsorge → Wirksamkeit → Dokumentation"],
+  ["STOP","Substitution → Technik (Absaugen, Lüften) → Organisation → PSA"],
+  ["Betriebsanweisung","Tätigkeit, Stoff, Gefahren, Schutz/Hygiene, Gefahrfall, Erste Hilfe, Entsorgung"],
+  ["Vorsorge","Pflicht: AGW überschritten, hautresorptiv, Epoxidharz · Angebot: Exposition bei eingehaltenem AGW"],
+  ["Flüssiggas","schwerer als Luft, 220-faches Gasvolumen, fast geruchlos, −40 °C"]],
+ zahlen:[["AGW","8 h / 5 Tage"],["Kurzzeit","8× · 4× · 15 min"],["Flüssiggas","220-fach, −40 °C"],["Signalwörter GHS","Gefahr / Achtung"]],
+ merke:"Ohne Exposition keine GB, ohne GB keine Tätigkeit – und immer zuerst ersetzen."},
+a11:{ziel:"Bei Montagearbeiten werden große Massen bewegt – mechanische Energie ist die Hauptgefahr; die Montageanweisung regelt den sicheren Ablauf.",
+ gef:["Von unkontrolliert bewegten Teilen getroffen werden","Absturz","Von Arbeits-/Transportmitteln angefahren werden"],
+ regel:["ArbStättV, BetrSichV (TRBS 2111 Teil 2 und 4)","UVV „Bauarbeiten“ §§ 6, 7, 17, 18, 19"],
+ kern:[["§ 6 Standsicherheit","Bauteile, Hilfskonstruktionen, Gerüste, Laufstege so bemessen/aussteifen/verankern, dass Lasten sicher abgeleitet werden"],
+  ["§ 17 Montageanweisung","schriftlich auf Grundlage der GB an der Baustelle – Verzicht nur, wenn keine besonderen Angaben nötig"],
+  ["Inhalte","Gewichte, Lagerung, Anschlagpunkte, Transportlage, Hilfskonstruktionen, Reihenfolge, Hebezeug-Tragfähigkeit, Standsicherheit je Montagezustand, Arbeitsplätze/Zugänge, Absturz, herabfallende Teile"],
+  ["Pläne","Übersichts- und Verlegepläne ersetzen die Anweisung nicht"],
+  ["§ 18 Transport/Einbau","vorher auf Schäden prüfen; Lage darf sich nicht unbeabsichtigt ändern; Anschlagpunkte und Hebezeuge passend"],
+  ["§ 19 Kurzzeit-Zugänge","0,20-m-Ausnahme seit April 2020 gestrichen → Absturzsicherung"],
+  ["Massivbauelemente","nur unter Aufsicht befähigter Person; mit Kran = besonders gefährlich (BaustellV)"]],
+ zahlen:[["UVV-Paragraphen","§ 6, 7, 17, 18, 19"],["Neue UVV","April 2020"],["Entfallene Ausnahme","0,20 m"]],
+ merke:"Keine Montage ohne Montageanweisung – Pläne allein reichen nicht."}
+};
+
+const AS_SIG={
+a1:[["Rettungskette","Sofortmaßnahmen+Notruf → Erste Hilfe → Rettungsdienst → Krankenhaus"],["Notruf / 112","Wo, Was, Wie viele, Welche – warten auf Rückfragen"],["Ersthelfer","1 bei 2–20, sonst 10 % (Bau), 9 LE"],["Verbandkasten","klein DIN 13157, groß DIN 13169; 2 klein = 1 groß"],["Krankentrage","> 20 Beschäftigte"],["Sanitätsraum","> 50 Beschäftigte, 20 m² / Container 12,5 m²"],["Betriebssanitäter","ab > 100 Beschäftigte"],["100 m","max. Entfernung Erste-Hilfe-Material (oder 1 Geschoss)"],["Verbandbuch","Dokumentation jeder Hilfeleistung"],["Lotse","weist Rettungsdienst auf der Baustelle ein"],["Rettungsgeräte","nach GB: Abseil-/Rettungshubgerät, Spreizer, Augendusche"]],
+a2:[["Verschütten","Hauptgefahr → böschen oder verbauen"],["DIN 4124","Baugruben/Gräben: Böschung, Verbau, Arbeitsraum"],["45° / 60° / 80°","nichtbindig / steif bindig / Fels"],["Schutzstreifen","0,60 m lastfrei an der Kante"],["1,25 m","Graben senkrecht ohne Sicherung"],["1,75 m","mit Teilböschung, steif bindig"],["12 t / 40 t","Abstand 1 m bzw. 2 m"],["Standsicherheitsnachweis","> 5 m, steiler, Lasten, Erschütterung …"],["Verbau","bis Sohle, lückenlos, Überstand 10 cm"],["Erdkeil / Erdscheibe","Bruchfiguren: rutschen / kippen"],["Suchschlitz","Lage von Leitungen ermitteln"],["Handschachtung","in Leitungsnähe"],["Kampfmittel","Baugrundrisiko des Bauherrn"],["DIN 4123","Arbeiten neben bestehenden Gebäuden"],["Unterfangung","Abschnitte ≤ 1,25 m, Einbindetiefe ≥ 50 cm"]],
+a3:[["Absturzhöhe","senkrecht Kante → Aufprallfläche; Gefährdung > 1 m"],["0 / 1 / 2 / 3 / 5 m","Grenzwerte der UVV Bauarbeiten"],["22,5° / 60°","Abrutschen / Abstürzen"],["Kollektiv vor individuell","Rangfolge der Schutzmaßnahmen"],["Absturzsicherung","Seitenschutz, Abdeckung, Absperrung"],["Auffangeinrichtung","Fanggerüst, Netz, Dachschutzwand"],["Seitenschutz","1,00 m · 0,47 m · 0,15 m"],["Durchtrittsicher","Abdeckung trägt und verrutscht nicht"],["Schutznetz","max. 6 m Fallhöhe"],["PSAgA","letzte Wahl, Anschlageinrichtung, Unterweisung"],["Hängetrauma","Grund für das Rettungskonzept"],["Lichtkuppel","nicht durchtrittsicher; Kranz ≥ 50 cm = ok"],["Laufsteg","≥ 0,50 m über nicht durchtrittsichere Dächer"],["41,2 %","Anteil Absturz an tödlichen Unfällen 2020"]],
+a4:[["Regelausführung","Zulassung/Prüfzeugnis – kein eigener Nachweis"],["AuV","Aufbau- und Verwendungsanleitung, muss vor Ort sein"],["Lastklasse","1–6, LK 3 = 2,0 kN/m²"],["Breitenklasse","W06 … W24"],["Fußlängsriegel","Horizontalkräfte in den Untergrund"],["Diagonale","Längsaussteifung"],["Belag","Arbeitsfläche + Horizontalaussteifung"],["Verankerung","Wind, Knicklänge, Kippen – keine Vertikallast"],["30 cm","max. Abstand Belag–Fassade"],["Fanggerüst","< 22,5°, ≤ 2 m, Belag ≥ 0,90 m"],["Dachfanggerüst","> 22,5°, ≤ 1,5 m unter Traufe, Masche ≤ 10 cm"],["Schutzdach","1,5 m breit, ≥ LK 2"],["Befähigte Person","Aufsicht und Prüfung"],["Kennzeichnung","Ersteller, Klassen, Prüfdatum – ersetzt kein Protokoll"],["Inaugenscheinnahme","Pflicht des Nutzers vor Gebrauch"]],
+a5:[["SiGeKo","Koordinator nach BaustellV"],["SiGe-Plan","Abläufe, Gefährdungen, Zuordnung, Maßnahmen"],["Unterlage","für spätere Arbeiten an der baulichen Anlage"],["Gewerkbezogen","Gefährdung aus einem Gewerk"],["Gewerkübergreifend","Zusammenwirken, Ort, Dritte"],["Anhang II","besonders gefährliche Arbeiten"],["> 5 m / > 7 m","Graben / Absturz"],["< 5 m","Abstand Hochspannung"],["> 10 t","Massivbauelemente"],["§ 4 ArbSchG","allgemeine Grundsätze des Arbeitsschutzes"]],
+a6:[["Hubarbeitsbühne","Arbeitsplatz – kein Aufzug, kein Kran"],["Notablass","muss bekannt sein"],["Herausschleudern","Teleskopbühne → PSAgA nach Hersteller"],["DIN EN 1004","fahrbare Arbeitsbühnen: 8 m / 12 m"],["Ballast / Ausleger","Standsicherheit Fahrgerüst"],["Verfahren","langsam, längs, niemand oben"],["Leiter = Ausnahme","nur wenn sicherere Mittel unverhältnismäßig"],["65–75°","Sprossenleiter"],["60–70°","Stufenleiter"],["5 m / 2 h","Leiter-Arbeitsplatz"],["1 m Überstand","Anlegeleiter als Verkehrsweg"],["Spreizsicherung","Stehleiter"],["professional","Leiterklasse seit 2018"]],
+a7:[["Direktes Berühren","aktive Teile"],["Indirektes Berühren","Fehler am Gehäuse"],["25 mA","kritische Stromstärke / Loslassschwelle"],["0,2 s","kritische Einwirkdauer"],["Kammerflimmern","80 mA bis 3 A"],["1 / 3 / 4 / 5 m","Abstand Freileitung"],["Basisschutz","gegen direktes Berühren"],["Fehlerschutz","bei indirektem Berühren – RCD"],["H07RN-F","Baustellenleitung"],["IP44 / IP2X / IP55","Kabeltrommel / Werkzeug / Handleuchte"],["Schutzklasse II","doppelt isoliert, Quadrat im Quadrat"],["PRCD-S","ortsveränderliche RCD für unbekannte Steckdosen"],["30 mA / 500 mA","RCD bis / über 32 A"],["Typ B","allstromsensitiv, Frequenzumrichter"],["TRBS 1201","Prüfung alle 3 Monate"]],
+a8:[["Bagger / Lader","ohne / mit Verfahren transportieren"],["Schwenkbereich","Gefahrbereich – nicht aufhalten"],["0,50 m","Quetschabstand"],["Kamera-Monitor","Pflicht für neue Maschinen seit 2009"],["Einweiser","bei Sichteinschränkung"],["ROPS / TOPS","Überroll- / Umsturzschutz + Gurt"],["FOPS / FGPS","Schutz gegen Teile von oben / vorne"],["Lastmomentbegrenzer","Überlastschutz am Kran"],["A = F/σ","Abstützfläche der Pratze"],["30° / 45°","Lasteintragungswinkel aufgeschüttet / gewachsen"],["Feierabendstellung","Last ab, Haken hoch, Drehwerkbremse lösen"],["Ablegereife","Kette 5 % / 10 %, Seil Drahtbruch"],["Schrägzug","verboten"],["PAM","Personenaufnahmemittel: 1,5× / 10-fach / 14 Tage"],["Prüfsachverständiger","alle 4 Jahre"]],
+a9:[["80 / 85 dB(A)","unterer / oberer Auslösewert"],["135 / 137 dB(C)","Spitzenschalldruckpegel"],["L<sub>EX,8h</sub>","Tages-Lärmexpositionspegel"],["−6 dB","je Abstandsverdopplung"],["Gehörschutz","Stöpsel ~25 dB, Kapsel ~30 dB; Zeichen M003"],["Lärmarm","erste Maßnahme"],["HAV","Hand-Arm: 2,5 / 5 m/s²"],["GKV","Ganzkörper: 0,5 / 1,15 m/s²"],["A(8)","a · √(T/8 h)"],["Weißfinger","Durchblutungsstörung durch Vibration"],["a<sub>hv</sub>","Schwingungsgesamtwert (Hersteller)"]],
+a10:[["Gefahrstoff","Gefahrenklasse, explosionsfähig, AGW …"],["AGW","Arbeitsplatzgrenzwert, 8 h / 5 Tage"],["Kurzzeitwert","8-fach, 4×, 15 min"],["Hautresorption","Aufnahme über die Haut"],["SDB","Sicherheitsdatenblatt"],["GISCODE / WINGIS","Produktgruppen-Code / Infosystem der BG BAU"],["GHS-Piktogramm","GHS01–09: physikalisch, Gesundheit, Umwelt"],["Gefahr","GHS-Signalwort: schwerwiegende Gefahr"],["Achtung","GHS-Signalwort: weniger schwerwiegend"],["H-/P-Satz","Gefahren-/Sicherheitshinweis"],["STOP","Substitution, Technik, Organisation, Person"],["Gefahrstoffverzeichnis","Pflichtdokument"],["Betriebsanweisung","arbeitsplatzbezogen"],["Pflicht-/Angebotsvorsorge","AGW überschritten / eingehalten"]],
+a11:[["Mechanische Energie","Hauptgefahr bei Montage"],["§ 17","Montageanweisung"],["§ 18","Transport, Lagerung, Einbau"],["§ 19","Zugänge für kurzzeitige Tätigkeiten"],["§ 6","Standsicherheit und Tragfähigkeit"],["Anschlagpunkt","muss Transportkräfte aufnehmen"],["Transportlage","Gewicht und Lage beachten"],["Montagezustand","Standsicherheit in jedem Zwischenzustand"],["Verlegeplan","ersetzt die Montageanweisung nicht"],["0,20 m","gestrichene Zugangs-Ausnahme (2020)"],["Massivbauelement","Aufsicht befähigte Person; mit Kran besonders gefährlich"]]
+};
+
+let zs={k:"a1"};
+function sumSheet(id){const c=AS_CH[id],s=AS_SUM[id];return `<div class="card sumsheet" style="border-top:6px solid ${c.c};margin-bottom:18px">
+ <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="kicker" style="color:${c.c}">Skript ${c.s}</div><h2 style="margin:.1em 0 .3em">${c.t}</h2></div><span class="pill" style="background:${c.c}22;color:${c.c}">Zusammenfassung</span></div>
+ <p style="font-size:1.02rem">${s.ziel}</p>
+ <div class="grid g2" style="margin:10px 0"><div style="background:var(--red2);border-radius:10px;padding:10px 12px"><b>Gefährdungen</b><ul class="tight">${s.gef.map(x=>`<li>${x}</li>`).join("")}</ul></div><div style="background:var(--sky2);border-radius:10px;padding:10px 12px"><b>Regelwerk</b><ul class="tight">${s.regel.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+ <h3 style="margin-top:12px">Kernregeln</h3><table style="font-size:.93rem">${s.kern.map(k=>`<tr><td style="width:30%;font-weight:600">${k[0]}</td><td>${k[1]}</td></tr>`).join("")}</table>
+ <h3 style="margin-top:14px">Zahlen auf einen Blick</h3><div class="grid g4">${s.zahlen.map(z=>`<div style="background:var(--paper);border-radius:8px;padding:8px 10px"><small class="mute">${z[0]}</small><br><b class="mono">${z[1]}</b></div>`).join("")}</div>
+ <p class="key" style="margin-top:14px"><b>Merksatz:</b> ${s.merke}</p></div>`}
+const sumView=app=>{const ids=Object.keys(AS_CH);
+ app.innerHTML=`<div class="noprint"><div class="kicker">Zusammenfassungen</div><h1>Jedes Kapitel auf einem Blatt</h1><p class="mute">Ziel, Gefährdungen, Regelwerk, Kernregeln, Zahlen und Merksatz je Skript.</p>
+ <div class="row" style="margin:10px 0 16px"><div class="chips">${[["all","Alle"],...ids.map(id=>[id,AS_CH[id].s+" "+AS_CH[id].t.split(/[ ,\/]/)[0].replace(/-$/,"")])].map(f=>`<button class="chip ${zs.k===f[0]?"on":""}" onclick="zs.k='${f[0]}';render()">${f[1]}</button>`).join("")}</div><button class="btn" style="margin-left:auto" onclick="doPrint()">🖨 Drucken / PDF</button></div></div>
+ ${(zs.k==="all"?ids:[zs.k]).map(sumSheet).join("")}`};
+let sg={k:"all",hide:false,cards:false,order:[],i:0,show:false};
+const sigView=app=>{const ids=Object.keys(AS_CH);const sel=sg.k==="all"?ids:[sg.k];
+ let body;
+ if(sg.cards){const pool=sel.flatMap(id=>AS_SIG[id].map(x=>[id,...x]));if(!sg.order.length||sg.order.length!==pool.length){sg.order=shuffle(pool.map((_,i)=>i));sg.i=0}const it=pool[sg.order[sg.i%pool.length]];
+  body=`<div class="card" style="max-width:600px;margin:0 auto;text-align:center"><small class="mute">${sg.i%pool.length+1} / ${pool.length} · ${AS_CH[it[0]].s} ${AS_CH[it[0]].t}</small><div class="big">${it[1]}</div>${sg.show?`<p class="key" style="font-size:1.05rem">${it[2]}</p>`:`<button class="btn pri" onclick="sg.show=true;render()">Bedeutung zeigen</button>`}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" onclick="sg.i++;sg.show=false;render()">Nächstes →</button></div></div>`}
+ else body=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">${sel.map(id=>`<div class="card sigsheet" style="min-width:0;overflow-wrap:anywhere;border-top:6px solid ${AS_CH[id].c}"><h3><span class="mono" style="color:${AS_CH[id].c}">${AS_CH[id].s}</span> ${AS_CH[id].t}</h3><table style="font-size:.92rem">${AS_SIG[id].map(x=>`<tr><td style="width:38%;font-weight:700">${x[0]}</td><td><span class="yr ${sg.hide?"hide":""}" style="min-width:0;font-family:inherit;color:${sg.hide?"transparent":"inherit"};padding:0 3px" onclick="this.classList.remove('hide');this.style.color='inherit'">${x[1]}</span></td></tr>`).join("")}</table></div>`).join("")}</div>`;
+ app.innerHTML=`<div class="noprint"><div class="kicker">Signalwörter</div><h1>Schlüsselbegriffe je Kapitel</h1><p class="mute">Taucht eines dieser Wörter in einer Aufgabe auf, sollte sofort die Bedeutung bzw. der Wert daneben einfallen.</p>
+ <div class="row" style="margin:10px 0"><div class="chips"><button class="chip ${!sg.cards?"on":""}" onclick="sg.cards=false;render()">Liste</button><button class="chip ${sg.cards?"on":""}" onclick="sg.cards=true;sg.order=[];sg.show=false;render()">Abfragen</button></div>${!sg.cards?`<label class="row" style="gap:6px"><input type="checkbox" ${sg.hide?"checked":""} onchange="sg.hide=this.checked;render()"> Bedeutungen verdecken</label>`:""}<button class="btn" style="margin-left:auto" onclick="doPrint()">🖨 Drucken / PDF</button></div>
+ <div class="chips" style="margin-bottom:14px">${[["all","Alle"],...ids.map(id=>[id,AS_CH[id].s+" "+AS_CH[id].t.split(/[ ,\/]/)[0].replace(/-$/,"")])].map(f=>`<button class="chip ${sg.k===f[0]?"on":""}" onclick="sg.k='${f[0]}';sg.order=[];render()">${f[1]}</button>`).join("")}</div></div>${body}`};
+function doPrint(){if(window.self!==window.top){toast("Drucken geht in der GitHub-Version (Strg+P bzw. Teilen → Drucken)");return}try{window.print()}catch(e){toast("Bitte über das Browsermenü drucken")}}
+
 /* ================= Fach-Daten ================= */
 const SS=()=>(DATA[state.subj]&&DATA[state.subj].sortSets)||SORT_SETS;
 const K=n=>state.subj==="nm"?n:n+"_"+state.subj;
@@ -1947,12 +2117,12 @@ const DATA={
   examNote:"Prüfungs- und Reflexionsfragen aus den Folien; wo die Folie keine Lösung enthält, ist die Musterlösung als Vorschlag gekennzeichnet.",
   tools:[["kompakt","Kompakt","Jedes Thema auf einer Seite – mit Prozessgrafik und Matrix."],["karten","Karteikarten",RM_CARDS.length+" Karten mit Lernstand."],["quiz","Wer wird Millionär?",RM_QUIZ.length+" Fragen in drei Stufen."],["zuordnen","Zuordnen-Trainer","Behandlungsstrategien und ISO-31000-Schritte zuordnen."],["matrix","Risikomatrix & Register","Baugruben-Register der Prüfung bearbeiten, Klassengrenzen prüfen, die 4 Prüfungsmatrizen analysieren."],["register","Saarpolygon-Register","Excel-Vorlage als Übung: Musterbeispiel v04 (29 Risiken) ansehen, eigenes Register ausfüllen, nach Excel kopieren."],["effizienz","Risikoeffizienz","TK 1–5 als Summenkurven: Quantile, Erwartungswerte, Dominanz."],["montecarlo","Monte Carlo","Projektplan simulieren (Parameterstudie) + Übungsaufgabe f(x)/F(x)."],["mindmap","Mindmap","Alle Themen zum Aufklappen."],["pruefung","Prüfungsfragen","Prüfungs- und Reflexionsfragen mit Musterlösung."],["spick","Spickzettel","Deine eine handgeschriebene Seite zusammenstellen – mit Füllgrad-Anzeige."]]}},
  as:{ready:true,CH:AS_CH,CARDS:AS_CARDS,QUIZ:AS_QUIZ,EXAM:AS_EXAM,MINDMAP:AS_MINDMAP,KOMPAKT:AS_KOMPAKT,
-  tabs:[["start","Übersicht"],["kompakt","Kompakt"],["karten","Karteikarten"],["quiz","Millionär-Quiz"],["klausur","Probeklausur"],["zahlen","Grenzwerte"],["absturz","Absturz-Check"],["rechner","Rechner"],["mindmap","Mindmap"],["pruefung","Prüfungsfragen"]],
-  views:{zahlen:ztView,absturz:abView,rechner:asRechner,klausur:klView},
+  tabs:[["start","Übersicht"],["kompakt","Kompakt"],["zusammenfassung","Zusammenfassungen"],["signal","Signalwörter"],["karten","Karteikarten"],["quiz","Millionär-Quiz"],["klausur","Probeklausur"],["zahlen","Grenzwerte"],["absturz","Absturz-Check"],["rechner","Rechner"],["mindmap","Mindmap"],["pruefung","Prüfungsfragen"]],
+  views:{zahlen:ztView,absturz:abView,rechner:asRechner,klausur:klView,zusammenfassung:sumView,signal:sigView},
   meta:{kicker:"BG BAU · Arbeitsschutzfachliche Kenntnisse für Koordinatoren nach BaustellV (Anlage B)",title:"Arbeitssicherheit",
   desc:"Lernplattform zu den 11 Lehrgangsskripten: Erste Hilfe, Erd- und Tiefbau, Absturz, Gerüste, gewerkübergreifende Gefährdungen, Leitern & Hubarbeitsbühnen, Elektrizität, Maschinen, Lärm & Vibration, Gefahrstoffe, Montage.",
   examNote:"Die Skripte enthalten keine eigenen Prüfungsfragen – diese Fragen sind im Stil einer SiGeKo-Prüfung aus den Folieninhalten formuliert.",
-  tools:[["kompakt","Kompakt","Jedes Skript auf einer Seite – mit Tabellen und Grafiken."],["karten","Karteikarten",AS_CARDS.length+" Karten mit Lernstand."],["quiz","Wer wird Millionär?",AS_QUIZ.length+" Fragen in drei Schwierigkeitsstufen."],["klausur","Probeklausuren","2 × 30 Aufgaben + Zufallsklausur: ankreuzen, Lücken, Zuordnen, Rechnen, Freitext – mit Note."],["zahlen","Grenzwerte-Trainer",AS_ZAHLEN.length+" Abstände, Fristen und Grenzwerte – Übersicht und Abfrage."],["absturz","Absturz-Check","Situation und Höhe eingeben → braucht es eine Sicherung?"],["rechner","Rechner","A(8) Vibration, Lärm, Erste-Hilfe-Ausstattung, Kranabstützung."],["mindmap","Mindmap","Alle Themen zum Aufklappen."],["pruefung","Prüfungsfragen","Aufgaben mit Musterlösung, inkl. Rechenaufgaben."]]}}
+  tools:[["zusammenfassung","Zusammenfassungen","Je Kapitel ein Blatt: Gefährdungen, Regelwerk, Kernregeln, Zahlen, Merksatz – druckbar."],["signal","Signalwörter","Schlüsselbegriffe je Kapitel mit Bedeutung – als Liste oder zum Abfragen."],["kompakt","Kompakt","Jedes Skript auf einer Seite – mit Tabellen und Grafiken."],["karten","Karteikarten",AS_CARDS.length+" Karten mit Lernstand."],["quiz","Wer wird Millionär?",AS_QUIZ.length+" Fragen in drei Schwierigkeitsstufen."],["klausur","Probeklausuren","2 × 30 Aufgaben + Zufallsklausur: ankreuzen, Lücken, Zuordnen, Rechnen, Freitext – mit Note."],["zahlen","Grenzwerte-Trainer",AS_ZAHLEN.length+" Abstände, Fristen und Grenzwerte – Übersicht und Abfrage."],["absturz","Absturz-Check","Situation und Höhe eingeben → braucht es eine Sicherung?"],["rechner","Rechner","A(8) Vibration, Lärm, Erste-Hilfe-Ausstattung, Kranabstützung."],["mindmap","Mindmap","Alle Themen zum Aufklappen."],["pruefung","Prüfungsfragen","Aufgaben mit Musterlösung, inkl. Rechenaufgaben."]]}}
 };
 function loadSubj(id){const d=DATA[id];if(!d||!d.ready)return;CH=d.CH;CARDS=d.CARDS;QUIZ=d.QUIZ;EXAM=d.EXAM;MINDMAP=d.MINDMAP;KOMPAKT=d.KOMPAKT;TABS=d.tabs;kompaktCh=Object.keys(CH)[0];fc={filter:"all",onlyOpen:false,deck:[],i:0};wwm=null;wwmFilter="all";exFilter="all";mmOpen=LS.get(K("mmOpen"),{"0":1});Object.keys(exOpen).forEach(k=>delete exOpen[k]);so={set:SS()[0].id,order:[],i:0,ans:null,score:0,n:0}}
 
