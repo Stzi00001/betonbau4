@@ -4,7 +4,7 @@
  "titel": "Durchstanznachweise",
  "untertitel": "Durchstanzen bei Flachdecken und Fundamenten nach DIN EN 1992-1-1, Abschnitt 6.4",
  "status": "teilweise",
- "statusText": "Skript Teil 1 bis 4 sind eingearbeitet – Folien wie im Skript. Weitere Teile (Durchstanzbewehrung) folgen.",
+ "statusText": "Skript Teil 1 bis 7 und das Beispiel Tiefgarage sind eingearbeitet – Folien wie im Skript.",
  "teile": [
   {
    "id": "1",
@@ -25,6 +25,26 @@
    "id": "4",
    "titel": "Teil 4 · Beispiel ohne Durchstanzbewehrung",
    "quelle": "Skript Durchstanzen Teil 4"
+  },
+  {
+   "id": "5",
+   "titel": "Teil 5 · Durchstanzbewehrung nach Norm",
+   "quelle": "Skript Durchstanzen Teil 5"
+  },
+  {
+   "id": "6",
+   "titel": "Teil 6 · Beispiel Eckstütze mit Bügeln",
+   "quelle": "Skript Durchstanzen Teil 6"
+  },
+  {
+   "id": "7",
+   "titel": "Teil 7 · Dübelleisten nach Zulassung",
+   "quelle": "Skript Durchstanzen Teil 7"
+  },
+  {
+   "id": "8",
+   "titel": "Teil 8 · Beispiel Tiefgarage",
+   "quelle": "Vorlesungsbeispiel Tiefgarage"
   }
  ],
  "karten": [
@@ -363,6 +383,216 @@
    "r": "$m_{Ed} = 0{,}125 \\cdot 506 = 63\\,\\mathrm{kNm/m} \\to 6{,}5\\,\\mathrm{cm^2/m}$, nicht maßgebend. Kollaps: $e_k = 13\\,\\mathrm{kN/m^2}$, $V_{Ek} = 360\\,\\mathrm{kN}$, $A_s = 360/50 = 7{,}2\\,\\mathrm{cm^2}$, gewählt 4 Ø16 $= 8\\,\\mathrm{cm^2}$.",
    "folie": "25–28",
    "teil": "4"
+  },
+  {
+   "v": "Wann braucht man Durchstanzbewehrung?",
+   "r": "Wenn $v_{Ed} > v_{Rd,c}$ ist. Die Bewehrung nimmt die Zugkräfte aus den Schubrissen auf. Bügelartige Bewehrung ist in DIN EN 1992-1-1 geregelt (Platte mindestens 200 mm dick); Dübelleisten und Gitterträger brauchen eine Zulassung.",
+   "folie": "3–4",
+   "teil": "5"
+  },
+  {
+   "v": "Drei Versagensarten mit Durchstanzbewehrung",
+   "r": "1. Betondruckzone am Stützenanschnitt versagt: $v_{Rd,max}$. 2. Die Durchstanzbewehrung versagt: $v_{Rd,cs}$. 3. Durchstanzen außerhalb des bewehrten Bereichs: $v_{Rd,c}$. Alle drei sind nachzuweisen.",
+   "folie": "6–9",
+   "teil": "5"
+  },
+  {
+   "v": "Grenze der Tragfähigkeitssteigerung",
+   "r": "$v_{Rd,max}$ lässt sich durch mehr Bewehrung nicht erhöhen. Gegenüber der Platte ohne Durchstanzbewehrung bringen Bügel etwa +50 %, Gitterträger bis etwa +110 %.",
+   "folie": "8",
+   "teil": "5"
+  },
+  {
+   "v": "Hochhängefachwerk",
+   "r": "Grundlage des Normmodells: Druckstreben laufen von der Stütze schräg nach oben, die Durchstanzbewehrung hängt die Last in die Druckzone hoch. Am Stützenanschnitt versagt der Beton auf Druck ($v_{Rd,max}$), außerhalb der Bewehrung auf Zug ($v_{Rd,c}$).",
+   "folie": "10",
+   "teil": "5"
+  },
+  {
+   "v": "Ablauf mit Durchstanzbewehrung",
+   "r": "$V_{Ed}$ und $\\beta$ → $u_1$ in $2d$ → $v_{Ed}$ mit $v_{Rd,c}$ vergleichen → falls nicht erfüllt: $v_{Ed} \\le v_{Rd,max}$ prüfen → äußeren Rundschnitt $u_{out}$ → Bewehrungsreihen festlegen → $A_{sw}$ je Reihe → Konstruktionsregeln.",
+   "folie": "11–12",
+   "teil": "5"
+  },
+  {
+   "v": "Maximaler Durchstanzwiderstand",
+   "r": "Bügel nach Norm: $v_{Ed,u1} \\le v_{Rd,max} = 1{,}4\\,v_{Rd,c}$. Bei Überschreitung hilft keine zusätzliche Durchstanzbewehrung – Längsbewehrung, Betongüte oder Abmessungen anpassen. Bei Zulassungen gelten deren Faktoren.",
+   "folie": "13–14",
+   "teil": "5"
+  },
+  {
+   "v": "Äußerer Rundschnitt",
+   "r": "$u_{out} = \\beta\\,V_{Ed}/(d\\,v_{Rd,c})$: Ab hier ist keine Durchstanzbewehrung mehr nötig. Aus $u_{out}$ wird sein Abstand zur Stütze geometrisch zurückgerechnet; die äußerste Reihe liegt höchstens $1{,}5\\,d$ innerhalb von $u_{out}$.",
+   "folie": "15–16",
+   "teil": "5"
+  },
+  {
+   "v": "Abstände der Bewehrungsreihen",
+   "r": "Erste Reihe $0{,}3d$ bis $0{,}5d$ vom Stützenrand (zu weit: der Riss läuft innen vorbei; zu nah: Bügel nicht verankert). Radialer Reihenabstand $s_r \\le 0{,}75d$. Äußerste Reihe höchstens $1{,}5d$ vor $u_{out}$.",
+   "folie": "17–19",
+   "teil": "5"
+  },
+  {
+   "v": "Bügelartige Durchstanzbewehrung",
+   "r": "Geschlossene Bügel oder offene Hutbügel, die die Druckzone und die Zuglängsbewehrung umfassen. Die Reihen werden vor der Mengenermittlung festgelegt.",
+   "folie": "21",
+   "teil": "5"
+  },
+  {
+   "v": "Nachweis der Durchstanzbügel",
+   "r": "$v_{Rd,cs} = 0{,}75\\,v_{Rd,c} + 1{,}5\\,\\dfrac{d}{s_r}\\,\\dfrac{A_{sw}\\,f_{ywd,ef}\\,\\sin\\alpha}{u_1\\,d}$ mit $f_{ywd,ef} = 250 + 0{,}25\\,d \\le f_{ywd}$ ($d$ in mm). Vertikale Bügel: $\\sin\\alpha = 1$.",
+   "folie": "22–23",
+   "teil": "5"
+  },
+  {
+   "v": "Anpassung der ersten beiden Reihen",
+   "r": "Der Grundwert $A_{sw}$ gilt in jeder erforderlichen Reihe. Reihe 1 (bei $0{,}3d \\le s_0 \\le 0{,}5d$): $\\kappa_{sw,1} = 2{,}5$. Reihe 2 (bei $s_r \\le 0{,}75d$): $\\kappa_{sw,2} = 1{,}4$. Ab Reihe 3: $1{,}0$.",
+   "folie": "24–25",
+   "teil": "5"
+  },
+  {
+   "v": "Aufgebogene Stäbe",
+   "r": "Alternative zu Bügeln im Bereich $0{,}5d$ bis $1{,}5d$; Nachweis $v_{Rd,cs} = 0{,}75\\,v_{Rd,c} + 1{,}5 \\cdot 0{,}53\\,A_{sw}\\,f_{ywd}\\,\\sin\\alpha/(u_1\\,d)$. Eine Reihe genügt, Neigung 45°–60°, Ø ≤ $0{,}08d$.",
+   "folie": "26–28",
+   "teil": "5"
+  },
+  {
+   "v": "Konstruktionsregeln für Bügel",
+   "r": "Bügel umschließen mindestens 50 % der Zuglängsbewehrung; Ø ≤ $0{,}05d$; mindestens zwei Reihen. S-Haken und Unterstützungsböcke zählen nicht. Tangentialer Abstand innerhalb $2d$: ≤ $1{,}5d$, außerhalb: ≤ $2{,}0d$.",
+   "folie": "29–30",
+   "teil": "5"
+  },
+  {
+   "v": "Konstruktionsregeln für Schrägstäbe",
+   "r": "Ø ≤ $0{,}08d$, empfohlen 45° ≤ α ≤ 60°. Angerechnet werden Stäbe, die die Lasteinleitungsfläche kreuzen oder höchstens $0{,}25d$ von ihrem Rand liegen.",
+   "folie": "31–32",
+   "teil": "5"
+  },
+  {
+   "v": "Beispiel Teil 6: Eckstütze",
+   "r": "Runde Eckstütze $D = 35\\,\\mathrm{cm}$, $A = 20\\,\\mathrm{cm}$ vom Rand, Decke $h = 28\\,\\mathrm{cm}$, C30/37, XC3. $V_{Ed} = 230\\,\\mathrm{kN}$, $V_{Ek} = 165\\,\\mathrm{kN}$, oben $15\\,\\mathrm{cm^2/m}$ je Richtung.",
+   "folie": "4",
+   "teil": "6"
+  },
+  {
+   "v": "Rundschnitt an der runden Eckstütze",
+   "r": "$d = 22{,}9\\,\\mathrm{cm}$. $u_1 = (2d + D/2)\\,\\pi/2 + 2\\,(D/2 + A) = 174{,}4\\,\\mathrm{cm}$. Konstant $\\beta = 1{,}5$, $v_{Ed} = 1{,}5 \\cdot 230/(1{,}74 \\cdot 0{,}229) = 0{,}866\\,\\mathrm{MN/m^2}$.",
+   "folie": "5–7",
+   "teil": "6"
+  },
+  {
+   "v": "Widerstände im Beispiel",
+   "r": "$k = 1{,}93$, $\\rho_l = 0{,}0066$, $v_{min} = 0{,}51$, $v_{Rd,c} = 0{,}627 < 0{,}866$ – Bewehrung nötig. $v_{Rd,max} = 1{,}4 \\cdot 0{,}627 = 0{,}878 \\ge 0{,}866$ – Bügel möglich.",
+   "folie": "8–12",
+   "teil": "6"
+  },
+  {
+   "v": "Äußerer Rundschnitt und Reihen",
+   "r": "$u_{out} = 1{,}5 \\cdot 0{,}230/(0{,}229 \\cdot 0{,}51) = 2{,}95\\,\\mathrm{m}$, $r_{out} = 1{,}23\\,\\mathrm{m}$. $n = 1 + (r_{out} - 2d)/(0{,}75d) = 5{,}5 \\to 6$ Reihen; $s_0 = 0{,}5d = 11{,}4\\,\\mathrm{cm}$, $s_r = 15{,}4\\,\\mathrm{cm}$.",
+   "folie": "13–16",
+   "teil": "6"
+  },
+  {
+   "v": "Bügelbemessung im Beispiel",
+   "r": "$f_{ywd,ef} = 307\\,\\mathrm{N/mm^2}$, $v_{Rd,cs} = 0{,}47 + 1720\\,A_{sw}$ ⇒ $A_{sw} = 2{,}3\\,\\mathrm{cm^2}$. Reihe 1: $2{,}5 \\cdot 2{,}3 = 5{,}8\\,\\mathrm{cm^2}$ auf $u = 1{,}21\\,\\mathrm{m}$ (4,8 cm²/m), Reihe 2: 3,2 cm², ab Reihe 3: 2,3 cm².",
+   "folie": "17–22",
+   "teil": "6"
+  },
+  {
+   "v": "Mindestmoment, Kollaps und Bügelwahl",
+   "r": "Eckstütze $\\eta = 0{,}5$: $m_{Ed} = \\pm 115\\,\\mathrm{kNm/m}$. Kollaps $165/50 = 3{,}3\\,\\mathrm{cm^2}$ → 4 Ø12. Bügel Ø8 ($\\le 0{,}05d = 11{,}5\\,\\mathrm{mm}$), tangential 10 bis 40 cm.",
+   "folie": "23–27",
+   "teil": "6"
+  },
+  {
+   "v": "Dübelleisten und Doppelkopfbolzen",
+   "r": "Stahlleisten mit aufgeschweißten Bolzen mit Köpfen an beiden Enden. Sie verankern sehr gut und erlauben deutlich höhere Durchstanzlasten als Bügel; bemessen wird nach Zulassung (hier ETA-13/0076, EOTA TR060).",
+   "folie": "3–5",
+   "teil": "7"
+  },
+  {
+   "v": "Beispiel Teil 7: Belastung",
+   "r": "Innenstütze 30 × 40 cm, $h = 30\\,\\mathrm{cm}$, C30/37. $e_d = 1{,}35\\,(7{,}5 + 2{,}15) + 1{,}5 \\cdot 12{,}5 = 31{,}78\\,\\mathrm{kN/m^2}$, $V_{Ed} = 879\\,\\mathrm{kN}$. Mit $\\beta = 1{,}424$: $\\beta V_{Ed} = 1{,}252\\,\\mathrm{MN}$, $v_{Ed} = 1{,}11\\,\\mathrm{MN/m^2}$.",
+   "folie": "5–10",
+   "teil": "7"
+  },
+  {
+   "v": "Ohne Bewehrung im Beispiel",
+   "r": "Mit $\\rho_l = 0{,}014$: $v_{Rd,c} = 0{,}793\\,\\mathrm{MN/m^2}$, $V_{Rd,c} = v_{Rd,c}\\,u_1\\,d = 0{,}894\\,\\mathrm{MN} < 1{,}252\\,\\mathrm{MN}$ – Durchstanzbewehrung erforderlich.",
+   "folie": "11–13",
+   "teil": "7"
+  },
+  {
+   "v": "Maximaler Widerstand nach Zulassung",
+   "r": "$v_{Rd,max} = k_{max}\\,v_{Rd,c}$ mit $k_{max} = 1{,}96$ im Beispiel: $1{,}554\\,\\mathrm{MN/m^2}$ bzw. $V_{Rd,max} = 1{,}753\\,\\mathrm{MN} \\ge 1{,}252\\,\\mathrm{MN}$. Deutlich mehr als 1,4 bei Bügeln.",
+   "folie": "14",
+   "teil": "7"
+  },
+  {
+   "v": "Bereich C: Bolzen nahe der Stütze",
+   "r": "Bereich C reicht bis $1{,}125d$ vom Stützenrand. Nachweis $\\beta V_{Ed} \\le V_{Rd,sy} = m_c\\,n_c\\,A_A\\,f_{yd}/\\eta$ mit $m_c$ Leisten, $n_c$ Bolzen je Leiste. Im Beispiel $\\eta \\approx 1{,}05$, Ø16 → mindestens 16 Bolzen: 8 Leisten × 2 Bolzen, $V_{Rd,sy} = 1{,}332\\,\\mathrm{MN}$.",
+   "folie": "15–18",
+   "teil": "7"
+  },
+  {
+   "v": "Äußerer Rundschnitt bei Dübelleisten",
+   "r": "Außen gilt der kleinere Vorfaktor: $v_{Rd,c,out} = 0{,}10\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} = 0{,}660\\,\\mathrm{MN/m^2}$. $u_{out} = \\beta V_{Ed}/(v_{Rd,c,out}\\,d) = 7{,}62\\,\\mathrm{m}$, $r_{out} = (u_{out} - u_0)/(2\\pi) = 0{,}99\\,\\mathrm{m}$.",
+   "folie": "19–21",
+   "teil": "7"
+  },
+  {
+   "v": "Reihen und Abstände der Bolzen",
+   "r": "Erste Reihe $0{,}35d$ bis $0{,}5d$, radial ≤ $0{,}75d$, tangential bis $1{,}0d$ Abstand ≤ $1{,}7d$, außerhalb ≤ $3{,}5d$. Im Beispiel 4 Reihen; $s_0 = 0{,}45d$, $s_r = 16{,}8\\,\\mathrm{cm}$, damit die zweite Reihe noch im Bereich C liegt.",
+   "folie": "22–24",
+   "teil": "7"
+  },
+  {
+   "v": "Mindestmoment und Kollaps im Beispiel",
+   "r": "$m_{Ed} = 0{,}125 \\cdot 879 = 109\\,\\mathrm{kNm/m} \\to 11{,}2\\,\\mathrm{cm^2/m}$ (maßgebend). Kollaps: $V_{Ek} = 22{,}15 \\cdot 6{,}05 \\cdot 4{,}572 = 613\\,\\mathrm{kN}$, $A_s = 12{,}3\\,\\mathrm{cm^2}$ → 4 Ø20.",
+   "folie": "25–26",
+   "teil": "7"
+  },
+  {
+   "v": "Tiefgarage: System",
+   "r": "Flachdecke $h = 30\\,\\mathrm{cm}$, Raster $7{,}0 \\times 6{,}0\\,\\mathrm{m}$, Stützen 30/30, $c_{nom} = 35\\,\\mathrm{mm}$, C25/30. $g_k = 7{,}5 + 2{,}0 = 9{,}5$, $q_k = 2{,}5\\,\\mathrm{kN/m^2}$ (Parkfläche F2, Einzugsfläche > 20 m²).",
+   "folie": "4",
+   "teil": "8"
+  },
+  {
+   "v": "Streifen nach DAfStb-Heft 240",
+   "r": "Anwendungsgrenze $3/4 \\le l_x/l_y \\le 4/3$ (hier 1,17). Je Richtung: Stützstreifen $2 \\times 0{,}1\\,l$, Gurtstreifen $2 \\times 0{,}1\\,l$, Feldstreifen $0{,}6\\,l$.",
+   "folie": "5–6",
+   "teil": "8"
+  },
+  {
+   "v": "Momente am Durchlaufträger mit unendlich vielen Feldern",
+   "r": "Streckenlasten je Streifenbreite, Tabellenwerte nach Zellerer: $m_S = l^2\\,(-0{,}114\\,\\bar q - 0{,}083\\,\\bar g)$, $m_F = l^2\\,(0{,}083\\,\\bar q + 0{,}042\\,\\bar g)$. In $x$: $-438$ / $249{,}6\\,\\mathrm{kNm}$, in $y$: $-375{,}5$ / $213{,}9\\,\\mathrm{kNm}$.",
+   "folie": "7–10",
+   "teil": "8"
+  },
+  {
+   "v": "Verteilung und Mindestmoment",
+   "r": "Stütze: Stützstreifen 2,1, Gurtstreifen 1,4, Feldstreifen 0,5; Feld: 1,25 / 0,84 – jeweils mal $M/l$. In $y$ wird im Gurtstreifen das Mindestmoment $0{,}125 \\cdot 696{,}1 = 87\\,\\mathrm{kNm/m}$ maßgebend (statt 75,1).",
+   "folie": "12–14",
+   "teil": "8"
+  },
+  {
+   "v": "Tiefgarage: Durchstanzen",
+   "r": "$V_{Ed} = 696{,}1\\,\\mathrm{kN}$, $\\beta = 1{,}1$, $d = 24{,}9\\,\\mathrm{cm}$, $u_1 = 432{,}9\\,\\mathrm{cm}$, $v_{Ed} = 0{,}710\\,\\mathrm{MN/m^2}$. $\\rho_l = 0{,}005$ aus der gemittelten Stütz- und Gurtstreifenbewehrung, $v_{Rd,c} = 0{,}529 < 0{,}710$.",
+   "folie": "16–20",
+   "teil": "8"
+  },
+  {
+   "v": "Tiefgarage: Bügelbewehrung",
+   "r": "$v_{Rd,max} = 1{,}4 \\cdot 0{,}529 = 0{,}741 \\ge 0{,}710$. $s_r = 0{,}75d = 18{,}7\\,\\mathrm{cm}$, $f_{ywd,ef} = 312\\,\\mathrm{N/mm^2}$, $A_{sw} = 5{,}4\\,\\mathrm{cm^2}$. Reihe 1: 13,5 cm² (6 Bügel Ø12), Reihe 2: 7,6 cm², Reihen 3 und 4: 5,4 cm².",
+   "folie": "22–29",
+   "teil": "8"
+  },
+  {
+   "v": "Tiefgarage: äußerer Rundschnitt",
+   "r": "Für $u_{out}$ wird $v_{Rd,c}$ im Verhältnis $0{,}15/0{,}18$ abgemindert (Querkraft- statt Durchstanzbeiwert): $u_{out} = 6{,}98\\,\\mathrm{m}$, Abstand $0{,}92\\,\\mathrm{m}$ → 4 Bewehrungsreihen.",
+   "folie": "27",
+   "teil": "8"
   }
  ],
  "formeln": [
@@ -577,6 +807,161 @@
    "e": "Hebelarm $z \\approx 0{,}9\\,d$",
    "folie": "26",
    "teil": "4"
+  },
+  {
+   "name": "Maximaler Durchstanzwiderstand (Bügel)",
+   "gl": "29",
+   "f": "v_{Ed,u1} \\le v_{Rd,max} = 1{,}4\\,v_{Rd,c}",
+   "e": "im kritischen Rundschnitt $u_1$",
+   "folie": "13",
+   "teil": "5"
+  },
+  {
+   "name": "Äußerer Rundschnitt",
+   "gl": "30",
+   "f": "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{d\\,v_{Rd,c}}",
+   "e": "ab hier keine Durchstanzbewehrung nötig",
+   "folie": "15",
+   "teil": "5"
+  },
+  {
+   "name": "Widerstand mit Bügeln",
+   "gl": "31",
+   "f": "v_{Rd,cs} = 0{,}75\\,v_{Rd,c} + 1{,}5\\,\\dfrac{d}{s_r}\\,\\dfrac{A_{sw}\\,f_{ywd,ef}\\,\\sin\\alpha}{u_1\\,d}",
+   "e": "$A_{sw}$ je Reihe, $s_r$ radialer Abstand",
+   "folie": "22",
+   "teil": "5"
+  },
+  {
+   "name": "Wirksame Streckgrenze der Bügel",
+   "gl": "32",
+   "f": "f_{ywd,ef} = 250 + 0{,}25\\,d \\le f_{ywd}",
+   "e": "$d$ in mm, Ergebnis in N/mm²",
+   "folie": "23",
+   "teil": "5"
+  },
+  {
+   "name": "Anpassung der inneren Reihen",
+   "f": "A_{sw,1} = 2{,}5\\,A_{sw}, \\quad A_{sw,2} = 1{,}4\\,A_{sw}, \\quad A_{sw,i \\ge 3} = A_{sw}",
+   "e": "$\\kappa_{sw,1}$, $\\kappa_{sw,2}$",
+   "folie": "24–25",
+   "teil": "5"
+  },
+  {
+   "name": "Widerstand mit Schrägstäben",
+   "gl": "33",
+   "f": "v_{Rd,cs} = 0{,}75\\,v_{Rd,c} + 1{,}5 \\cdot 0{,}53\\,\\dfrac{A_{sw}\\,f_{ywd}\\,\\sin\\alpha}{u_1\\,d}",
+   "e": "aufgebogene Stäbe, eine Reihe",
+   "folie": "28",
+   "teil": "5"
+  },
+  {
+   "name": "Reihenabstände",
+   "f": "0{,}3d \\le s_0 \\le 0{,}5d, \\qquad s_r \\le 0{,}75d",
+   "e": "äußerste Reihe ≤ $1{,}5d$ vor $u_{out}$",
+   "folie": "17–18",
+   "teil": "5"
+  },
+  {
+   "name": "Bügeldurchmesser",
+   "f": "\\varnothing \\le 0{,}05\\,d \\ \\ (\\text{Bügel}), \\qquad \\varnothing \\le 0{,}08\\,d \\ \\ (\\text{Schrägstäbe})",
+   "e": "mindestens zwei Bügelreihen",
+   "folie": "29, 31",
+   "teil": "5"
+  },
+  {
+   "name": "Rundschnitt runde Eckstütze",
+   "gl": "34",
+   "f": "u_1 = \\left(2d + \\dfrac{D}{2}\\right)\\dfrac{\\pi}{2} + 2\\left(\\dfrac{D}{2} + A\\right)",
+   "e": "$A$ Abstand der Stütze zum Rand",
+   "folie": "6",
+   "teil": "6"
+  },
+  {
+   "name": "Anzahl der Bügelreihen",
+   "gl": "37",
+   "f": "n = 1 + \\dfrac{r_{out} - 0{,}5d - 1{,}5d}{0{,}75d}",
+   "e": "aufrunden",
+   "folie": "15",
+   "teil": "6"
+  },
+  {
+   "name": "Radialer Reihenabstand",
+   "gl": "38",
+   "f": "s_r = \\dfrac{r_{out} - 0{,}5d - 1{,}5d}{n - 1}",
+   "e": "erste Reihe bei $s_0 = 0{,}5d$",
+   "folie": "16",
+   "teil": "6"
+  },
+  {
+   "name": "Mindestbügelbewehrung",
+   "f": "A_{sw,min} = \\dfrac{0{,}08\\,\\sqrt{f_{ck}}}{1{,}5\\,f_{yk}}\\,s_r\\,s_t",
+   "e": "$s_t$ tangentialer Abstand",
+   "folie": "25",
+   "teil": "6"
+  },
+  {
+   "name": "Maximaler Widerstand nach Zulassung",
+   "f": "v_{Rd,max} = k_{max}\\,v_{Rd,c}",
+   "e": "Beispiel ETA-13/0076: $k_{max} = 1{,}96$",
+   "folie": "14",
+   "teil": "7"
+  },
+  {
+   "name": "Bolzen im Bereich C",
+   "f": "\\beta\\,V_{Ed} \\le V_{Rd,sy} = m_c\\,n_c\\,\\dfrac{A_A\\,f_{yd}}{\\eta}",
+   "e": "$A_A = \\pi d_A^2/4$, $\\eta$ nach Zulassung",
+   "folie": "16–18",
+   "teil": "7"
+  },
+  {
+   "name": "Mindestanzahl der Bolzen",
+   "f": "x = \\dfrac{4\\,\\gamma_s\\,\\eta\\,\\beta V_{Ed}}{d_A^2\\,\\pi\\,f_{yk}}",
+   "e": "aufrunden, auf Leisten verteilen",
+   "folie": "17",
+   "teil": "7"
+  },
+  {
+   "name": "Äußerer Widerstand (Dübelleisten)",
+   "f": "v_{Rd,c,out} = 0{,}10\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3}, \\quad u_{out} = \\dfrac{\\beta V_{Ed}}{v_{Rd,c,out}\\,d}",
+   "e": "Vorfaktor $0{,}15/\\gamma_C$",
+   "folie": "19",
+   "teil": "7"
+  },
+  {
+   "name": "Abstand des äußeren Rundschnitts (Innenstütze)",
+   "f": "r_{out} = \\dfrac{u_{out} - u_0}{2\\pi}",
+   "e": "Rechteckstütze mit gerundeten Ecken",
+   "folie": "20",
+   "teil": "7"
+  },
+  {
+   "name": "Momente am Durchlaufträger (unendlich viele Felder)",
+   "f": "m_S = l^2\\,(-0{,}114\\,\\bar q - 0{,}083\\,\\bar g), \\qquad m_F = l^2\\,(0{,}083\\,\\bar q + 0{,}042\\,\\bar g)",
+   "e": "$\\bar g$, $\\bar q$ je Streifenbreite",
+   "folie": "8–10",
+   "teil": "8"
+  },
+  {
+   "name": "Anwendungsgrenze Heft 240",
+   "f": "\\dfrac{3}{4} \\le \\dfrac{l_x}{l_y} \\le \\dfrac{4}{3}",
+   "e": "Feld- und Gurtstreifenverfahren",
+   "folie": "5",
+   "teil": "8"
+  },
+  {
+   "name": "Erforderliche Bügel (Grundwert)",
+   "f": "A_{sw} = \\dfrac{v_{Ed} - 0{,}75\\,v_{Rd,c}}{1{,}5\\,\\dfrac{d}{s_r}\\,f_{ywd,ef}\\,\\dfrac{1}{u_1\\,d}\\,\\sin\\alpha}",
+   "e": "aus $v_{Rd,cs} = v_{Ed}$",
+   "folie": "23",
+   "teil": "8"
+  },
+  {
+   "name": "Äußerer Rundschnitt mit abgemindertem Widerstand",
+   "f": "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{\\frac{0{,}15}{0{,}18}\\,v_{Rd,c}\\,d}",
+   "e": "Querkraft- statt Durchstanzbeiwert",
+   "folie": "27",
+   "teil": "8"
   }
  ],
  "paare": [
@@ -795,6 +1180,120 @@
    "b": "Kollapsbewehrung im Beispiel",
    "folie": "28",
    "teil": "4"
+  },
+  {
+   "a": "$v_{Rd,max}$",
+   "b": "Versagen der Druckzone am Stützenanschnitt",
+   "folie": "6–7",
+   "teil": "5"
+  },
+  {
+   "a": "$v_{Rd,cs}$",
+   "b": "Versagen der Durchstanzbewehrung",
+   "folie": "6–7",
+   "teil": "5"
+  },
+  {
+   "a": "$v_{Rd,c}$ außen",
+   "b": "Durchstanzen außerhalb der Bewehrung",
+   "folie": "6–7",
+   "teil": "5"
+  },
+  {
+   "a": "$1{,}4\\,v_{Rd,c}$",
+   "b": "Maximalwiderstand mit Bügeln",
+   "folie": "13",
+   "teil": "5"
+  },
+  {
+   "a": "$\\kappa_{sw,1} = 2{,}5$",
+   "b": "Anpassung der ersten Bügelreihe",
+   "folie": "24",
+   "teil": "5"
+  },
+  {
+   "a": "$\\kappa_{sw,2} = 1{,}4$",
+   "b": "Anpassung der zweiten Bügelreihe",
+   "folie": "24",
+   "teil": "5"
+  },
+  {
+   "a": "$0{,}75\\,d$",
+   "b": "größter radialer Reihenabstand",
+   "folie": "17",
+   "teil": "5"
+  },
+  {
+   "a": "$250 + 0{,}25\\,d$",
+   "b": "wirksame Streckgrenze der Bügel",
+   "folie": "23",
+   "teil": "5"
+  },
+  {
+   "a": "Hochhängefachwerk",
+   "b": "Modell der Normbemessung",
+   "folie": "10",
+   "teil": "5"
+  },
+  {
+   "a": "$\\varnothing \\le 0{,}05\\,d$",
+   "b": "größter Bügeldurchmesser",
+   "folie": "29",
+   "teil": "5"
+  },
+  {
+   "a": "$\\beta = 1{,}5$",
+   "b": "Eckstütze, konstanter Faktor",
+   "folie": "7",
+   "teil": "6"
+  },
+  {
+   "a": "6 Reihen",
+   "b": "Bügelreihen im Beispiel Eckstütze",
+   "folie": "15",
+   "teil": "6"
+  },
+  {
+   "a": "Doppelkopfbolzen",
+   "b": "Element einer Dübelleiste",
+   "folie": "15",
+   "teil": "7"
+  },
+  {
+   "a": "$k_{max} = 1{,}96$",
+   "b": "Maximalwiderstand der Dübelleisten im Beispiel",
+   "folie": "14",
+   "teil": "7"
+  },
+  {
+   "a": "Bereich C",
+   "b": "bis $1{,}125\\,d$ vom Stützenrand",
+   "folie": "24",
+   "teil": "7"
+  },
+  {
+   "a": "$1{,}7\\,d$",
+   "b": "tangentialer Bolzenabstand bis $1{,}0\\,d$",
+   "folie": "24",
+   "teil": "7"
+  },
+  {
+   "a": "$3{,}5\\,d$",
+   "b": "tangentialer Bolzenabstand außerhalb",
+   "folie": "24",
+   "teil": "7"
+  },
+  {
+   "a": "$0{,}1\\,l$",
+   "b": "Breite von Stütz- bzw. Gurtstreifen je Seite",
+   "folie": "6",
+   "teil": "8"
+  },
+  {
+   "a": "$0{,}15/0{,}18$",
+   "b": "Abminderung von $v_{Rd,c}$ für $u_{out}$",
+   "folie": "27",
+   "teil": "8"
   }
  ],
  "mindmap": {
@@ -1089,6 +1588,199 @@
        },
        {
         "t": "Kollaps 4 Ø16"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 5 · Bewehrung nach Norm",
+    "folie": "3–33",
+    "c": [
+     {
+      "t": "Versagensarten",
+      "folie": "6–10",
+      "c": [
+       {
+        "t": "$v_{Rd,max}$: Druckzone"
+       },
+       {
+        "t": "$v_{Rd,cs}$: Bewehrung"
+       },
+       {
+        "t": "$v_{Rd,c}$: außerhalb"
+       },
+       {
+        "t": "Hochhängefachwerk"
+       }
+      ]
+     },
+     {
+      "t": "Ablauf",
+      "folie": "11–16",
+      "c": [
+       {
+        "t": "$v_{Ed} \\le 1{,}4\\,v_{Rd,c}$"
+       },
+       {
+        "t": "$u_{out} = \\beta V_{Ed}/(d\\,v_{Rd,c})$"
+       },
+       {
+        "t": "Reihen festlegen"
+       }
+      ]
+     },
+     {
+      "t": "Bügel",
+      "folie": "20–25",
+      "c": [
+       {
+        "t": "$v_{Rd,cs} = 0{,}75 v_{Rd,c} + 1{,}5 (d/s_r) \\dots$"
+       },
+       {
+        "t": "$f_{ywd,ef} = 250 + 0{,}25 d$"
+       },
+       {
+        "t": "Reihe 1: 2,5 · Reihe 2: 1,4"
+       }
+      ]
+     },
+     {
+      "t": "Regeln",
+      "folie": "17–19, 29–32",
+      "c": [
+       {
+        "t": "$s_0$: $0{,}3d$–$0{,}5d$"
+       },
+       {
+        "t": "$s_r \\le 0{,}75d$"
+       },
+       {
+        "t": "Ø ≤ $0{,}05d$, ≥ 2 Reihen"
+       },
+       {
+        "t": "Schrägstäbe: eine Reihe"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 6 · Eckstütze mit Bügeln",
+    "folie": "3–30",
+    "c": [
+     {
+      "t": "Einwirkung",
+      "c": [
+       {
+        "t": "$u_1 = 1{,}74\\,\\mathrm{m}$, $\\beta = 1{,}5$"
+       },
+       {
+        "t": "$v_{Ed} = 0{,}866$"
+       }
+      ]
+     },
+     {
+      "t": "Widerstand",
+      "c": [
+       {
+        "t": "$v_{Rd,c} = 0{,}627$"
+       },
+       {
+        "t": "$v_{Rd,max} = 0{,}878$"
+       }
+      ]
+     },
+     {
+      "t": "Bewehrung",
+      "c": [
+       {
+        "t": "$u_{out} = 2{,}95\\,\\mathrm{m}$, 6 Reihen"
+       },
+       {
+        "t": "$A_{sw} = 2{,}3\\,\\mathrm{cm^2}$"
+       },
+       {
+        "t": "Bügel Ø8"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 7 · Dübelleisten",
+    "folie": "3–28",
+    "c": [
+     {
+      "t": "Zulassung",
+      "c": [
+       {
+        "t": "Doppelkopfbolzen"
+       },
+       {
+        "t": "$k_{max} = 1{,}96$"
+       }
+      ]
+     },
+     {
+      "t": "Bereich C",
+      "c": [
+       {
+        "t": "bis $1{,}125\\,d$"
+       },
+       {
+        "t": "$V_{Rd,sy} = m_c n_c A_A f_{yd}/\\eta$"
+       },
+       {
+        "t": "16 Bolzen Ø16"
+       }
+      ]
+     },
+     {
+      "t": "Bereich D",
+      "c": [
+       {
+        "t": "$v_{Rd,c,out}$ mit 0,10"
+       },
+       {
+        "t": "$u_{out} = 7{,}62\\,\\mathrm{m}$"
+       },
+       {
+        "t": "4 Reihen"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "t": "Teil 8 · Beispiel Tiefgarage",
+    "folie": "4–29",
+    "c": [
+     {
+      "t": "Biegung",
+      "c": [
+       {
+        "t": "Heft 240, unendlich viele Felder"
+       },
+       {
+        "t": "Stütz-, Gurt-, Feldstreifen"
+       },
+       {
+        "t": "Mindestmoment in $y$ maßgebend"
+       }
+      ]
+     },
+     {
+      "t": "Durchstanzen",
+      "c": [
+       {
+        "t": "$v_{Ed} = 0{,}710 > v_{Rd,c} = 0{,}529$"
+       },
+       {
+        "t": "$\\le v_{Rd,max} = 0{,}741$"
+       },
+       {
+        "t": "4 Bügelreihen"
        }
       ]
      }
@@ -2154,6 +2846,493 @@
    },
    "tipp": "Gebrauchslast, Fließgrenze.",
    "erkl": "$A_s = V_{Ek}/f_{yk} = 360/50 = 7{,}2\\,\\mathrm{cm^2}$."
+  },
+  {
+   "d": 1,
+   "teil": "5",
+   "folie": "4",
+   "f": "Welche Mindestplattendicke gilt für bügelartige Durchstanzbewehrung?",
+   "r": "$200\\,\\mathrm{mm}$",
+   "falsch": {
+    "leicht": [
+     "$50\\,\\mathrm{mm}$"
+    ],
+    "mittel": [
+     "$160\\,\\mathrm{mm}$",
+     "$300\\,\\mathrm{mm}$"
+    ],
+    "schwer": [
+     "$180\\,\\mathrm{mm}$",
+     "$250\\,\\mathrm{mm}$"
+    ]
+   },
+   "tipp": "Wie bei Querkraftbewehrung.",
+   "erkl": "Bügelartige Durchstanzbewehrung nach Norm setzt eine Plattendicke von mindestens 200 mm voraus."
+  },
+  {
+   "d": 1,
+   "teil": "5",
+   "folie": "13",
+   "f": "Wie groß ist $v_{Rd,max}$ bei Bügeln nach Norm?",
+   "r": "$1{,}4\\,v_{Rd,c}$",
+   "falsch": {
+    "leicht": [
+     "$10\\,v_{Rd,c}$"
+    ],
+    "mittel": [
+     "$2{,}5\\,v_{Rd,c}$",
+     "$1{,}0\\,v_{Rd,c}$"
+    ],
+    "schwer": [
+     "$1{,}96\\,v_{Rd,c}$",
+     "$0{,}75\\,v_{Rd,c}$"
+    ]
+   },
+   "tipp": "Etwa +40 %.",
+   "erkl": "Für Durchstanzbewehrung nach DIN EN 1992-1-1 gilt $v_{Rd,max} = 1{,}4\\,v_{Rd,c}$."
+  },
+  {
+   "d": 1,
+   "teil": "5",
+   "folie": "6",
+   "f": "Welcher Widerstand beschreibt das Versagen der Durchstanzbewehrung?",
+   "r": "$v_{Rd,cs}$",
+   "falsch": {
+    "leicht": [
+     "$f_{ck}$"
+    ],
+    "mittel": [
+     "$v_{Rd,max}$",
+     "$v_{min}$"
+    ],
+    "schwer": [
+     "$v_{Rd,c}$",
+     "$v_{Rd,s}$"
+    ]
+   },
+   "tipp": "c + s.",
+   "erkl": "$v_{Rd,cs}$ – Beton- und Stahlanteil zusammen."
+  },
+  {
+   "d": 1,
+   "teil": "5",
+   "folie": "17",
+   "f": "Wie groß darf der radiale Abstand der Bügelreihen höchstens sein?",
+   "r": "$0{,}75\\,d$",
+   "falsch": {
+    "leicht": [
+     "$5\\,d$"
+    ],
+    "mittel": [
+     "$1{,}5\\,d$",
+     "$2{,}0\\,d$"
+    ],
+    "schwer": [
+     "$0{,}5\\,d$",
+     "$1{,}0\\,d$"
+    ]
+   },
+   "tipp": "Kleiner als $d$.",
+   "erkl": "Radialer Reihenabstand $s_r \\le 0{,}75\\,d$."
+  },
+  {
+   "d": 2,
+   "teil": "5",
+   "folie": "17",
+   "f": "Wo liegt die erste Bügelreihe?",
+   "r": "$0{,}3\\,d$ bis $0{,}5\\,d$ vom Stützenrand",
+   "falsch": {
+    "mittel": [
+     "Direkt am Stützenrand",
+     "$2\\,d$ vom Stützenrand"
+    ],
+    "schwer": [
+     "$0{,}5\\,d$ bis $1{,}0\\,d$ vom Stützenrand",
+     "Genau $0{,}75\\,d$ vom Stützenrand"
+    ]
+   },
+   "tipp": "Nicht zu weit, nicht zu nah.",
+   "erkl": "Zu weit: der Riss läuft innen vorbei; zu nah: der Bügel ist im Riss nicht verankert."
+  },
+  {
+   "d": 2,
+   "teil": "5",
+   "folie": "14",
+   "f": "Was hilft, wenn $v_{Ed} > v_{Rd,max}$ ist?",
+   "r": "Beton, Platte oder Längsbewehrung ändern",
+   "falsch": {
+    "mittel": [
+     "Mehr Durchstanzbügel je Reihe einlegen",
+     "Eine zusätzliche äußere Bügelreihe"
+    ],
+    "schwer": [
+     "Kleinerer radialer Reihenabstand",
+     "Größere Bügeldurchmesser wählen"
+    ]
+   },
+   "tipp": "$v_{Rd,max}$ hängt nicht von der Bügelmenge ab.",
+   "erkl": "Die Druckzone am Anschnitt wird durch Bügel nicht stärker – Platte, Beton oder Längsbewehrung müssen angepasst werden."
+  },
+  {
+   "d": 2,
+   "teil": "5",
+   "folie": "24",
+   "f": "Mit welchem Faktor wird der Grundwert $A_{sw}$ in der ersten Reihe erhöht?",
+   "r": "$\\kappa_{sw,1} = 2{,}5$",
+   "falsch": {
+    "mittel": [
+     "$\\kappa_{sw,1} = 1{,}4$",
+     "$\\kappa_{sw,1} = 1{,}0$"
+    ],
+    "schwer": [
+     "$\\kappa_{sw,1} = 1{,}5$",
+     "$\\kappa_{sw,1} = 2{,}0$"
+    ]
+   },
+   "tipp": "Die erste Reihe trägt am meisten.",
+   "erkl": "Reihe 1: 2,5, Reihe 2: 1,4, danach 1,0."
+  },
+  {
+   "d": 2,
+   "teil": "5",
+   "folie": "23",
+   "f": "Wie groß ist $f_{ywd,ef}$ bei $d = 200\\,\\mathrm{mm}$?",
+   "r": "$300\\,\\mathrm{N/mm^2}$",
+   "falsch": {
+    "mittel": [
+     "$435\\,\\mathrm{N/mm^2}$",
+     "$500\\,\\mathrm{N/mm^2}$"
+    ],
+    "schwer": [
+     "$250\\,\\mathrm{N/mm^2}$",
+     "$350\\,\\mathrm{N/mm^2}$"
+    ]
+   },
+   "tipp": "$250 + 0{,}25\\,d$.",
+   "erkl": "$250 + 0{,}25 \\cdot 200 = 300\\,\\mathrm{N/mm^2} \\le 435$."
+  },
+  {
+   "d": 2,
+   "teil": "5",
+   "folie": "15",
+   "f": "Was beschreibt der äußere Rundschnitt $u_{out}$?",
+   "r": "Ab dort ist keine Durchstanzbewehrung mehr nötig",
+   "falsch": {
+    "mittel": [
+     "Den Rand des Bruchkegels",
+     "Die Lage der ersten Reihe"
+    ],
+    "schwer": [
+     "Den Nachweisschnitt für $v_{Rd,max}$",
+     "Den Plattenrand"
+    ]
+   },
+   "tipp": "$v_{Ed} = v_{Rd,c}$.",
+   "erkl": "$u_{out} = \\beta V_{Ed}/(d\\,v_{Rd,c})$ – außerhalb trägt die Platte ohne Bewehrung."
+  },
+  {
+   "d": 3,
+   "teil": "5",
+   "folie": "16",
+   "f": "Wie weit darf die äußerste Reihe höchstens vor $u_{out}$ liegen?",
+   "r": "$1{,}5\\,d$",
+   "falsch": {
+    "mittel": [
+     "$0{,}75\\,d$",
+     "$2{,}0\\,d$"
+    ],
+    "schwer": [
+     "$0{,}5\\,d$",
+     "$3{,}0\\,d$"
+    ]
+   },
+   "tipp": "Wie die Bügelreihe beim Querkraftfachwerk.",
+   "erkl": "Zwischen äußerster Reihe und $u_{out}$ liegen höchstens $1{,}5\\,d$."
+  },
+  {
+   "d": 3,
+   "teil": "5",
+   "folie": "29",
+   "f": "Was ist als Durchstanzbewehrung unzulässig?",
+   "r": "S-Haken und Unterstützungsböcke",
+   "falsch": {
+    "mittel": [
+     "Geschlossene Bügel",
+     "Offene Hutbügel"
+    ],
+    "schwer": [
+     "Aufgebogene Stäbe unter 45°",
+     "Zwei geschlossene Bügelreihen"
+    ]
+   },
+   "tipp": "Schlechte Verankerung.",
+   "erkl": "S-Haken und Unterstützungsböcke sind keine zulässige Durchstanzbewehrung."
+  },
+  {
+   "d": 3,
+   "teil": "5",
+   "folie": "31",
+   "f": "Wie viele Reihen aufgebogener Stäbe genügen?",
+   "r": "Eine Reihe",
+   "falsch": {
+    "mittel": [
+     "Mindestens zwei Reihen",
+     "Mindestens vier Reihen"
+    ],
+    "schwer": [
+     "Drei Reihen",
+     "So viele wie Bügelreihen"
+    ]
+   },
+   "tipp": "Anders als bei Bügeln.",
+   "erkl": "Bei Schrägstäben darf eine Bewehrungsreihe als ausreichend angesehen werden."
+  },
+  {
+   "d": 2,
+   "teil": "6",
+   "folie": "6",
+   "f": "Wie groß ist $u_1$ an der runden Eckstütze im Beispiel?",
+   "r": "$1{,}74\\,\\mathrm{m}$",
+   "falsch": {
+    "mittel": [
+     "$4{,}53\\,\\mathrm{m}$",
+     "$2{,}95\\,\\mathrm{m}$"
+    ],
+    "schwer": [
+     "$1{,}21\\,\\mathrm{m}$",
+     "$0{,}87\\,\\mathrm{m}$"
+    ]
+   },
+   "tipp": "Viertelkreis plus zwei Geraden zum Rand.",
+   "erkl": "$u_1 = (2 \\cdot 22{,}9 + 17{,}5)\\,\\pi/2 + 2\\,(17{,}5 + 20) = 174{,}4\\,\\mathrm{cm}$."
+  },
+  {
+   "d": 2,
+   "teil": "6",
+   "folie": "12",
+   "f": "Darf die Eckstütze im Beispiel mit Bügeln ausgeführt werden?",
+   "r": "Ja: $v_{Ed} = 0{,}866 \\le v_{Rd,max} = 0{,}878$",
+   "falsch": {
+    "mittel": [
+     "Nein: $v_{Ed} = 0{,}866 > v_{Rd,max}$",
+     "Ja: $v_{Ed} \\le v_{Rd,c} = 0{,}627$"
+    ],
+    "schwer": [
+     "Nein: die Platte ist dünner als 200 mm",
+     "Nur mit Dübelleisten nach Zulassung"
+    ]
+   },
+   "tipp": "Knapp.",
+   "erkl": "$v_{Rd,max} = 1{,}4 \\cdot 0{,}627 = 0{,}878\\,\\mathrm{MN/m^2}$ – gerade eingehalten."
+  },
+  {
+   "d": 2,
+   "teil": "6",
+   "folie": "15",
+   "f": "Wie viele Bügelreihen sind im Beispiel nötig?",
+   "r": "6",
+   "falsch": {
+    "mittel": [
+     "2",
+     "4"
+    ],
+    "schwer": [
+     "5",
+     "8"
+    ]
+   },
+   "tipp": "$n = 5{,}5$.",
+   "erkl": "$n = 1 + (1{,}23 - 2 \\cdot 0{,}229)/(0{,}75 \\cdot 0{,}229) = 5{,}5 \\to 6$."
+  },
+  {
+   "d": 3,
+   "teil": "6",
+   "folie": "19",
+   "f": "Warum ist $a_{sw}$ der ersten Reihe am größten?",
+   "r": "Faktor 2,5 auf kleinem Umfang",
+   "falsch": {
+    "mittel": [
+     "Weil dort $v_{Ed}$ am kleinsten ist",
+     "Weil dort Ø12 gilt"
+    ],
+    "schwer": [
+     "Wegen des Mindestmoments",
+     "Weil $s_r$ dort größer ist"
+    ]
+   },
+   "tipp": "$A_{sw,1}/u_{As1}$.",
+   "erkl": "$2{,}5 \\cdot 2{,}3 = 5{,}8\\,\\mathrm{cm^2}$ verteilt auf nur $1{,}21\\,\\mathrm{m}$ Umfang ergibt 4,8 cm²/m."
+  },
+  {
+   "d": 1,
+   "teil": "7",
+   "folie": "15",
+   "f": "Woraus bestehen Dübelleisten?",
+   "r": "Doppelkopfbolzen auf einer Leiste",
+   "falsch": {
+    "mittel": [
+     "Geschlossenen Bügeln je Reihe",
+     "Aufgebogenen Längsstäben"
+    ],
+    "schwer": [
+     "Gitterträgern mit Diagonalen",
+     "Stahlpilzen am Stützenkopf"
+    ]
+   },
+   "tipp": "Köpfe an beiden Enden.",
+   "erkl": "Doppelkopfbolzen sind auf Leisten geschweißt und werden radial um die Stütze verlegt."
+  },
+  {
+   "d": 2,
+   "teil": "7",
+   "folie": "14",
+   "f": "Wie groß ist $k_{max}$ der Dübelleisten im Beispiel?",
+   "r": "$1{,}96$",
+   "falsch": {
+    "mittel": [
+     "$1{,}4$",
+     "$2{,}5$"
+    ],
+    "schwer": [
+     "$1{,}5$",
+     "$1{,}1$"
+    ]
+   },
+   "tipp": "Deutlich mehr als bei Bügeln.",
+   "erkl": "Nach Zulassung im Beispiel $k_{max} = 1{,}96$ – Bügel nach Norm nur 1,4."
+  },
+  {
+   "d": 2,
+   "teil": "7",
+   "folie": "24",
+   "f": "Bis wohin reicht der Bereich C?",
+   "r": "$1{,}125\\,d$ vom Stützenrand",
+   "falsch": {
+    "mittel": [
+     "$2{,}0\\,d$ vom Stützenrand",
+     "Bis $u_{out}$"
+    ],
+    "schwer": [
+     "$0{,}5\\,d$ vom Stützenrand",
+     "$1{,}5\\,d$ vom Stützenrand"
+    ]
+   },
+   "tipp": "Etwas mehr als $d$.",
+   "erkl": "Bereich C: bis $1{,}125\\,d$; dahinter Bereich D."
+  },
+  {
+   "d": 2,
+   "teil": "7",
+   "folie": "19",
+   "f": "Welcher Vorfaktor gilt im Beispiel für den Widerstand am äußeren Rundschnitt?",
+   "r": "$0{,}10$",
+   "falsch": {
+    "mittel": [
+     "$0{,}12$",
+     "$0{,}15$"
+    ],
+    "schwer": [
+     "$0{,}18$",
+     "$0{,}0525$"
+    ]
+   },
+   "tipp": "$0{,}15/\\gamma_C$.",
+   "erkl": "$v_{Rd,c,out} = 0{,}10\\,k\\,(100\\rho_l f_{ck})^{1/3} = 0{,}660\\,\\mathrm{MN/m^2}$."
+  },
+  {
+   "d": 3,
+   "teil": "7",
+   "folie": "17–18",
+   "f": "Wie viele Doppelkopfbolzen Ø16 braucht der Bereich C im Beispiel mindestens?",
+   "r": "16",
+   "falsch": {
+    "mittel": [
+     "8",
+     "4"
+    ],
+    "schwer": [
+     "12",
+     "24"
+    ]
+   },
+   "tipp": "$x = 15{,}03$.",
+   "erkl": "$x = 15{,}03 \\to 16$ Bolzen, gewählt 8 Leisten × 2 Bolzen."
+  },
+  {
+   "d": 1,
+   "teil": "8",
+   "folie": "4",
+   "f": "Welche Nutzlast wird für die Tiefgarage angesetzt?",
+   "r": "$2{,}5\\,\\mathrm{kN/m^2}$",
+   "falsch": {
+    "mittel": [
+     "$5{,}0\\,\\mathrm{kN/m^2}$",
+     "$3{,}5\\,\\mathrm{kN/m^2}$"
+    ],
+    "schwer": [
+     "$1{,}5\\,\\mathrm{kN/m^2}$",
+     "$12{,}5\\,\\mathrm{kN/m^2}$"
+    ]
+   },
+   "tipp": "Kategorie F2, Einzugsfläche > 20 m².",
+   "erkl": "Parkfläche für Pkw: $q_k = 2{,}5\\,\\mathrm{kN/m^2}$."
+  },
+  {
+   "d": 2,
+   "teil": "8",
+   "folie": "5",
+   "f": "Welche Anwendungsgrenze gilt für das Streifenverfahren nach Heft 240?",
+   "r": "$3/4 \\le l_x/l_y \\le 4/3$",
+   "falsch": {
+    "mittel": [
+     "$0{,}5 \\le l_x/l_y \\le 2$",
+     "$l_x = l_y$"
+    ],
+    "schwer": [
+     "$0{,}8 \\le l_x/l_y \\le 1{,}5$",
+     "$1 \\le l_x/l_y \\le 2$"
+    ]
+   },
+   "tipp": "Hier 1,17.",
+   "erkl": "$0{,}75 \\le 1{,}17 \\le 1{,}33$ – Verfahren anwendbar."
+  },
+  {
+   "d": 2,
+   "teil": "8",
+   "folie": "14",
+   "f": "Was wird im Gurtstreifen der $y$-Richtung maßgebend?",
+   "r": "Das Mindestmoment",
+   "falsch": {
+    "mittel": [
+     "Das Feldmoment",
+     "Das Randmoment"
+    ],
+    "schwer": [
+     "Der Feldstreifen",
+     "Das Torsionsmoment"
+    ]
+   },
+   "tipp": "87 > 75,1.",
+   "erkl": "$m_{Ed} = 0{,}125 \\cdot 696{,}1 = 87\\,\\mathrm{kNm/m}$ ist größer als $m_{SG} = 75{,}1\\,\\mathrm{kNm/m}$."
+  },
+  {
+   "d": 3,
+   "teil": "8",
+   "folie": "27",
+   "f": "Warum wird $v_{Rd,c}$ für $u_{out}$ mit $0{,}15/0{,}18$ abgemindert?",
+   "r": "Außen gilt der Querkraftbeiwert",
+   "falsch": {
+    "mittel": [
+     "Wegen der Kollapsbewehrung unten",
+     "Wegen des Faktors $\\beta = 1{,}1$"
+    ],
+    "schwer": [
+     "Wegen der Anzahl der Bügelreihen",
+     "Wegen der Streckgrenze $f_{ywd,ef}$"
+    ]
+   },
+   "tipp": "$C_{Rd,c}$ 0,15 statt 0,18.",
+   "erkl": "Am äußeren Rundschnitt gilt der Vorfaktor des Querkraftnachweises, nicht der des Durchstanznachweises."
   }
  ],
  "aufgaben": [
@@ -3475,6 +4654,376 @@
      ]
     }
    ]
+  },
+  {
+   "titel": "Durchstanzbügel an einer Innenstütze",
+   "teil": "5",
+   "text": "Innenstütze $#c:0#/#c:0#\\,\\mathrm{cm}$, $V_{Ed} = #V:0#\\,\\mathrm{kN}$, $\\beta = 1{,}10$, $d = #d:0#\\,\\mathrm{mm}$, Widerstand ohne Durchstanzbewehrung $v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}$. Prüfen Sie, ob Bügel nach Norm ausreichen, und bemessen Sie die Bügel mit $s_r = 0{,}75\\,d$.",
+   "params": {
+    "c": {
+     "werte": [
+      30,
+      35,
+      40,
+      45
+     ]
+    },
+    "V": {
+     "min": 550,
+     "max": 950,
+     "step": 10
+    },
+    "d": {
+     "min": 220,
+     "max": 300,
+     "step": 5
+    },
+    "vRc": {
+     "werte": [
+      0.5,
+      0.52,
+      0.55,
+      0.58,
+      0.6,
+      0.62
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Einwirkung",
+     "folie": "11",
+     "formel": [
+      "u_1 = 4c + 4\\pi d, \\qquad v_{Ed} = \\dfrac{\\beta V_{Ed}}{u_1\\,d}"
+     ],
+     "einsetzen": [
+      "u_1 = 4 \\cdot #c:0# + 4\\pi \\cdot #dcm:1# = #u1:1#\\,\\mathrm{cm}, \\qquad v_{Ed} = \\dfrac{1{,}1 \\cdot #VMN:3#}{#u1m:3# \\cdot #dm:3#} = #vEd:3#\\,\\mathrm{MN/m^2}"
+     ],
+     "werte": [
+      {
+       "id": "dcm",
+       "expr": "d/10",
+       "d": 1
+      },
+      {
+       "id": "dm",
+       "expr": "d/1000",
+       "d": 3
+      },
+      {
+       "id": "u1",
+       "expr": "4*c + 4*Math.PI*dcm",
+       "d": 1
+      },
+      {
+       "id": "u1m",
+       "expr": "u1/100",
+       "d": 3
+      },
+      {
+       "id": "VMN",
+       "expr": "V/1000",
+       "d": 3
+      },
+      {
+       "id": "vEd",
+       "expr": "1.1*VMN/(u1m*dm)",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Ed}",
+       "einheit": "MN/m²"
+      }
+     ]
+    },
+    {
+     "titel": "Maximaler Widerstand",
+     "folie": "13–14",
+     "formel": [
+      "v_{Ed} \\le v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
+     ],
+     "einsetzen": [
+      "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
+      {
+       "wenn": "vEd <= vRc",
+       "t": "\\quad v_{Ed} \\le v_{Rd,c}\\text{ – keine Durchstanzbewehrung nötig}"
+      },
+      {
+       "wenn": "vEd > vRc && vEd <= vmax",
+       "t": "\\quad v_{Rd,c} < v_{Ed} \\le v_{Rd,max}\\ \\checkmark\\ \\text{Bügel möglich}"
+      },
+      {
+       "wenn": "vEd > vmax",
+       "t": "\\quad v_{Ed} > v_{Rd,max}\\text{ – Platte, Beton oder Längsbewehrung ändern}"
+      }
+     ],
+     "werte": [
+      {
+       "id": "vmax",
+       "expr": "1.4*vRc",
+       "d": 3,
+       "frage": true,
+       "label": "v_{Rd,max}",
+       "einheit": "MN/m²"
+      }
+     ]
+    },
+    {
+     "titel": "Grundwert der Bügelbewehrung",
+     "folie": "22–23",
+     "text": "$s_r = 0{,}75\\,d$, vertikale Bügel ($\\sin\\alpha = 1$).",
+     "formel": [
+      "f_{ywd,ef} = 250 + 0{,}25\\,d, \\qquad A_{sw} = \\dfrac{v_{Ed} - 0{,}75\\,v_{Rd,c}}{1{,}5\\,(d/s_r)\\,f_{ywd,ef}/(u_1\\,d)}"
+     ],
+     "einsetzen": [
+      "f_{ywd,ef} = 250 + 0{,}25 \\cdot #d:0# = #fy:1#\\,\\mathrm{N/mm^2}",
+      "A_{sw} = \\dfrac{#vEd:3# - 0{,}75 \\cdot #vRc:3#}{1{,}5 \\cdot \\frac{1}{0{,}75} \\cdot #fy:1# / (#u1m:3# \\cdot #dm:3#)} = #Asw:2#\\,\\mathrm{cm^2}"
+     ],
+     "werte": [
+      {
+       "id": "fy",
+       "expr": "Math.min(435, 250 + 0.25*d)",
+       "d": 1
+      },
+      {
+       "id": "Asw",
+       "expr": "Math.max(0, vEd - 0.75*vRc)/(1.5/0.75*fy/(u1m*dm))*1e4",
+       "d": 2,
+       "frage": true,
+       "label": "A_{sw}",
+       "einheit": "cm²"
+      }
+     ]
+    },
+    {
+     "titel": "Erste und zweite Reihe",
+     "folie": "24",
+     "formel": [
+      "A_{sw,1} = 2{,}5\\,A_{sw}, \\qquad A_{sw,2} = 1{,}4\\,A_{sw}"
+     ],
+     "einsetzen": [
+      "A_{sw,1} = 2{,}5 \\cdot #Asw:2# = #A1:2#\\,\\mathrm{cm^2}, \\qquad A_{sw,2} = 1{,}4 \\cdot #Asw:2# = #A2:2#\\,\\mathrm{cm^2}"
+     ],
+     "werte": [
+      {
+       "id": "A1",
+       "expr": "2.5*Asw",
+       "d": 2,
+       "frage": true,
+       "label": "A_{sw,1}",
+       "einheit": "cm²"
+      },
+      {
+       "id": "A2",
+       "expr": "1.4*Asw",
+       "d": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Äußerer Rundschnitt und Bügelreihen",
+   "teil": "5",
+   "text": "Innenstütze $#c:0#/#c:0#\\,\\mathrm{cm}$ mit $\\beta V_{Ed} = #bV:0#\\,\\mathrm{kN}$, $d = #d:0#\\,\\mathrm{mm}$ und $v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}$. Bestimmen Sie $u_{out}$, seinen Abstand zum Stützenrand und die Anzahl der Bügelreihen ($s_0 = 0{,}5d$, $s_r \\le 0{,}75d$, äußerste Reihe $1{,}5d$ vor $u_{out}$).",
+   "params": {
+    "c": {
+     "werte": [
+      30,
+      35,
+      40,
+      45
+     ]
+    },
+    "bV": {
+     "min": 550,
+     "max": 1100,
+     "step": 10
+    },
+    "d": {
+     "min": 200,
+     "max": 300,
+     "step": 5
+    },
+    "vRc": {
+     "werte": [
+      0.48,
+      0.5,
+      0.52,
+      0.55,
+      0.58
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Äußerer Rundschnitt",
+     "folie": "15",
+     "formel": [
+      "u_{out} = \\dfrac{\\beta V_{Ed}}{d\\,v_{Rd,c}}"
+     ],
+     "einsetzen": [
+      "u_{out} = \\dfrac{#bVMN:3#}{#dm:3# \\cdot #vRc:3#} = #uo:2#\\,\\mathrm{m}"
+     ],
+     "werte": [
+      {
+       "id": "dm",
+       "expr": "d/1000",
+       "d": 3
+      },
+      {
+       "id": "bVMN",
+       "expr": "bV/1000",
+       "d": 3
+      },
+      {
+       "id": "uo",
+       "expr": "bVMN/(dm*vRc)",
+       "d": 2,
+       "frage": true,
+       "label": "u_{out}",
+       "einheit": "m"
+      }
+     ]
+    },
+    {
+     "titel": "Abstand zum Stützenrand",
+     "folie": "15",
+     "text": "Rechteckstütze mit gerundeten Ecken: $u_{out} = 4c + 2\\pi\\,r_{out}$.",
+     "formel": [
+      "r_{out} = \\dfrac{u_{out} - 4c}{2\\pi}"
+     ],
+     "einsetzen": [
+      "r_{out} = \\dfrac{#uo:2# - 4 \\cdot #cm:2#}{2\\pi} = #ro:3#\\,\\mathrm{m}"
+     ],
+     "werte": [
+      {
+       "id": "cm",
+       "expr": "c/100",
+       "d": 2
+      },
+      {
+       "id": "ro",
+       "expr": "(uo - 4*cm)/(2*Math.PI)",
+       "d": 3,
+       "frage": true,
+       "label": "r_{out}",
+       "einheit": "m"
+      }
+     ]
+    },
+    {
+     "titel": "Anzahl der Reihen",
+     "folie": "16–17",
+     "formel": [
+      "n = 1 + \\dfrac{r_{out} - 0{,}5d - 1{,}5d}{0{,}75d} \\ \\ (\\text{aufrunden, mindestens } 2)"
+     ],
+     "einsetzen": [
+      "n = 1 + \\dfrac{#ro:3# - 2 \\cdot #dm:3#}{0{,}75 \\cdot #dm:3#} = #n0:2# \\;\\Rightarrow\\; n = #n:0#"
+     ],
+     "werte": [
+      {
+       "id": "n0",
+       "expr": "1 + (ro - 2*dm)/(0.75*dm)",
+       "d": 2
+      },
+      {
+       "id": "n",
+       "expr": "Math.max(2, Math.ceil(n0 - 1e-9))",
+       "d": 0,
+       "frage": true,
+       "label": "n",
+       "einheit": "Reihen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Doppelkopfbolzen im Bereich C",
+   "teil": "7",
+   "text": "Für eine Innenstütze ist $\\beta V_{Ed} = #bV:0#\\,\\mathrm{kN}$. Doppelkopfbolzen B500 mit Schaftdurchmesser $d_A = #dA:0#\\,\\mathrm{mm}$, Beiwert der Zulassung $\\eta = #eta:2#$, $\\gamma_s = 1{,}15$. Bestimmen Sie die Mindestanzahl der Bolzen im Bereich C und weisen Sie die Wahl mit 8 Leisten nach.",
+   "params": {
+    "bV": {
+     "min": 700,
+     "max": 1600,
+     "step": 10
+    },
+    "dA": {
+     "werte": [
+      12,
+      14,
+      16,
+      20,
+      25
+     ]
+    },
+    "eta": {
+     "werte": [
+      1.0,
+      1.05,
+      1.1,
+      1.15
+     ]
+    }
+   },
+   "schritte": [
+    {
+     "titel": "Mindestanzahl",
+     "folie": "17",
+     "formel": [
+      "x = \\dfrac{4\\,\\gamma_s\\,\\eta\\,\\beta V_{Ed}}{d_A^2\\,\\pi\\,f_{yk}}"
+     ],
+     "einsetzen": [
+      "x = \\dfrac{4 \\cdot 1{,}15 \\cdot #eta:2# \\cdot #bV:0# \\cdot 10^3}{#dA:0#^2 \\cdot \\pi \\cdot 500} = #x:2# \\;\\Rightarrow\\; #nb:0#\\ \\text{Bolzen}"
+     ],
+     "werte": [
+      {
+       "id": "x",
+       "expr": "4*1.15*eta*bV*1000/(dA*dA*Math.PI*500)",
+       "d": 2,
+       "frage": true,
+       "label": "x",
+       "einheit": "Bolzen"
+      },
+      {
+       "id": "nb",
+       "expr": "Math.ceil(x - 1e-9)",
+       "d": 0
+      }
+     ]
+    },
+    {
+     "titel": "Verteilung auf 8 Leisten",
+     "folie": "17",
+     "formel": [
+      "n_c = \\lceil x/8 \\rceil, \\quad V_{Rd,sy} = 8\\,n_c\\,A_A\\,f_{yd}/\\eta"
+     ],
+     "einsetzen": [
+      "n_c = #nc:0#, \\quad A_A = \\pi \\cdot #dA:0#^2/4 = #AA:2#\\,\\mathrm{cm^2}",
+      "V_{Rd,sy} = 8 \\cdot #nc:0# \\cdot #AA:2# \\cdot 43{,}5 / #eta:2# = #VRd:0#\\,\\mathrm{kN} \\ge #bV:0#\\,\\mathrm{kN}\\ \\checkmark"
+     ],
+     "werte": [
+      {
+       "id": "nc",
+       "expr": "Math.ceil(nb/8 - 1e-9)",
+       "d": 0
+      },
+      {
+       "id": "AA",
+       "expr": "Math.PI*dA*dA/400",
+       "d": 2
+      },
+      {
+       "id": "VRd",
+       "expr": "8*nc*AA*43.5/eta",
+       "d": 0,
+       "frage": true,
+       "label": "V_{Rd,sy}",
+       "einheit": "kN"
+      }
+     ]
+    }
+   ]
   }
  ],
  "buchbeispiele": {
@@ -4352,6 +5901,2300 @@
      }
     ],
     "einheiten": {}
+   },
+   {
+    "id": "eckstuetze",
+    "titel": "Eckstütze mit Durchstanzbügeln",
+    "system": "stanz_ecke",
+    "untertitel": "Runde Eckstütze: Rundschnitt, v_Rd,max, äußerer Rundschnitt, sechs Bügelreihen",
+    "quelle": "Finckh: Stahlbetonkonstruktion",
+    "auflage": "Springer Vieweg 2023",
+    "abschnitt": "Abschn. 7.7, S. 322–330",
+    "kap": "7.7",
+    "abb2": "Erforderliche Bügelfläche je Reihe",
+    "aufgabe": "Runde Eckstütze ($D = 35\\,\\mathrm{cm}$, $A = 20\\,\\mathrm{cm}$ vom Deckenrand) unter einer Flachdecke $h = 28\\,\\mathrm{cm}$ aus C30/37 (XC3), regelmäßiges ausgesteiftes Stützenraster. $V_{Ed} = 230\\,\\mathrm{kN}$, $V_{Ek} = 165\\,\\mathrm{kN}$, oben $15\\,\\mathrm{cm^2/m}$ je Richtung. Gesucht sind der Durchstanznachweis, die Durchstanzbügel nach DIN EN 1992-1-1 mit allen Reihen, Mindestmoment und Kollapsbewehrung.",
+    "fest": [
+     [
+      "Beton",
+      "C30/37, XC3"
+     ],
+     [
+      "Stütze",
+      "rund, Eckstütze"
+     ],
+     [
+      "Bewehrung",
+      "B500, oben Ø16, Bügel Ø8"
+     ],
+     [
+      "β",
+      "1,5 (konstant)"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C30/37",
+      "werte": [
+       "C25/30",
+       "C30/37",
+       "C35/45",
+       "C40/50"
+      ]
+     },
+     {
+      "id": "xk",
+      "label": "Expositionsklasse",
+      "typ": "auswahl",
+      "wert": "XC3",
+      "werte": [
+       "XC1",
+       "XC2",
+       "XC3",
+       "XC4"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.28,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "D",
+      "label": "Stützendurchmesser $D$",
+      "einheit": "m",
+      "wert": 0.35,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "A",
+      "label": "Randabstand $A$",
+      "einheit": "m",
+      "wert": 0.2,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "VEd",
+      "label": "Stützenkraft $V_{Ed}$",
+      "einheit": "kN",
+      "wert": 230,
+      "step": 1,
+      "d": 0
+     },
+     {
+      "id": "VEk",
+      "label": "Stützenkraft $V_{Ek}$",
+      "einheit": "kN",
+      "wert": 165,
+      "step": 1,
+      "d": 0
+     },
+     {
+      "id": "asl",
+      "label": "Obere Bewehrung $a_s$",
+      "einheit": "cm²/m",
+      "wert": 15.0,
+      "step": 0.1,
+      "d": 1
+     }
+    ],
+    "konstanten": {
+     "beta": 1.5
+    },
+    "ergebnisse": [
+     {
+      "titel": "Einwirkung",
+      "wert": "vEd",
+      "d": 3,
+      "einheit": "MN/m²",
+      "sub": "$u_1 = #u1:2#\\,\\mathrm{m}$, $\\beta = 1{,}5$"
+     },
+     {
+      "titel": "Maximalwiderstand",
+      "wert": "etaMax",
+      "d": 2,
+      "eta": "etaMax",
+      "einheit": "",
+      "sub": "$v_{Rd,max} = #vmax:3#\\,\\mathrm{MN/m^2}$"
+     },
+     {
+      "titel": "Bügelreihen",
+      "wert": "n",
+      "d": 0,
+      "einheit": "",
+      "sub": "$u_{out} = #uout:2#\\,\\mathrm{m}$"
+     },
+     {
+      "titel": "Grundwert der Bügel",
+      "wert": "Asw",
+      "d": 2,
+      "einheit": "cm²",
+      "sub": "Reihe 1: $#A1:1#\\,\\mathrm{cm^2}$"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "7.7.1 System und Rundschnitt",
+      "seite": 323,
+      "titel": "Statische Nutzhöhen",
+      "skript": "Skript Durchstanzen Teil 6, Folie 5",
+      "frage": "Bestimme die Nutzhöhen der beiden Lagen (Ø16, #xk#) und die mittlere Nutzhöhe.",
+      "formel": [
+       "d_x = h - c_{nom} - \\dfrac{\\phi}{2}, \\qquad d_y = d_x - \\phi, \\qquad d = \\dfrac{d_x + d_y}{2}"
+      ],
+      "einsetzen": [
+       "c_{nom} = #cnom:0#\\,\\mathrm{mm}: \\quad d_x = #hcm:1# - #cnomcm:1# - 0{,}8 = #dxcm:1#\\,\\mathrm{cm}, \\quad d_y = #dycm:1#\\,\\mathrm{cm}, \\quad d = #dcm:1#\\,\\mathrm{cm}"
+      ],
+      "pruefen": [
+       {
+        "id": "dcm",
+        "label": "d",
+        "einheit": "cm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "cnom",
+        "expr": "Math.max(expo(xk).cdur, 16) + expo(xk).dc",
+        "d": 0
+       },
+       {
+        "id": "cnomcm",
+        "expr": "cnom/10",
+        "d": 1
+       },
+       {
+        "id": "hcm",
+        "expr": "h*100",
+        "d": 1
+       },
+       {
+        "id": "dxcm",
+        "expr": "hcm - cnomcm - 0.8",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "dxcm - 1.6",
+        "d": 1
+       },
+       {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 1
+       },
+       {
+        "id": "d",
+        "expr": "dcm/100",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.1 System und Rundschnitt",
+      "seite": 323,
+      "titel": "Kritischer Rundschnitt an der runden Eckstütze",
+      "skript": "Skript Durchstanzen Teil 6, Folie 6",
+      "frage": "Berechne $u_1$: Viertelkreis im Abstand $2d$ um die Stütze und zwei Geraden zum Deckenrand.",
+      "formel": [
+       "u_1 = \\left(2d + \\dfrac{D}{2}\\right)\\dfrac{\\pi}{2} + 2\\left(\\dfrac{D}{2} + A\\right)"
+      ],
+      "einsetzen": [
+       "u_1 = \\left(2 \\cdot #dcm:1# + \\dfrac{#Dcm:0#}{2}\\right)\\dfrac{\\pi}{2} + 2\\left(\\dfrac{#Dcm:0#}{2} + #Acm:0#\\right) = #u1cm:1#\\,\\mathrm{cm}"
+      ],
+      "pruefen": [
+       {
+        "id": "u1",
+        "label": "u_1",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "Dcm",
+        "expr": "D*100",
+        "d": 0
+       },
+       {
+        "id": "Acm",
+        "expr": "A*100",
+        "d": 0
+       },
+       {
+        "id": "u1cm",
+        "expr": "(2*dcm + Dcm/2)*Math.PI/2 + 2*(Dcm/2 + Acm)",
+        "d": 1
+       },
+       {
+        "id": "u1",
+        "expr": "u1cm/100",
+        "d": 3
+       },
+       {
+        "id": "uK",
+        "expr": "D/2*Math.PI/2 + 2*(D/2 + A)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.1 System und Rundschnitt",
+      "seite": 324,
+      "titel": "Einwirkung mit konstantem Faktor",
+      "skript": "Skript Durchstanzen Teil 6, Folie 7",
+      "frage": "Berechne $v_{Ed}$ mit dem konstanten Faktor der Eckstütze.",
+      "formel": [
+       "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}, \\qquad \\beta_{Ecke} = 1{,}5"
+      ],
+      "einsetzen": [
+       "v_{Ed} = \\dfrac{1{,}5 \\cdot #VEdMN:3#\\,\\mathrm{MN}}{#u1:3#\\,\\mathrm{m} \\cdot #d:3#\\,\\mathrm{m}} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "VEdMN",
+        "expr": "VEd/1000",
+        "d": 3
+       },
+       {
+        "id": "vEd",
+        "expr": "beta*VEdMN/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "CRd",
+        "expr": "0.12",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.2 Widerstand und Maximalwert",
+      "seite": 324,
+      "titel": "Längsbewehrungsgrad und Maßstabsfaktor",
+      "skript": "Skript Durchstanzen Teil 6, Folie 8–11",
+      "frage": "Bestimme den Maßstabsfaktor $k$ und den Längsbewehrungsgrad $\\rho_l$.",
+      "formel": [
+       "k = 1 + \\sqrt{200/d} \\le 2{,}0, \\qquad \\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le \\min(0{,}02;\\ 0{,}5\\,f_{cd}/f_{yd})"
+      ],
+      "einsetzen": [
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k:3#",
+       "\\rho_l = \\dfrac{#asl:1#}{100 \\cdot #dcm:1#} = #rho:4# \\le #rhomax:4#"
+      ],
+      "pruefen": [
+       {
+        "id": "k",
+        "label": "k",
+        "einheit": ""
+       },
+       {
+        "id": "rho",
+        "label": "\\rho_l",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "rhomax",
+        "expr": "Math.min(0.02, 0.5*0.85*fck/1.5/435)",
+        "d": 4
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(asl/(100*dcm), rhomax)",
+        "d": 4
+       }
+      ],
+      "notiz": "Wie im Skript wird für beide Richtungen die mittlere Nutzhöhe verwendet; Rand- und Eckstützen: C_Rd,c = 0,12."
+     },
+     {
+      "abschnitt": "7.7.2 Widerstand und Maximalwert",
+      "seite": 324,
+      "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+      "skript": "Skript Durchstanzen Teil 6, Folie 8–11",
+      "frage": "Berechne $v_{min}$ und $v_{Rd,c}$ und vergleiche mit $v_{Ed}$.",
+      "formel": [
+       "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min} = \\dfrac{0{,}0525}{1{,}5}\\,k^{3/2}\\,f_{ck}^{1/2}"
+      ],
+      "einsetzen": [
+       "v_{min} = 0{,}035 \\cdot #k:3#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = #CRd:3# \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc0:3# \\;\\Rightarrow\\; v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} = #vEd:3# \\le v_{Rd,c} \\quad\\checkmark\\ \\text{keine Durchstanzbewehrung nötig}"
+       },
+       {
+        "wenn": "vEd > vRc",
+        "t": "v_{Ed} = #vEd:3# > v_{Rd,c} = #vRc:3# \\;\\Rightarrow\\; \\text{Durchstanzbewehrung erforderlich}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc0",
+        "expr": "CRd*k*Math.cbrt(100*rho*fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(vRc0, vmin)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.2 Widerstand und Maximalwert",
+      "seite": 325,
+      "titel": "Maximaler Durchstanzwiderstand",
+      "skript": "Skript Durchstanzen Teil 6, Folie 12",
+      "frage": "Prüfe, ob Bügel nach Norm überhaupt ausreichen können.",
+      "formel": [
+       "v_{Ed} \\le v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
+      ],
+      "einsetzen": [
+       "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vmax",
+        "t": "v_{Ed} = #vEd:3# \\le #vmax:3# \\quad\\checkmark\\ \\text{Bügel möglich}"
+       },
+       {
+        "wenn": "vEd > vmax",
+        "t": "v_{Ed} = #vEd:3# > #vmax:3# \\;\\Rightarrow\\; \\text{Platte, Beton oder Längsbewehrung ändern}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vmax",
+        "label": "v_{Rd,max}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmax",
+        "expr": "1.4*vRc",
+        "d": 3
+       },
+       {
+        "id": "etaMax",
+        "expr": "vEd/vmax",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.3 Durchstanzbügel",
+      "seite": 325,
+      "titel": "Äußerer Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 6, Folie 13–14",
+      "frage": "Bestimme $u_{out}$ und seinen Abstand $r_{out}$ vom Stützenrand.",
+      "text": "Wie im Skript wird für den äußeren Rundschnitt $v_{min}$ angesetzt. Der Umfang wächst wie $u_1$: $u_{out} = r_{out}\\,\\pi/2 + (D/2)\\,\\pi/2 + 2\\,(D/2 + A)$.",
+      "formel": [
+       "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{d\\,v_{min}}, \\qquad r_{out} = \\dfrac{2}{\\pi}\\left(u_{out} - \\dfrac{D}{2}\\,\\dfrac{\\pi}{2} - 2\\left(\\dfrac{D}{2} + A\\right)\\right)"
+      ],
+      "einsetzen": [
+       "u_{out} = \\dfrac{1{,}5 \\cdot #VEdMN:3#}{#d:3# \\cdot #vmin:3#} = #uout:2#\\,\\mathrm{m}",
+       "r_{out} = \\dfrac{2}{\\pi}\\,(#uout:2# - #uK:3#) = #rout:3#\\,\\mathrm{m}"
+      ],
+      "notiz": "Das Skript (Teil 5, Gl. 30) schreibt allgemein v_Rd,c; im Beispiel wird mit v_min gerechnet (sichere Seite). Das Skript rundet v_min auf 0,51 – daher dort u_out = 2,95 m, s_r = 15,4 cm und A_sw = 2,3 cm²; mit dem ungerundeten Wert ergeben sich etwa 3 % kleinere Werte.",
+      "pruefen": [
+       {
+        "id": "uout",
+        "label": "u_{out}",
+        "einheit": "m"
+       },
+       {
+        "id": "rout",
+        "label": "r_{out}",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "uout",
+        "expr": "beta*VEdMN/(d*vmin)",
+        "d": 3
+       },
+       {
+        "id": "rout",
+        "expr": "2/Math.PI*(uout - uK)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.3 Durchstanzbügel",
+      "seite": 326,
+      "titel": "Anzahl und Abstände der Bügelreihen",
+      "skript": "Skript Durchstanzen Teil 6, Folie 15–16",
+      "frage": "Bestimme die Anzahl der Reihen ($s_0 = 0{,}5d$, äußerste Reihe $1{,}5d$ vor $u_{out}$, $s_r \\le 0{,}75d$) und den radialen Abstand.",
+      "formel": [
+       "n = 1 + \\dfrac{r_{out} - 0{,}5d - 1{,}5d}{0{,}75d}, \\qquad s_0 = 0{,}5d, \\qquad s_r = \\dfrac{r_{out} - 2d}{n - 1}"
+      ],
+      "einsetzen": [
+       "n = 1 + \\dfrac{#rout:3# - 2 \\cdot #d:3#}{0{,}75 \\cdot #d:3#} = #n0:2# \\;\\Rightarrow\\; n = #n:0#",
+       "s_0 = 0{,}5 \\cdot #d:3# = #s0:3#\\,\\mathrm{m}, \\qquad s_r = \\dfrac{#rout:3# - 2 \\cdot #d:3#}{#n:0# - 1} = #sr:3#\\,\\mathrm{m}"
+      ],
+      "pruefen": [
+       {
+        "id": "n",
+        "label": "n",
+        "einheit": "Reihen"
+       },
+       {
+        "id": "sr",
+        "label": "s_r",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "n0",
+        "expr": "1 + (rout - 2*d)/(0.75*d)",
+        "d": 2
+       },
+       {
+        "id": "n",
+        "expr": "Math.min(8, Math.max(2, Math.ceil(n0 - 1e-9)))",
+        "d": 0
+       },
+       {
+        "id": "s0",
+        "expr": "0.5*d",
+        "d": 3
+       },
+       {
+        "id": "sr",
+        "expr": "Math.max(0.01, (rout - 2*d)/(n - 1))",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.3 Durchstanzbügel",
+      "seite": 327,
+      "titel": "Grundwert der Bügelbewehrung",
+      "skript": "Skript Durchstanzen Teil 6, Folie 17–18",
+      "frage": "Löse $v_{Rd,cs} = v_{Ed}$ nach $A_{sw}$ auf (vertikale Bügel).",
+      "formel": [
+       "v_{Rd,cs} = 0{,}75\\,v_{Rd,c} + 1{,}5\\,\\dfrac{d}{s_r}\\,\\dfrac{A_{sw}\\,f_{ywd,ef}}{u_1\\,d}, \\qquad f_{ywd,ef} = 250 + 0{,}25\\,d \\le 435"
+      ],
+      "einsetzen": [
+       "f_{ywd,ef} = 250 + 0{,}25 \\cdot #dmm:0# = #fy:1#\\,\\mathrm{N/mm^2}",
+       "v_{Rd,cs} = #vc075:3# + \\dfrac{1{,}5 \\cdot #fy:1#}{#sr:3# \\cdot #u1:3#}\\,A_{sw} = #vc075:3# + #fak:0#\\,A_{sw}",
+       "A_{sw} = \\dfrac{#vEd:3# - #vc075:3#}{#fak:0#} = #Asw:2#\\,\\mathrm{cm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "Asw",
+        "label": "A_{sw}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fy",
+        "expr": "Math.min(435, 250 + 0.25*dmm)",
+        "d": 1
+       },
+       {
+        "id": "vc075",
+        "expr": "0.75*vRc",
+        "d": 3
+       },
+       {
+        "id": "fak",
+        "expr": "1.5*fy/(sr*u1)",
+        "d": 0
+       },
+       {
+        "id": "Asw",
+        "expr": "Math.max(0, vEd - vc075)/fak*1e4",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.3 Durchstanzbügel",
+      "seite": 327,
+      "titel": "Bügelfläche je Reihe",
+      "skript": "Skript Durchstanzen Teil 6, Folie 19–22",
+      "frage": "Bestimme für jede Reihe die Bügelfläche (Reihe 1: ×2,5, Reihe 2: ×1,4) und bezieh sie auf den Umfang der Reihe.",
+      "formel": [
+       "A_{sw,i} = \\kappa_{sw,i}\\,A_{sw}, \\qquad a_{sw,i} = \\dfrac{A_{sw,i}}{u_i}"
+      ],
+      "einsetzen": [
+       "u_i = r_i\\,\\dfrac{\\pi}{2} + \\dfrac{D}{2}\\,\\dfrac{\\pi}{2} + 2\\left(\\dfrac{D}{2} + A\\right) = r_i\\,\\dfrac{\\pi}{2} + #uK:3#\\,\\mathrm{m}",
+       {
+        "wenn": "n >= 1",
+        "t": "\\text{Reihe 1: } r = #r1:3#\\,\\mathrm{m},\\ A_{sw} = 2{,}5 \\cdot #Asw:2# = #A1:2#\\,\\mathrm{cm^2},\\ u = #uR1:3#\\,\\mathrm{m},\\ a_{sw} = #a1:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 2",
+        "t": "\\text{Reihe 2: } r = #r2:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}4 \\cdot #Asw:2# = #A2:2#\\,\\mathrm{cm^2},\\ u = #uR2:3#\\,\\mathrm{m},\\ a_{sw} = #a2:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 3",
+        "t": "\\text{Reihe 3: } r = #r3:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A3:2#\\,\\mathrm{cm^2},\\ u = #uR3:3#\\,\\mathrm{m},\\ a_{sw} = #a3:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 4",
+        "t": "\\text{Reihe 4: } r = #r4:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A4:2#\\,\\mathrm{cm^2},\\ u = #uR4:3#\\,\\mathrm{m},\\ a_{sw} = #a4:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 5",
+        "t": "\\text{Reihe 5: } r = #r5:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A5:2#\\,\\mathrm{cm^2},\\ u = #uR5:3#\\,\\mathrm{m},\\ a_{sw} = #a5:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 6",
+        "t": "\\text{Reihe 6: } r = #r6:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A6:2#\\,\\mathrm{cm^2},\\ u = #uR6:3#\\,\\mathrm{m},\\ a_{sw} = #a6:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 7",
+        "t": "\\text{Reihe 7: } r = #r7:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A7:2#\\,\\mathrm{cm^2},\\ u = #uR7:3#\\,\\mathrm{m},\\ a_{sw} = #a7:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 8",
+        "t": "\\text{Reihe 8: } r = #r8:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A8:2#\\,\\mathrm{cm^2},\\ u = #uR8:3#\\,\\mathrm{m},\\ a_{sw} = #a8:2#\\,\\mathrm{cm^2/m}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "a1",
+        "label": "a_{sw,1}",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "r1",
+        "expr": "s0 + 0*sr",
+        "d": 3
+       },
+       {
+        "id": "A1",
+        "expr": "2.5*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR1",
+        "expr": "r1*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a1",
+        "expr": "A1/uR1",
+        "d": 2
+       },
+       {
+        "id": "r2",
+        "expr": "s0 + 1*sr",
+        "d": 3
+       },
+       {
+        "id": "A2",
+        "expr": "1.4*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR2",
+        "expr": "r2*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a2",
+        "expr": "A2/uR2",
+        "d": 2
+       },
+       {
+        "id": "r3",
+        "expr": "s0 + 2*sr",
+        "d": 3
+       },
+       {
+        "id": "A3",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR3",
+        "expr": "r3*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a3",
+        "expr": "A3/uR3",
+        "d": 2
+       },
+       {
+        "id": "r4",
+        "expr": "s0 + 3*sr",
+        "d": 3
+       },
+       {
+        "id": "A4",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR4",
+        "expr": "r4*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a4",
+        "expr": "A4/uR4",
+        "d": 2
+       },
+       {
+        "id": "r5",
+        "expr": "s0 + 4*sr",
+        "d": 3
+       },
+       {
+        "id": "A5",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR5",
+        "expr": "r5*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a5",
+        "expr": "A5/uR5",
+        "d": 2
+       },
+       {
+        "id": "r6",
+        "expr": "s0 + 5*sr",
+        "d": 3
+       },
+       {
+        "id": "A6",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR6",
+        "expr": "r6*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a6",
+        "expr": "A6/uR6",
+        "d": 2
+       },
+       {
+        "id": "r7",
+        "expr": "s0 + 6*sr",
+        "d": 3
+       },
+       {
+        "id": "A7",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR7",
+        "expr": "r7*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a7",
+        "expr": "A7/uR7",
+        "d": 2
+       },
+       {
+        "id": "r8",
+        "expr": "s0 + 7*sr",
+        "d": 3
+       },
+       {
+        "id": "A8",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR8",
+        "expr": "r8*Math.PI/2 + uK",
+        "d": 3
+       },
+       {
+        "id": "a8",
+        "expr": "A8/uR8",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.4 Konstruktion",
+      "seite": 328,
+      "titel": "Bügeldurchmesser und tangentiale Abstände",
+      "skript": "Skript Durchstanzen Teil 6, Folie 25–27",
+      "frage": "Prüfe den Bügeldurchmesser Ø8 und wähle für die erste und die letzte Reihe den tangentialen Abstand.",
+      "text": "Tangential innerhalb von $2d$ höchstens $1{,}5d$, außerhalb höchstens $2{,}0d$; Abstände auf 5 cm abgerundet.",
+      "formel": [
+       "\\varnothing \\le 0{,}05\\,d, \\qquad s_t = \\dfrac{A_{\\varnothing 8}}{a_{sw,i}} \\le 1{,}5d \\ \\text{bzw.}\\ 2{,}0d"
+      ],
+      "einsetzen": [
+       "\\varnothing_{max} = 0{,}05 \\cdot #dmm:0# = #phimax:1#\\,\\mathrm{mm} \\ge 8\\,\\mathrm{mm}\\ \\checkmark",
+       "\\text{Reihe 1: } s_t = \\dfrac{0{,}503}{#a1:2#} \\to #st1:0#\\,\\mathrm{cm} \\;\\Rightarrow\\; a_{sw} = #av1:2#\\,\\mathrm{cm^2/m}",
+       "\\text{Reihe #n:0#: } s_t \\to #stn:0#\\,\\mathrm{cm} \\;\\Rightarrow\\; a_{sw} = #avn:2#\\,\\mathrm{cm^2/m}"
+      ],
+      "pruefen": [
+       {
+        "id": "st1",
+        "label": "s_{t,1}",
+        "einheit": "cm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "phimax",
+        "expr": "0.05*dmm",
+        "d": 1
+       },
+       {
+        "id": "st1",
+        "expr": "Math.max(5, Math.floor(Math.min(50.3/a1, (r1 <= 2*d ? 1.5 : 2.0)*dcm)/5)*5)",
+        "d": 0
+       },
+       {
+        "id": "av1",
+        "expr": "50.3/st1",
+        "d": 2
+       },
+       {
+        "id": "an",
+        "expr": "[a1, a2, a3, a4, a5, a6, a7, a8][n - 1]",
+        "d": 2
+       },
+       {
+        "id": "rn",
+        "expr": "[r1, r2, r3, r4, r5, r6, r7, r8][n - 1]",
+        "d": 3
+       },
+       {
+        "id": "stn",
+        "expr": "Math.max(5, Math.floor(Math.min(50.3/an, (rn <= 2*d ? 1.5 : 2.0)*dcm)/5)*5)",
+        "d": 0
+       },
+       {
+        "id": "avn",
+        "expr": "50.3/stn",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.7.4 Konstruktion",
+      "seite": 328,
+      "titel": "Mindestmoment und Kollapsbewehrung",
+      "skript": "Skript Durchstanzen Teil 6, Folie 23–24",
+      "frage": "Bestimme das Mindestmoment der Eckstütze ($\\eta = 0{,}5$) und die Kollapsbewehrung aus Ø12.",
+      "formel": [
+       "m_{Ed} = \\pm 0{,}5\\,V_{Ed}, \\quad a_{s} \\approx \\dfrac{m_{Ed}}{0{,}9\\,d\\,f_{yd}}, \\qquad A_{s,Kollaps} = \\dfrac{V_{Ek}}{f_{yk}}"
+      ],
+      "einsetzen": [
+       "m_{Ed} = \\pm 0{,}5 \\cdot #VEd:0# = \\pm #mEd:1#\\,\\mathrm{kNm/m} \\;\\Rightarrow\\; a_s \\approx \\dfrac{#mEdc:0#}{0{,}9 \\cdot #dcm:1# \\cdot 43{,}5} = #asm:1#\\,\\mathrm{cm^2/m}",
+       "A_{s,erf} = \\dfrac{#VEk:0#}{50} = #AsK:2#\\,\\mathrm{cm^2} \\;\\Rightarrow\\; #nK:0#\\,\\varnothing 12 = #AsKg:2#\\,\\mathrm{cm^2}"
+      ],
+      "notiz": "Das Skript gibt für das Mindestmoment 12 cm²/m an; mit z = 0,9 d ergeben sich rund 12,8 cm²/m. Kollaps: Stabzahl auf eine gerade Zahl aufgerundet (je Richtung gleich viele), wie 4 Ø12 im Skript.",
+      "pruefen": [
+       {
+        "id": "AsK",
+        "label": "A_{s,erf}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "mEd",
+        "expr": "0.5*VEd",
+        "d": 1
+       },
+       {
+        "id": "mEdc",
+        "expr": "mEd*100",
+        "d": 0
+       },
+       {
+        "id": "asm",
+        "expr": "mEdc/(0.9*dcm*43.5)",
+        "d": 1
+       },
+       {
+        "id": "AsK",
+        "expr": "VEk/50",
+        "d": 2
+       },
+       {
+        "id": "nK",
+        "expr": "Math.max(2, 2*Math.ceil(Math.ceil(AsK/1.131 - 1e-9)/2))",
+        "d": 0
+       },
+       {
+        "id": "AsKg",
+        "expr": "nK*1.131",
+        "d": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "duebelleisten",
+    "titel": "Innenstütze mit Dübelleisten",
+    "system": "stanz_duebel",
+    "untertitel": "Durchstanzbewehrung nach Zulassung: k_max, Bereich C, äußerer Rundschnitt",
+    "quelle": "Finckh: Stahlbetonkonstruktion",
+    "auflage": "Springer Vieweg 2023",
+    "abschnitt": "Abschn. 7.8, S. 330–336",
+    "kap": "7.8",
+    "abb2": "Querkräfte und Widerstände im Vergleich",
+    "aufgabe": "Innenstütze 30 × 40 cm einer Flachdecke $h = 30\\,\\mathrm{cm}$ (C30/37, XC3) mit hoher Verkehrslast. Lasteinzugsfläche $6{,}05 \\times 4{,}572\\,\\mathrm{m}$ wie im Beispiel ohne Durchstanzbewehrung, $\\beta = 1{,}424$. Bemessen werden Dübelleisten mit Doppelkopfbolzen nach Zulassung (Produktbeispiel ETA-13/0076).",
+    "fest": [
+     [
+      "Beton",
+      "C30/37, XC3"
+     ],
+     [
+      "Stütze",
+      "Innenstütze 30 × 40 cm"
+     ],
+     [
+      "Bolzen",
+      "Doppelkopfbolzen, B500"
+     ],
+     [
+      "Zulassung",
+      "ETA-13/0076, EOTA TR060"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C30/37",
+      "werte": [
+       "C25/30",
+       "C30/37",
+       "C35/45",
+       "C40/50"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "a",
+      "label": "Stützenseite $a$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "b",
+      "label": "Stützenseite $b$",
+      "einheit": "m",
+      "wert": 0.4,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "gk2",
+      "label": "Ausbaulast $g_{k2}$",
+      "einheit": "kN/m²",
+      "wert": 2.15,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk",
+      "label": "Verkehrslast $q_k$",
+      "einheit": "kN/m²",
+      "wert": 12.5,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "beta",
+      "label": "Lasterhöhungsfaktor $\\beta$",
+      "einheit": "",
+      "wert": 1.424,
+      "step": 0.001,
+      "d": 3
+     },
+     {
+      "id": "rho",
+      "label": "Bewehrungsgrad $\\rho_l$",
+      "einheit": "",
+      "wert": 0.014,
+      "step": 0.0001,
+      "d": 4
+     },
+     {
+      "id": "dA",
+      "label": "Bolzendurchmesser $d_A$",
+      "einheit": "mm",
+      "wert": 16,
+      "step": 1,
+      "d": 0
+     }
+    ],
+    "konstanten": {
+     "ALE": 27.6606,
+     "kmax": 1.96,
+     "etaZ": 1.05
+    },
+    "ergebnisse": [
+     {
+      "titel": "Bemessungslast",
+      "wert": "bV",
+      "d": 3,
+      "einheit": "MN",
+      "sub": "$V_{Ed} = #VEd:0#\\,\\mathrm{kN}$"
+     },
+     {
+      "titel": "Maximalwiderstand",
+      "wert": "etaMax",
+      "d": 2,
+      "eta": "etaMax",
+      "einheit": "",
+      "sub": "$V_{Rd,max} = #VRmax:3#\\,\\mathrm{MN}$"
+     },
+     {
+      "titel": "Bolzen im Bereich C",
+      "wert": "nB",
+      "d": 0,
+      "einheit": "",
+      "sub": "8 Leisten × $#nc:0#$, $V_{Rd,sy} = #VRsy:3#\\,\\mathrm{MN}$"
+     },
+     {
+      "titel": "Äußerer Rundschnitt",
+      "wert": "uout",
+      "d": 2,
+      "einheit": "m",
+      "sub": "$r_{out} = #rout:2#\\,\\mathrm{m}$, $#n:0#$ Reihen"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "7.8.1 Einwirkung",
+      "seite": 331,
+      "titel": "Bemessungslast und Stützenkraft",
+      "skript": "Skript Durchstanzen Teil 7, Folie 6–7",
+      "frage": "Bestimme $e_d$ und $V_{Ed}$ aus der Lasteinzugsfläche $6{,}05 \\times 4{,}572\\,\\mathrm{m}$.",
+      "formel": [
+       "e_d = 1{,}35\\,(25 \\cdot h + g_{k2}) + 1{,}5\\,q_k, \\qquad V_{Ed} = e_d\\,A_{LE}"
+      ],
+      "einsetzen": [
+       "e_d = 1{,}35 \\cdot (25 \\cdot #h:2# + #gk2:2#) + 1{,}5 \\cdot #qk:1# = #ed:2#\\,\\mathrm{kN/m^2}",
+       "V_{Ed} = #ed:2# \\cdot 6{,}05 \\cdot 4{,}572 = #VEd:0#\\,\\mathrm{kN}"
+      ],
+      "pruefen": [
+       {
+        "id": "VEd",
+        "label": "V_{Ed}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "ed",
+        "expr": "1.35*(25*h + gk2) + 1.5*qk",
+        "d": 2
+       },
+       {
+        "id": "VEd",
+        "expr": "ed*ALE",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.1 Einwirkung",
+      "seite": 331,
+      "titel": "Nutzhöhe und kritischer Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 7, Folie 8–9",
+      "frage": "Bestimme $d$ (Ø16, $c_{nom} = 35\\,\\mathrm{mm}$), $u_0$ und $u_1$.",
+      "formel": [
+       "d = \\dfrac{d_x + d_y}{2}, \\qquad u_0 = 2\\,(a + b), \\qquad u_1 = u_0 + 2\\pi \\cdot 2d"
+      ],
+      "einsetzen": [
+       "d_x = #hcm:1# - 3{,}5 - 0{,}8 = #dxcm:1#, \\quad d_y = #dycm:1#, \\quad d = #dcm:1#\\,\\mathrm{cm}",
+       "u_0 = 2 \\cdot (#acm:0# + #bcm:0#) = #u0:0#\\,\\mathrm{cm}, \\qquad u_1 = #u0m:2# + 4\\pi \\cdot #d:3# = #u1:3#\\,\\mathrm{m}"
+      ],
+      "pruefen": [
+       {
+        "id": "u1",
+        "label": "u_1",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "hcm",
+        "expr": "h*100",
+        "d": 1
+       },
+       {
+        "id": "dxcm",
+        "expr": "hcm - 4.3",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "dxcm - 1.6",
+        "d": 1
+       },
+       {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 1
+       },
+       {
+        "id": "d",
+        "expr": "dcm/100",
+        "d": 3
+       },
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "acm",
+        "expr": "a*100",
+        "d": 0
+       },
+       {
+        "id": "bcm",
+        "expr": "b*100",
+        "d": 0
+       },
+       {
+        "id": "u0",
+        "expr": "2*(acm + bcm)",
+        "d": 0
+       },
+       {
+        "id": "u0m",
+        "expr": "u0/100",
+        "d": 2
+       },
+       {
+        "id": "u1",
+        "expr": "u0m + 4*Math.PI*d",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.1 Einwirkung",
+      "seite": 332,
+      "titel": "Durchstanzbeanspruchung",
+      "skript": "Skript Durchstanzen Teil 7, Folie 10",
+      "frage": "Berechne $\\beta V_{Ed}$ und $v_{Ed}$.",
+      "formel": [
+       "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
+      ],
+      "einsetzen": [
+       "\\beta V_{Ed} = #beta:3# \\cdot #VEdMN:3# = #bV:4#\\,\\mathrm{MN}, \\qquad v_{Ed} = \\dfrac{#bV:4#}{#u1:3# \\cdot #d:3#} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "VEdMN",
+        "expr": "VEd/1000",
+        "d": 3
+       },
+       {
+        "id": "bV",
+        "expr": "beta*VEdMN",
+        "d": 4
+       },
+       {
+        "id": "vEd",
+        "expr": "bV/(u1*d)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.2 Widerstände",
+      "seite": 332,
+      "titel": "Widerstand ohne Durchstanzbewehrung",
+      "skript": "Skript Durchstanzen Teil 7, Folie 11–13",
+      "frage": "Berechne $k$, $v_{min}$, $v_{Rd,c}$ und $V_{Rd,c} = v_{Rd,c}\\,u_1\\,d$.",
+      "formel": [
+       "v_{Rd,c} = 0{,}12\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min}, \\qquad V_{Rd,c} = v_{Rd,c}\\,u_1\\,d"
+      ],
+      "einsetzen": [
+       "k = 1 + \\sqrt{200/#dmm:0#} = #k:3#, \\qquad v_{min} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = 0{,}12 \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       "V_{Rd,c} = #vRc:3# \\cdot #u1:3# \\cdot #d:3# = #VRc:3#\\,\\mathrm{MN}",
+       {
+        "wenn": "bV > VRc",
+        "t": "\\beta V_{Ed} = #bV:3# > V_{Rd,c} \\;\\Rightarrow\\; \\text{Durchstanzbewehrung erforderlich}"
+       },
+       {
+        "wenn": "bV <= VRc",
+        "t": "\\beta V_{Ed} = #bV:3# \\le V_{Rd,c} \\quad\\checkmark\\ \\text{ohne Durchstanzbewehrung}"
+       }
+      ],
+      "notiz": "Das Skript rechnet mit ρ_l = 0,014. Mit den genannten 9 cm²/m ergäbe sich nur etwa 0,0036 – der Wert 0,014 setzt deutlich mehr obere Bewehrung voraus. Er ist hier als Regler einstellbar.",
+      "pruefen": [
+       {
+        "id": "VRc",
+        "label": "V_{Rd,c}",
+        "einheit": "MN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(0.12*k*Math.cbrt(100*rho*fck), vmin)",
+        "d": 3
+       },
+       {
+        "id": "VRc",
+        "expr": "vRc*u1*d",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.2 Widerstände",
+      "seite": 332,
+      "titel": "Maximaler Widerstand mit Dübelleisten",
+      "skript": "Skript Durchstanzen Teil 7, Folie 14",
+      "frage": "Prüfe $\\beta V_{Ed} \\le V_{Rd,max}$ mit $k_{max} = 1{,}96$ aus der Zulassung.",
+      "formel": [
+       "v_{Rd,max} = k_{max}\\,v_{Rd,c}, \\qquad V_{Rd,max} = v_{Rd,max}\\,u_1\\,d"
+      ],
+      "einsetzen": [
+       "v_{Rd,max} = 1{,}96 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}, \\qquad V_{Rd,max} = #vmax:3# \\cdot #u1:3# \\cdot #d:3# = #VRmax:3#\\,\\mathrm{MN}",
+       {
+        "wenn": "bV <= VRmax",
+        "t": "#bV:3# \\le #VRmax:3# \\quad\\checkmark"
+       },
+       {
+        "wenn": "bV > VRmax",
+        "t": "#bV:3# > #VRmax:3# \\;\\Rightarrow\\; \\text{auch mit Dübelleisten nicht ausreichend}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "VRmax",
+        "label": "V_{Rd,max}",
+        "einheit": "MN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmax",
+        "expr": "kmax*vRc",
+        "d": 3
+       },
+       {
+        "id": "VRmax",
+        "expr": "vmax*u1*d",
+        "d": 3
+       },
+       {
+        "id": "etaMax",
+        "expr": "bV/VRmax",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.3 Doppelkopfbolzen",
+      "seite": 333,
+      "titel": "Doppelkopfbolzen im Bereich C",
+      "skript": "Skript Durchstanzen Teil 7, Folie 16–18",
+      "frage": "Bestimme die Mindestanzahl der Bolzen im Bereich C und weise die Wahl mit 8 Leisten nach ($\\eta = 1{,}05$, $\\gamma_s = 1{,}15$).",
+      "formel": [
+       "x = \\dfrac{4\\,\\gamma_s\\,\\eta\\,\\beta V_{Ed}}{d_A^2\\,\\pi\\,f_{yk}}, \\qquad V_{Rd,sy} = m_c\\,n_c\\,\\dfrac{A_A\\,f_{yd}}{\\eta}"
+      ],
+      "einsetzen": [
+       "x = \\dfrac{4 \\cdot 1{,}15 \\cdot 1{,}05 \\cdot #bVkN:1# \\cdot 10^3}{#dA:0#^2 \\cdot \\pi \\cdot 500} = #x:2# \\;\\Rightarrow\\; #nB:0#\\ \\text{Bolzen: } m_c = 8,\\ n_c = #nc:0#",
+       "V_{Rd,sy} = 8 \\cdot #nc:0# \\cdot \\dfrac{#AA:2# \\cdot 0{,}0435}{1{,}05} = #VRsy:3#\\,\\mathrm{MN} \\ge #bV:3#\\,\\mathrm{MN}\\ \\checkmark"
+      ],
+      "pruefen": [
+       {
+        "id": "x",
+        "label": "x",
+        "einheit": "Bolzen"
+       },
+       {
+        "id": "VRsy",
+        "label": "V_{Rd,sy}",
+        "einheit": "MN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "bVkN",
+        "expr": "bV*1000",
+        "d": 1
+       },
+       {
+        "id": "x",
+        "expr": "4*1.15*etaZ*bVkN*1000/(dA*dA*Math.PI*500)",
+        "d": 2
+       },
+       {
+        "id": "nc",
+        "expr": "Math.ceil(Math.ceil(x - 1e-9)/8)",
+        "d": 0
+       },
+       {
+        "id": "nB",
+        "expr": "8*nc",
+        "d": 0
+       },
+       {
+        "id": "AA",
+        "expr": "Math.PI*dA*dA/400",
+        "d": 2
+       },
+       {
+        "id": "VRsy",
+        "expr": "8*nc*AA*0.0435/etaZ",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.3 Doppelkopfbolzen",
+      "seite": 334,
+      "titel": "Äußerer Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 7, Folie 19–21",
+      "frage": "Bestimme $v_{Rd,c,out}$ (Vorfaktor 0,10), $u_{out}$ und $r_{out}$.",
+      "formel": [
+       "v_{Rd,c,out} = 0{,}10\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3}, \\quad u_{out} = \\dfrac{\\beta V_{Ed}}{v_{Rd,c,out}\\,d}, \\quad r_{out} = \\dfrac{u_{out} - u_0}{2\\pi}"
+      ],
+      "einsetzen": [
+       "v_{Rd,c,out} = 0{,}10 \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vout:3#\\,\\mathrm{MN/m^2}",
+       "u_{out} = \\dfrac{#bV:4#}{#vout:3# \\cdot #d:3#} = #uout:2#\\,\\mathrm{m}, \\qquad r_{out} = \\dfrac{#uout:2# - #u0m:2#}{2\\pi} = #rout:3#\\,\\mathrm{m}"
+      ],
+      "pruefen": [
+       {
+        "id": "uout",
+        "label": "u_{out}",
+        "einheit": "m"
+       },
+       {
+        "id": "rout",
+        "label": "r_{out}",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vout",
+        "expr": "Math.max(0.1*k*Math.cbrt(100*rho*fck), 0)",
+        "d": 3
+       },
+       {
+        "id": "uout",
+        "expr": "bV/(vout*d)",
+        "d": 3
+       },
+       {
+        "id": "rout",
+        "expr": "(uout - u0m)/(2*Math.PI)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.4 Konstruktion",
+      "seite": 334,
+      "titel": "Reihen und radiale Abstände",
+      "skript": "Skript Durchstanzen Teil 7, Folie 22–24",
+      "frage": "Bestimme die Anzahl der Reihen und prüfe, ob die zweite Reihe noch im Bereich C ($\\le 1{,}125d$) liegt.",
+      "formel": [
+       "n = 1 + \\dfrac{r_{out} - 0{,}5d - 1{,}5d}{0{,}75d}, \\qquad s_0 + s_r \\le 1{,}125\\,d"
+      ],
+      "einsetzen": [
+       "n = 1 + \\dfrac{#rout:3# - 2 \\cdot #d:3#}{0{,}75 \\cdot #d:3#} = #n0:2# \\;\\Rightarrow\\; n = #n:0#",
+       "s_0 = 0{,}5d = #s0a:1#\\,\\mathrm{cm},\\ s_r = #sra:1#\\,\\mathrm{cm}: \\quad s_0 + s_r = #sum:1#\\,\\mathrm{cm}",
+       {
+        "wenn": "sum > 112.5*d",
+        "t": "> 1{,}125\\,d = #c1125:1#\\,\\mathrm{cm} \\;\\Rightarrow\\; s_0 = 0{,}45d = #s0cm:1#\\,\\mathrm{cm},\\ s_r = 0{,}675d = #srcm:1#\\,\\mathrm{cm}"
+       },
+       {
+        "wenn": "sum <= 112.5*d",
+        "t": "\\le 1{,}125\\,d = #c1125:1#\\,\\mathrm{cm}\\ \\checkmark"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "n",
+        "label": "n",
+        "einheit": "Reihen"
+       }
+      ],
+      "werte": [
+       {
+        "id": "n0",
+        "expr": "1 + (rout - 2*d)/(0.75*d)",
+        "d": 2
+       },
+       {
+        "id": "n",
+        "expr": "Math.min(8, Math.max(2, Math.ceil(n0 - 1e-9)))",
+        "d": 0
+       },
+       {
+        "id": "s0a",
+        "expr": "50*d",
+        "d": 1
+       },
+       {
+        "id": "sra",
+        "expr": "Math.max(1, (rout - 2*d)/(n - 1)*100)",
+        "d": 1
+       },
+       {
+        "id": "sum",
+        "expr": "s0a + sra",
+        "d": 1
+       },
+       {
+        "id": "c1125",
+        "expr": "112.5*d",
+        "d": 1
+       },
+       {
+        "id": "s0cm",
+        "expr": "sum > c1125 ? 45*d : s0a",
+        "d": 1
+       },
+       {
+        "id": "srcm",
+        "expr": "sum > c1125 ? 67.5*d : sra",
+        "d": 1
+       },
+       {
+        "id": "s0",
+        "expr": "s0cm/100",
+        "d": 3
+       },
+       {
+        "id": "sr",
+        "expr": "srcm/100",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "7.8.4 Konstruktion",
+      "seite": 335,
+      "titel": "Mindestmoment und Kollapsbewehrung",
+      "skript": "Skript Durchstanzen Teil 7, Folie 25–26",
+      "frage": "Bestimme das Mindestmoment ($\\eta = 0{,}125$) mit Bewehrung und die Kollapsbewehrung aus Ø20.",
+      "formel": [
+       "m_{Ed} = 0{,}125\\,V_{Ed}, \\quad a_s = \\dfrac{m_{Ed}}{0{,}9\\,d\\,f_{yd}}, \\qquad A_{s} = \\dfrac{V_{Ek}}{f_{yk}},\\ V_{Ek} = (25h + g_{k2} + q_k)\\,A_{LE}"
+      ],
+      "einsetzen": [
+       "m_{Ed} = 0{,}125 \\cdot #VEd:0# = #mEd:1#\\,\\mathrm{kNm/m} \\;\\Rightarrow\\; a_s = #asm:1#\\,\\mathrm{cm^2/m}",
+       "V_{Ek} = #ek:2# \\cdot 27{,}66 = #VEk:0#\\,\\mathrm{kN}, \\quad A_{s,erf} = #AsK:1#\\,\\mathrm{cm^2} \\;\\Rightarrow\\; #nK:0#\\,\\varnothing 20 = #AsKg:1#\\,\\mathrm{cm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "asm",
+        "label": "a_s",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "mEd",
+        "expr": "0.125*VEd",
+        "d": 1
+       },
+       {
+        "id": "asm",
+        "expr": "mEd*100/(0.9*dcm*43.5)",
+        "d": 1
+       },
+       {
+        "id": "ek",
+        "expr": "25*h + gk2 + qk",
+        "d": 2
+       },
+       {
+        "id": "VEk",
+        "expr": "ek*ALE",
+        "d": 0
+       },
+       {
+        "id": "AsK",
+        "expr": "VEk/50",
+        "d": 1
+       },
+       {
+        "id": "nK",
+        "expr": "Math.max(2, 2*Math.ceil(Math.ceil(AsK/3.142 - 1e-9)/2))",
+        "d": 0
+       },
+       {
+        "id": "AsKg",
+        "expr": "nK*3.142",
+        "d": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tiefgarage",
+    "titel": "Tiefgarage: Innenstütze mit Bügeln",
+    "system": "stanz_innen",
+    "untertitel": "Durchstanznachweis einer Tiefgaragendecke mit vier Bügelreihen",
+    "quelle": "Vorlesungsbeispiel Tiefgarage",
+    "auflage": "Betonbau IV",
+    "abschnitt": "Folien 16–29",
+    "kap": "TG",
+    "wortlaut": {
+     "quelle": "Vorlesung",
+     "wert": "Vorlesungswert",
+     "werte": "Vorlesungswerte",
+     "hinweis": "Hinweis zur Vorlesung",
+     "seite": "Folie"
+    },
+    "abb2": "Erforderliche Bügelfläche je Reihe",
+    "aufgabe": "Flachdecke einer Tiefgarage, $h = 30\\,\\mathrm{cm}$, C25/30, Stützenraster $7{,}0 \\times 6{,}0\\,\\mathrm{m}$, Innenstützen 30/30 cm, $c_{nom} = 35\\,\\mathrm{mm}$. Ständig $9{,}5$, Nutzlast Pkw $2{,}5\\,\\mathrm{kN/m^2}$. Die obere Bewehrung über der Stütze stammt aus der Biegebemessung (gemittelt über Stütz- und Gurtstreifen). Gesucht ist der Durchstanznachweis mit Bügelbewehrung nach DIN EN 1992-1-1.",
+    "fest": [
+     [
+      "Beton",
+      "C25/30"
+     ],
+     [
+      "Stütze",
+      "Innenstütze 30/30 cm"
+     ],
+     [
+      "Bewehrung",
+      "B500, oben Ø16, Bügel Ø12"
+     ],
+     [
+      "Raster",
+      "7,0 × 6,0 m"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C25/30",
+      "werte": [
+       "C20/25",
+       "C25/30",
+       "C30/37",
+       "C35/45"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "c",
+      "label": "Stützenbreite $b$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "lx",
+      "label": "Stützweite $l_x$",
+      "einheit": "m",
+      "wert": 7.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "ly",
+      "label": "Stützweite $l_y$",
+      "einheit": "m",
+      "wert": 6.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gk",
+      "label": "Ständige Last $g_k$",
+      "einheit": "kN/m²",
+      "wert": 9.5,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "qk",
+      "label": "Nutzlast $q_k$",
+      "einheit": "kN/m²",
+      "wert": 2.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "asx",
+      "label": "Obere Bewehrung $a_{s,x}$",
+      "einheit": "cm²/m",
+      "wert": 13.1,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "asy",
+      "label": "Obere Bewehrung $a_{s,y}$",
+      "einheit": "cm²/m",
+      "wert": 11.7,
+      "step": 0.1,
+      "d": 1
+     }
+    ],
+    "konstanten": {},
+    "ergebnisse": [
+     {
+      "titel": "Einwirkung",
+      "wert": "vEd",
+      "d": 3,
+      "einheit": "MN/m²",
+      "sub": "$V_{Ed} = #VEd:1#\\,\\mathrm{kN}$, $\\beta = #beta:2#$"
+     },
+     {
+      "titel": "Maximalwiderstand",
+      "wert": "etaMax",
+      "d": 2,
+      "eta": "etaMax",
+      "einheit": "",
+      "sub": "$v_{Rd,max} = #vmax:3#\\,\\mathrm{MN/m^2}$"
+     },
+     {
+      "titel": "Grundwert der Bügel",
+      "wert": "Asw",
+      "d": 2,
+      "einheit": "cm²",
+      "sub": "Reihe 1: $#A1:1#\\,\\mathrm{cm^2}$"
+     },
+     {
+      "titel": "Bügelreihen",
+      "wert": "n",
+      "d": 0,
+      "einheit": "",
+      "sub": "$u_{out} = #uout:2#\\,\\mathrm{m}$"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "Einwirkung und Rundschnitt",
+      "seite": 16,
+      "titel": "Stützenkraft der Innenstütze",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 16",
+      "frage": "Bestimme die Bemessungsquerkraft der Innenstütze aus der Fläche $l_x \\cdot l_y$.",
+      "formel": [
+       "V_{Ed} = (1{,}35\\,g_k + 1{,}5\\,q_k)\\,l_x\\,l_y"
+      ],
+      "einsetzen": [
+       "V_{Ed} = (1{,}35 \\cdot #gk:1# + 1{,}5 \\cdot #qk:2#)\\,\\mathrm{kN/m^2} \\cdot #lx:2# \\cdot #ly:2#\\,\\mathrm{m^2} = #VEd:1#\\,\\mathrm{kN}"
+      ],
+      "pruefen": [
+       {
+        "id": "VEd",
+        "label": "V_{Ed}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "VEd",
+        "expr": "(1.35*gk + 1.5*qk)*lx*ly",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "Einwirkung und Rundschnitt",
+      "seite": 17,
+      "titel": "Lasterhöhungsfaktor",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 17",
+      "frage": "Prüfe, ob der konstante Faktor $\\beta = 1{,}1$ für die Innenstütze gilt.",
+      "formel": [
+       "0{,}8 \\le \\dfrac{l_x}{l_y} \\le 1{,}25 \\;\\Rightarrow\\; \\beta = 1{,}1"
+      ],
+      "einsetzen": [
+       "\\dfrac{l_x}{l_y} = \\dfrac{#lx:2#}{#ly:2#} = #v:2#",
+       {
+        "wenn": "v >= 0.8 - 1e-9 && v <= 1.25 + 1e-9",
+        "t": "\\quad\\checkmark\\ \\beta = 1{,}1"
+       },
+       {
+        "wenn": "!(v >= 0.8 - 1e-9 && v <= 1.25 + 1e-9)",
+        "t": "\\quad\\text{außerhalb – genaueres Verfahren nötig (hier weiter mit 1,1)}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "v",
+        "label": "l_x/l_y",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "v",
+        "expr": "lx/ly",
+        "d": 2
+       },
+       {
+        "id": "beta",
+        "expr": "1.1",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "Einwirkung und Rundschnitt",
+      "seite": 18,
+      "titel": "Nutzhöhe und Rundschnitt",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 18–19",
+      "frage": "Bestimme $d_x$, $d_y$ (Ø16, $c_{nom} = 35\\,\\mathrm{mm}$), $d$, $u_1$ und $v_{Ed}$.",
+      "formel": [
+       "d = \\dfrac{d_x + d_y}{2}, \\qquad u_1 = 4b + 2\\pi \\cdot 2d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
+      ],
+      "einsetzen": [
+       "d_x = #hcm:1# - 3{,}5 - 0{,}8 = #dxcm:1#\\,\\mathrm{cm}, \\quad d_y = #dycm:1#\\,\\mathrm{cm}, \\quad d = #dcm:1#\\,\\mathrm{cm}",
+       "u_1 = 4 \\cdot #ccm:0# + 4\\pi \\cdot #dcm:1# = #u1cm:1#\\,\\mathrm{cm}, \\qquad v_{Ed} = \\dfrac{1{,}1 \\cdot #VEdMN:4#}{#u1:3# \\cdot #d:3#} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "u1cm",
+        "label": "u_1",
+        "einheit": "cm"
+       },
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "hcm",
+        "expr": "h*100",
+        "d": 1
+       },
+       {
+        "id": "dxcm",
+        "expr": "hcm - 4.3",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "dxcm - 1.6",
+        "d": 1
+       },
+       {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 1
+       },
+       {
+        "id": "d",
+        "expr": "dcm/100",
+        "d": 3
+       },
+       {
+        "id": "ccm",
+        "expr": "c*100",
+        "d": 0
+       },
+       {
+        "id": "u1cm",
+        "expr": "4*ccm + 4*Math.PI*dcm",
+        "d": 1
+       },
+       {
+        "id": "u1",
+        "expr": "u1cm/100",
+        "d": 3
+       },
+       {
+        "id": "VEdMN",
+        "expr": "VEd/1000",
+        "d": 4
+       },
+       {
+        "id": "vEd",
+        "expr": "beta*VEdMN/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "u0d",
+        "expr": "4*ccm/dcm",
+        "d": 2
+       },
+       {
+        "id": "CRd",
+        "expr": "u0d >= 4 ? 0.12 : 0.12*(0.1*u0d + 0.6)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "Widerstand ohne und Maximalwert",
+      "seite": 20,
+      "titel": "Längsbewehrungsgrad und Maßstabsfaktor",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 20–21",
+      "frage": "Bestimme den Maßstabsfaktor $k$ und den Längsbewehrungsgrad $\\rho_l$.",
+      "formel": [
+       "k = 1 + \\sqrt{200/d} \\le 2{,}0, \\qquad \\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le \\min(0{,}02;\\ 0{,}5\\,f_{cd}/f_{yd})"
+      ],
+      "einsetzen": [
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k:3#",
+       "\\rho_{lx} = \\dfrac{#asx:1#}{100 \\cdot #dxcm:1#} = #rx:4#, \\quad \\rho_{ly} = \\dfrac{#asy:1#}{100 \\cdot #dycm:1#} = #ry:4#, \\quad \\rho_l = \\sqrt{\\rho_{lx}\\rho_{ly}} = #rho:4#"
+      ],
+      "pruefen": [
+       {
+        "id": "k",
+        "label": "k",
+        "einheit": ""
+       },
+       {
+        "id": "rho",
+        "label": "\\rho_l",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "rx",
+        "expr": "asx/(100*dxcm)",
+        "d": 4
+       },
+       {
+        "id": "ry",
+        "expr": "asy/(100*dycm)",
+        "d": 4
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(Math.sqrt(rx*ry), 0.02, 0.5*0.85*fck/1.5/435)",
+        "d": 4
+       }
+      ],
+      "notiz": "Die Bewehrung ist über Stütz- und Gurtstreifen gemittelt: a_s,x = (16,08 + 10,05)/2 = 13,1 und a_s,y = (13,4 + 10,05)/2 = 11,7 cm²/m. Im Skript steht bei v_min der Vorfaktor 0,525 statt 0,0525 – gerechnet ist richtig (0,458)."
+     },
+     {
+      "abschnitt": "Widerstand ohne und Maximalwert",
+      "seite": 20,
+      "titel": "Durchstanzwiderstand ohne Durchstanzbewehrung",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 20–21",
+      "frage": "Berechne $v_{min}$ und $v_{Rd,c}$ und vergleiche mit $v_{Ed}$.",
+      "formel": [
+       "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min} = \\dfrac{0{,}0525}{1{,}5}\\,k^{3/2}\\,f_{ck}^{1/2}"
+      ],
+      "einsetzen": [
+       "v_{min} = 0{,}035 \\cdot #k:3#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = #CRd:3# \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc0:3# \\;\\Rightarrow\\; v_{Rd,c} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} = #vEd:3# \\le v_{Rd,c} \\quad\\checkmark\\ \\text{keine Durchstanzbewehrung nötig}"
+       },
+       {
+        "wenn": "vEd > vRc",
+        "t": "v_{Ed} = #vEd:3# > v_{Rd,c} = #vRc:3# \\;\\Rightarrow\\; \\text{Durchstanzbewehrung erforderlich}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc0",
+        "expr": "CRd*k*Math.cbrt(100*rho*fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(vRc0, vmin)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "Widerstand ohne und Maximalwert",
+      "seite": 22,
+      "titel": "Maximaler Durchstanzwiderstand",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 22",
+      "frage": "Prüfe $v_{Ed} \\le v_{Rd,max} = 1{,}4\\,v_{Rd,c}$.",
+      "formel": [
+       "v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
+      ],
+      "einsetzen": [
+       "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vmax",
+        "t": "v_{Ed} = #vEd:3# \\le #vmax:3# \\quad\\checkmark"
+       },
+       {
+        "wenn": "vEd > vmax",
+        "t": "v_{Ed} = #vEd:3# > #vmax:3# \\;\\Rightarrow\\; \\text{Bügel reichen nicht}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vmax",
+        "label": "v_{Rd,max}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmax",
+        "expr": "1.4*vRc",
+        "d": 3
+       },
+       {
+        "id": "etaMax",
+        "expr": "vEd/vmax",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "Durchstanzbügel nach Norm",
+      "seite": 23,
+      "titel": "Grundwert der Bügelbewehrung",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 23–24",
+      "frage": "Berechne $f_{ywd,ef}$ und $A_{sw}$ mit $s_r = 0{,}75\\,d$.",
+      "formel": [
+       "A_{sw} = \\dfrac{v_{Ed} - 0{,}75\\,v_{Rd,c}}{1{,}5\\,\\dfrac{d}{s_r}\\,f_{ywd,ef}\\,\\dfrac{1}{u_1\\,d}}, \\qquad f_{ywd,ef} = 250 + 0{,}25\\,d"
+      ],
+      "einsetzen": [
+       "s_r = 0{,}75 \\cdot #dmm:0# = #srmm:0#\\,\\mathrm{mm}, \\qquad f_{ywd,ef} = 250 + 0{,}25 \\cdot #dmm:0# = #fy:1#\\,\\mathrm{N/mm^2}",
+       "A_{sw} = \\dfrac{#vEd:3# - 0{,}75 \\cdot #vRc:3#}{1{,}5 \\cdot \\frac{1}{0{,}75} \\cdot #fy:1# \\cdot \\frac{1}{#u1:3# \\cdot #d:3#}} = #Asw:2#\\,\\mathrm{cm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "Asw",
+        "label": "A_{sw}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "srmm",
+        "expr": "0.75*dmm",
+        "d": 0
+       },
+       {
+        "id": "sr",
+        "expr": "srmm/1000",
+        "d": 3
+       },
+       {
+        "id": "s0",
+        "expr": "0.5*d",
+        "d": 3
+       },
+       {
+        "id": "fy",
+        "expr": "Math.min(435, 250 + 0.25*dmm)",
+        "d": 1
+       },
+       {
+        "id": "Asw",
+        "expr": "Math.max(0, vEd - 0.75*vRc)/(1.5/0.75*fy/(u1*d))*1e4",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "Durchstanzbügel nach Norm",
+      "seite": 27,
+      "titel": "Äußerer Rundschnitt und Anzahl der Reihen",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 27",
+      "frage": "Bestimme $u_{out}$ mit dem abgeminderten Widerstand und die Anzahl der Bügelreihen.",
+      "formel": [
+       "u_{out} = \\dfrac{\\beta V_{Ed}}{\\frac{0{,}15}{0{,}18}\\,v_{Rd,c}\\,d}, \\qquad s_{out} = \\dfrac{u_{out} - 4b}{2\\pi}, \\qquad n \\ge \\dfrac{s_{out} - 2d}{0{,}75d} + 1"
+      ],
+      "einsetzen": [
+       "u_{out} = \\dfrac{1{,}1 \\cdot #VEdMN:4#}{0{,}833 \\cdot #vRc:3# \\cdot #d:3#} = #uout:2#\\,\\mathrm{m}, \\qquad s_{out} = \\dfrac{#uout:2# - 4 \\cdot #c:2#}{2\\pi} = #rout:2#\\,\\mathrm{m}",
+       "n \\ge \\dfrac{#rout:2# - 2 \\cdot #d:3#}{0{,}75 \\cdot #d:3#} + 1 = #n0:2# \\;\\Rightarrow\\; n = #n:0#"
+      ],
+      "pruefen": [
+       {
+        "id": "uout",
+        "label": "u_{out}",
+        "einheit": "m"
+       },
+       {
+        "id": "n",
+        "label": "n",
+        "einheit": "Reihen"
+       }
+      ],
+      "werte": [
+       {
+        "id": "uout",
+        "expr": "beta*VEdMN/(0.15/0.18*vRc*d)",
+        "d": 2
+       },
+       {
+        "id": "rout",
+        "expr": "(uout - 4*c)/(2*Math.PI)",
+        "d": 3
+       },
+       {
+        "id": "n0",
+        "expr": "(rout - 2*d)/(0.75*d) + 1",
+        "d": 2
+       },
+       {
+        "id": "n",
+        "expr": "Math.min(8, Math.max(2, Math.ceil(n0 - 1e-9)))",
+        "d": 0
+       }
+      ]
+     },
+     {
+      "abschnitt": "Durchstanzbügel nach Norm",
+      "seite": 25,
+      "titel": "Bügel je Reihe",
+      "skript": "Vorlesungsbeispiel Tiefgarage, Folie 25–29",
+      "frage": "Bestimme die Bügelfläche je Reihe ($s_0 = 0{,}5d$) und die Anzahl der Schenkel Ø12 ($\\le 0{,}05d$).",
+      "formel": [
+       "A_{sw,1} = 2{,}5\\,A_{sw}, \\quad A_{sw,2} = 1{,}4\\,A_{sw}, \\quad A_{sw,i} = A_{sw}, \\qquad n_{Schenkel} = \\lceil A_{sw,i}/1{,}13 \\rceil \\ \\text{(gerade)}"
+      ],
+      "einsetzen": [
+       "u_i = 4c + 2\\pi\\,r_i",
+       {
+        "wenn": "n >= 1",
+        "t": "\\text{Reihe 1: } r = #r1:3#\\,\\mathrm{m},\\ A_{sw} = 2{,}5 \\cdot #Asw:2# = #A1:2#\\,\\mathrm{cm^2},\\ u = #uR1:3#\\,\\mathrm{m},\\ a_{sw} = #a1:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 2",
+        "t": "\\text{Reihe 2: } r = #r2:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}4 \\cdot #Asw:2# = #A2:2#\\,\\mathrm{cm^2},\\ u = #uR2:3#\\,\\mathrm{m},\\ a_{sw} = #a2:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 3",
+        "t": "\\text{Reihe 3: } r = #r3:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A3:2#\\,\\mathrm{cm^2},\\ u = #uR3:3#\\,\\mathrm{m},\\ a_{sw} = #a3:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 4",
+        "t": "\\text{Reihe 4: } r = #r4:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A4:2#\\,\\mathrm{cm^2},\\ u = #uR4:3#\\,\\mathrm{m},\\ a_{sw} = #a4:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 5",
+        "t": "\\text{Reihe 5: } r = #r5:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A5:2#\\,\\mathrm{cm^2},\\ u = #uR5:3#\\,\\mathrm{m},\\ a_{sw} = #a5:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 6",
+        "t": "\\text{Reihe 6: } r = #r6:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A6:2#\\,\\mathrm{cm^2},\\ u = #uR6:3#\\,\\mathrm{m},\\ a_{sw} = #a6:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 7",
+        "t": "\\text{Reihe 7: } r = #r7:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A7:2#\\,\\mathrm{cm^2},\\ u = #uR7:3#\\,\\mathrm{m},\\ a_{sw} = #a7:2#\\,\\mathrm{cm^2/m}"
+       },
+       {
+        "wenn": "n >= 8",
+        "t": "\\text{Reihe 8: } r = #r8:3#\\,\\mathrm{m},\\ A_{sw} = 1{,}0 \\cdot #Asw:2# = #A8:2#\\,\\mathrm{cm^2},\\ u = #uR8:3#\\,\\mathrm{m},\\ a_{sw} = #a8:2#\\,\\mathrm{cm^2/m}"
+       },
+       "\\text{Reihe 1: } #nS1:0# \\text{ Schenkel Ø12}, \\quad \\text{Reihe 2: } #nS2:0#, \\quad \\text{ab Reihe 3: } #nS3:0#"
+      ],
+      "notiz": "Reihe 1: Das Skript wählt 12 Schenkel (13,6 cm²) für 13,5 cm²; mit ungerundetem A_sw = 5,44 cm² sind es 13,6 cm² – knapp, daher hier 14. Für die Reihen 3 und 4 wählt das Skript nur 2 Bügel Ø12 (4 Schenkel = 4,5 cm²) gewählt, erforderlich sind aber 5,4 cm² – mit 6 Schenkeln (6,8 cm²) ist es erfüllt. Die Mindestbewehrung (2,0 bis 5,4 cm²) ist nicht maßgebend.",
+      "pruefen": [
+       {
+        "id": "A1",
+        "label": "A_{sw,1}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "r1",
+        "expr": "s0 + 0*sr",
+        "d": 3
+       },
+       {
+        "id": "A1",
+        "expr": "2.5*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR1",
+        "expr": "4*c + 2*Math.PI*r1",
+        "d": 3
+       },
+       {
+        "id": "a1",
+        "expr": "A1/uR1",
+        "d": 2
+       },
+       {
+        "id": "r2",
+        "expr": "s0 + 1*sr",
+        "d": 3
+       },
+       {
+        "id": "A2",
+        "expr": "1.4*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR2",
+        "expr": "4*c + 2*Math.PI*r2",
+        "d": 3
+       },
+       {
+        "id": "a2",
+        "expr": "A2/uR2",
+        "d": 2
+       },
+       {
+        "id": "r3",
+        "expr": "s0 + 2*sr",
+        "d": 3
+       },
+       {
+        "id": "A3",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR3",
+        "expr": "4*c + 2*Math.PI*r3",
+        "d": 3
+       },
+       {
+        "id": "a3",
+        "expr": "A3/uR3",
+        "d": 2
+       },
+       {
+        "id": "r4",
+        "expr": "s0 + 3*sr",
+        "d": 3
+       },
+       {
+        "id": "A4",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR4",
+        "expr": "4*c + 2*Math.PI*r4",
+        "d": 3
+       },
+       {
+        "id": "a4",
+        "expr": "A4/uR4",
+        "d": 2
+       },
+       {
+        "id": "r5",
+        "expr": "s0 + 4*sr",
+        "d": 3
+       },
+       {
+        "id": "A5",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR5",
+        "expr": "4*c + 2*Math.PI*r5",
+        "d": 3
+       },
+       {
+        "id": "a5",
+        "expr": "A5/uR5",
+        "d": 2
+       },
+       {
+        "id": "r6",
+        "expr": "s0 + 5*sr",
+        "d": 3
+       },
+       {
+        "id": "A6",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR6",
+        "expr": "4*c + 2*Math.PI*r6",
+        "d": 3
+       },
+       {
+        "id": "a6",
+        "expr": "A6/uR6",
+        "d": 2
+       },
+       {
+        "id": "r7",
+        "expr": "s0 + 6*sr",
+        "d": 3
+       },
+       {
+        "id": "A7",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR7",
+        "expr": "4*c + 2*Math.PI*r7",
+        "d": 3
+       },
+       {
+        "id": "a7",
+        "expr": "A7/uR7",
+        "d": 2
+       },
+       {
+        "id": "r8",
+        "expr": "s0 + 7*sr",
+        "d": 3
+       },
+       {
+        "id": "A8",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR8",
+        "expr": "4*c + 2*Math.PI*r8",
+        "d": 3
+       },
+       {
+        "id": "a8",
+        "expr": "A8/uR8",
+        "d": 2
+       },
+       {
+        "id": "nS1",
+        "expr": "2*Math.ceil(Math.ceil(A1/1.131 - 1e-9)/2)",
+        "d": 0
+       },
+       {
+        "id": "nS2",
+        "expr": "2*Math.ceil(Math.ceil(A2/1.131 - 1e-9)/2)",
+        "d": 0
+       },
+       {
+        "id": "nS3",
+        "expr": "2*Math.ceil(Math.ceil(A3/1.131 - 1e-9)/2)",
+        "d": 0
+       }
+      ]
+     }
+    ]
    }
   ]
  },
