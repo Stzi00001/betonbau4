@@ -4007,7 +4007,7 @@
      "seite": "Seite"
     },
     "abb2": "Bemessungsmomente y-Richtung je Streifen",
-    "aufgabe": "Decke im Innern eines Bürogebäudes (Geschosshöhe 3,50 m), C40/50, $h = 28\\,\\mathrm{cm}$, $c_{nom} = 30\\,\\mathrm{mm}$. Raster in $x$: 4 × 7,50 m (Achsen A–E, Achse E Wand $t = 30\\,\\mathrm{cm}$), in $y$: 6,00 + 7,50 + 7,50 m (Achsen 1–4, in 1 und 4 Randunterzug ohne Einspannung). Randstützen 40/40, Mittelstützen 40/70 cm. Lasten $g_k = 9{,}5$ (Platte, Belag, Installation, Trennwände) und $q_k = 3{,}0\\,\\mathrm{kN/m^2}$. Mit dem Gurtstreifenverfahren sind die Plattenmomente zu bestimmen und zu bemessen; danach folgen Stützenkräfte, Mindestmomente und das Durchstanzen an 3/B.",
+    "aufgabe": "Decke im Innern eines Bürogebäudes (Geschosshöhe 3,50 m), C40/50, $h = 28\\,\\mathrm{cm}$, $c_{nom} = 30\\,\\mathrm{mm}$. Raster in $x$: 4 × 7,50 m (Achsen A–E, Achse E Wand $t = 30\\,\\mathrm{cm}$), in $y$: 6,00 + 7,50 + 7,50 m (Achsen 1–4, in 1 und 4 Randunterzug ohne Einspannung). Randstützen 40/40, Mittelstützen 40/70 cm. Lasten $g_k = 9{,}5$ (Platte, Belag, Installation, Trennwände) und $q_k = 3{,}0\\,\\mathrm{kN/m^2}$. Mit dem Gurtstreifenverfahren sind die Plattenmomente zu bestimmen und zu bemessen; danach folgen Stützenkräfte, Mindestmomente und das Durchstanzen an 3/B – alles nach DIN EN 1992-1-1 mit NA wie im Skript.",
     "fest": [
      [
       "Beton",
@@ -4144,9 +4144,7 @@
       "d": 1
      }
     ],
-    "konstanten": {
-     "rhow": 0.00112
-    },
+    "konstanten": {},
     "ergebnisse": [
      {
       "titel": "Stütze 3, innerer Gurt",
@@ -4173,8 +4171,8 @@
       "titel": "Durchstanzen 3/B",
       "wert": "vEd",
       "d": 3,
-      "einheit": "MN/m",
-      "sub": "$v_{Rd,max} = #vmx:3#$, Reihe 1: $#as1:1#\\,\\mathrm{cm^2}$"
+      "einheit": "MN/m²",
+      "sub": "$v_{Rd,max} = #vmax:3#$, $#n:0#$ Reihen, $A_{sw} = #Asw:1#\\,\\mathrm{cm^2}$"
      }
     ],
     "schritte": [
@@ -4263,13 +4261,8 @@
        },
        {
         "id": "fcd",
-        "expr": "0.85*fck/1.5",
+        "expr": "Math.round(0.85*fck/1.5*10)/10",
         "d": 1
-       },
-       {
-        "id": "fcT",
-        "expr": "fck/1.5",
-        "d": 2
        }
       ]
      },
@@ -5258,10 +5251,10 @@
        "\\mu_{Eds} = \\dfrac{|m_{Ed}|}{b\\,d^2\\,f_{cd}} \\;\\rightarrow\\; \\omega, \\qquad a_s = \\dfrac{\\omega\\,b\\,d\\,f_{cd}}{f_{yd}}"
       ],
       "einsetzen": [
-       "\\text{z. B. Stütze 3, innen: } \\mu_{Eds} = \\dfrac{#yG3e:1# \\cdot 10^{-3}}{1 \\cdot #dy:3#^2 \\cdot #fcT:2#} = #bG3u:3#, \\quad \\omega = #bG3w:3#, \\quad a_s = #bG3a:1#\\,\\mathrm{cm^2/m}",
+       "\\text{z. B. Stütze 3, innen: } \\mu_{Eds} = \\dfrac{#yG3e:1# \\cdot 10^{-3}}{1 \\cdot #dy:3#^2 \\cdot #fcd:1#} = #bG3u:3#, \\quad \\omega = #bG3w:3#, \\quad a_s = #bG3a:1#\\,\\mathrm{cm^2/m}",
        "\\begin{array}{l|rrrrr} & \\text{Feld I} & \\text{Stütze 2} & \\text{Feld II} & \\text{Stütze 3} & \\text{Feld III}\\\\ \\hline \\text{innerer Gurtstreifen:}\\ \\mu_{Eds} & #bGIu:3# & #bG2u:3# & #bGIIu:3# & #bG3u:3# & #bGIIIu:3# \\\\ \\omega & #bGIw:3# & #bG2w:3# & #bGIIw:3# & #bG3w:3# & #bGIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bGIa:1# & #bG2a:1# & #bGIIa:1# & #bG3a:1# & #bGIIIa:1# \\\\ \\text{äußerer Gurtstreifen:}\\ \\mu_{Eds} & #bNIu:3# & #bN2u:3# & #bNIIu:3# & #bN3u:3# & #bNIIIu:3# \\\\ \\omega & #bNIw:3# & #bN2w:3# & #bNIIw:3# & #bN3w:3# & #bNIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bNIa:1# & #bN2a:1# & #bNIIa:1# & #bN3a:1# & #bNIIIa:1# \\\\ \\text{Feldstreifen:}\\ \\mu_{Eds} & #bFIu:3# & #bF2u:3# & #bFIIu:3# & #bF3u:3# & #bFIIIu:3# \\\\ \\omega & #bFIw:3# & #bF2w:3# & #bFIIw:3# & #bF3w:3# & #bFIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bFIa:1# & #bF2a:1# & #bFIIa:1# & #bF3a:1# & #bFIIIa:1#\\end{array}"
       ],
-      "notiz": "Die Lösung bildet μ und a_s mit f_ck/γ_c = 26,7 N/mm² (ohne 0,85), obwohl oben 22,7 angegeben ist; das wird hier übernommen. ω ist zwischen den Tafelzeilen interpoliert. Gewählt sind z. B. über Stütze 3 innen Ø20/10 (31,4 cm²/m), über Stütze 2 innen Ø16/10 (20,1 cm²/m).",
+      "notiz": "Bemessung nach Skript mit f_cd = 0,85·f_ck/γ_c und der mb-Tafel (μ_Eds auf die nächste Tafelzeile gerundet). Die Lösung rechnet mit f_ck/γ_c = 26,7 N/mm² und interpoliert ω; sie kommt z. B. über Stütze 3 innen auf 23,7 statt hier 24,6 cm²/m. Gewählt in der Lösung: über Stütze 3 innen Ø20/10 (31,4 cm²/m), über Stütze 2 innen Ø16/10 (20,1 cm²/m).",
       "pruefen": [
        {
         "id": "bG3a",
@@ -5277,227 +5270,227 @@
       "werte": [
        {
         "id": "bGIu",
-        "expr": "Math.abs(yGIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yGIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bGIw",
-        "expr": "tafel(bGIu).w",
+        "expr": "tafelZeile(bGIu).w",
         "d": 3
        },
        {
         "id": "bGIa",
-        "expr": "bGIw*100*dy*100*fcT/435",
+        "expr": "bGIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bG2u",
-        "expr": "Math.abs(yG2e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yG2e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bG2w",
-        "expr": "tafel(bG2u).w",
+        "expr": "tafelZeile(bG2u).w",
         "d": 3
        },
        {
         "id": "bG2a",
-        "expr": "bG2w*100*dy*100*fcT/435",
+        "expr": "bG2w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bGIIu",
-        "expr": "Math.abs(yGIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yGIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bGIIw",
-        "expr": "tafel(bGIIu).w",
+        "expr": "tafelZeile(bGIIu).w",
         "d": 3
        },
        {
         "id": "bGIIa",
-        "expr": "bGIIw*100*dy*100*fcT/435",
+        "expr": "bGIIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bG3u",
-        "expr": "Math.abs(yG3e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yG3e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bG3w",
-        "expr": "tafel(bG3u).w",
+        "expr": "tafelZeile(bG3u).w",
         "d": 3
        },
        {
         "id": "bG3a",
-        "expr": "bG3w*100*dy*100*fcT/435",
+        "expr": "bG3w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bGIIIu",
-        "expr": "Math.abs(yGIIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yGIIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bGIIIw",
-        "expr": "tafel(bGIIIu).w",
+        "expr": "tafelZeile(bGIIIu).w",
         "d": 3
        },
        {
         "id": "bGIIIa",
-        "expr": "bGIIIw*100*dy*100*fcT/435",
+        "expr": "bGIIIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bNIu",
-        "expr": "Math.abs(yNIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yNIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bNIw",
-        "expr": "tafel(bNIu).w",
+        "expr": "tafelZeile(bNIu).w",
         "d": 3
        },
        {
         "id": "bNIa",
-        "expr": "bNIw*100*dy*100*fcT/435",
+        "expr": "bNIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bN2u",
-        "expr": "Math.abs(yN2e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yN2e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bN2w",
-        "expr": "tafel(bN2u).w",
+        "expr": "tafelZeile(bN2u).w",
         "d": 3
        },
        {
         "id": "bN2a",
-        "expr": "bN2w*100*dy*100*fcT/435",
+        "expr": "bN2w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bNIIu",
-        "expr": "Math.abs(yNIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yNIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bNIIw",
-        "expr": "tafel(bNIIu).w",
+        "expr": "tafelZeile(bNIIu).w",
         "d": 3
        },
        {
         "id": "bNIIa",
-        "expr": "bNIIw*100*dy*100*fcT/435",
+        "expr": "bNIIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bN3u",
-        "expr": "Math.abs(yN3e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yN3e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bN3w",
-        "expr": "tafel(bN3u).w",
+        "expr": "tafelZeile(bN3u).w",
         "d": 3
        },
        {
         "id": "bN3a",
-        "expr": "bN3w*100*dy*100*fcT/435",
+        "expr": "bN3w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bNIIIu",
-        "expr": "Math.abs(yNIIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yNIIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bNIIIw",
-        "expr": "tafel(bNIIIu).w",
+        "expr": "tafelZeile(bNIIIu).w",
         "d": 3
        },
        {
         "id": "bNIIIa",
-        "expr": "bNIIIw*100*dy*100*fcT/435",
+        "expr": "bNIIIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bFIu",
-        "expr": "Math.abs(yFIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yFIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bFIw",
-        "expr": "tafel(bFIu).w",
+        "expr": "tafelZeile(bFIu).w",
         "d": 3
        },
        {
         "id": "bFIa",
-        "expr": "bFIw*100*dy*100*fcT/435",
+        "expr": "bFIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bF2u",
-        "expr": "Math.abs(yF2e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yF2e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bF2w",
-        "expr": "tafel(bF2u).w",
+        "expr": "tafelZeile(bF2u).w",
         "d": 3
        },
        {
         "id": "bF2a",
-        "expr": "bF2w*100*dy*100*fcT/435",
+        "expr": "bF2w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bFIIu",
-        "expr": "Math.abs(yFIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yFIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bFIIw",
-        "expr": "tafel(bFIIu).w",
+        "expr": "tafelZeile(bFIIu).w",
         "d": 3
        },
        {
         "id": "bFIIa",
-        "expr": "bFIIw*100*dy*100*fcT/435",
+        "expr": "bFIIw*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bF3u",
-        "expr": "Math.abs(yF3e)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yF3e)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bF3w",
-        "expr": "tafel(bF3u).w",
+        "expr": "tafelZeile(bF3u).w",
         "d": 3
        },
        {
         "id": "bF3a",
-        "expr": "bF3w*100*dy*100*fcT/435",
+        "expr": "bF3w*100*dy*100*fcd/435",
         "d": 1
        },
        {
         "id": "bFIIIu",
-        "expr": "Math.abs(yFIIIe)/1000/(fcT*dy*dy)",
+        "expr": "Math.abs(yFIIIe)/1000/(fcd*dy*dy)",
         "d": 3
        },
        {
         "id": "bFIIIw",
-        "expr": "tafel(bFIIIu).w",
+        "expr": "tafelZeile(bFIIIu).w",
         "d": 3
        },
        {
         "id": "bFIIIa",
-        "expr": "bFIIIw*100*dy*100*fcT/435",
+        "expr": "bFIIIw*100*dy*100*fcd/435",
         "d": 1
        }
       ]
@@ -5598,14 +5591,14 @@
       "skript": "Skript Flachdecken Teil 2, Mindestmomente",
       "frage": "Bestimme das Mindestmoment oben an 3/B und die zugehörige Bewehrung in beiden Richtungen.",
       "formel": [
-       "m_{Ed} = \\eta \\cdot V_{Ed}, \\quad \\eta = -0{,}125 \\ \\text{(Innenstütze, oben)}"
+       "m_{Ed} = \\eta \\cdot V_{Ed}, \\quad \\eta = -0{,}125 \\ \\text{(Innenstütze, oben, mitwirkende Breite } 0{,}3\\,l)"
       ],
       "einsetzen": [
        "m_{Ed} = -0{,}125 \\cdot #V3B:0# = -#mm3:1#\\,\\mathrm{kNm/m}",
-       "x: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dx:3#^2 \\cdot #fcT:2#} = #mmxu:3# \\Rightarrow \\omega = #mmxw:3#,\\ a_s = #mmxa:1#\\,\\mathrm{cm^2/m}",
-       "y: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dy:3#^2 \\cdot #fcT:2#} = #mmyu:3# \\Rightarrow \\omega = #mmyw:3#,\\ a_s = #mmya:1#\\,\\mathrm{cm^2/m}"
+       "x: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dx:3#^2 \\cdot #fcd:1#} = #mmxu:3# \\Rightarrow \\omega = #mmxw:3#,\\ a_s = #mmxa:1#\\,\\mathrm{cm^2/m}",
+       "y: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dy:3#^2 \\cdot #fcd:1#} = #mmyu:3# \\Rightarrow \\omega = #mmyw:3#,\\ a_s = #mmya:1#\\,\\mathrm{cm^2/m}"
       ],
-      "notiz": "Lösung: 16,4 bzw. 17,2 cm²/m (ω aus einer etwas anderen Tafel). Das Mindestmoment ist im äußeren Gurtstreifen maßgebend; gewählt Ø16/10.",
+      "notiz": "Beiwerte nach DIN EN 1992-1-1/NA, Tab. NA.6.1.1 (Skript Flachdecken Teil 2, Mindestmomente). Das Mindestmoment ist im äußeren Gurtstreifen maßgebend; gewählt Ø16/10. Die Lösung (mit 26,7 N/mm²) kommt auf 16,4 bzw. 17,2 cm²/m.",
       "pruefen": [
        {
         "id": "mm3",
@@ -5621,67 +5614,84 @@
        },
        {
         "id": "mmxu",
-        "expr": "mm3/1000/(dx*dx*fcT)",
+        "expr": "mm3/1000/(dx*dx*fcd)",
         "d": 3
        },
        {
         "id": "mmxw",
-        "expr": "tafel(mmxu).w",
+        "expr": "tafelZeile(mmxu).w",
         "d": 3
        },
        {
         "id": "mmxa",
-        "expr": "mmxw*100*dx*100*fcT/435",
+        "expr": "mmxw*100*dx*100*fcd/435",
         "d": 1
        },
        {
         "id": "mmyu",
-        "expr": "mm3/1000/(dy*dy*fcT)",
+        "expr": "mm3/1000/(dy*dy*fcd)",
         "d": 3
        },
        {
         "id": "mmyw",
-        "expr": "tafel(mmyu).w",
+        "expr": "tafelZeile(mmyu).w",
         "d": 3
        },
        {
         "id": "mmya",
-        "expr": "mmyw*100*dy*100*fcT/435",
+        "expr": "mmyw*100*dy*100*fcd/435",
         "d": 1
        }
       ]
      },
      {
-      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN EN 1992-1-1)",
       "seite": 11,
       "titel": "Kritischer Rundschnitt und Einwirkung",
-      "skript": "DIN 1045-1 (Lösung)",
-      "frage": "Bestimme den kritischen Rundschnitt im Abstand $1{,}5d$ und $v_{Ed}$ je Meter für die Stütze $#a:2# \\times #b:2#\\,\\mathrm{m}$ ($\\beta = 1{,}05$).",
+      "skript": "Skript Durchstanzen Teil 1–2",
+      "frage": "Bestimme $d$, den kritischen Rundschnitt $u_1$ im Abstand $2d$ und $v_{Ed}$ für die Stütze $#a:2# \\times #b:2#\\,\\mathrm{m}$.",
+      "text": "Ausgesteiftes System, Stützweitenverhältnis $0{,}8 \\le l_{y,1}/l_y \\le 1{,}25$: konstanter Lasterhöhungsfaktor $\\beta = 1{,}10$ für die Innenstütze.",
       "formel": [
-       "u = 2\\,(a + b) + 2\\pi \\cdot 1{,}5\\,d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u}"
+       "d = \\dfrac{d_x + d_y}{2}, \\qquad u_1 = 2\\,(a + b) + 2\\pi \\cdot 2d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
       ],
       "einsetzen": [
-       "u = 2 \\cdot (#a:2# + #b:2#) + 3\\pi \\cdot #d:3# = #uk:2#\\,\\mathrm{m}",
-       "v_{Ed} = \\dfrac{1{,}05 \\cdot #V3MN:3#}{#uk:2#} = #vEd:3#\\,\\mathrm{MN/m}"
+       "d = \\dfrac{#dxcm:1# + #dycm:1#}{2} = #dcm:1#\\,\\mathrm{cm}",
+       "u_1 = 2 \\cdot (#a:2# + #b:2#) + 4\\pi \\cdot #d:3# = #u1:3#\\,\\mathrm{m}",
+       "v_{Ed} = \\dfrac{1{,}10 \\cdot #V3MN:3#}{#u1:3# \\cdot #d:3#} = #vEd:3#\\,\\mathrm{MN/m^2}"
       ],
-      "notiz": "Die Lösung rechnet das Durchstanzen noch nach DIN 1045-1 (Rundschnitt bei 1,5d, v in MN/m, v_Rd,ct, κ_a). Im Skript und in Thema 3 gilt DIN EN 1992-1-1 (Rundschnitt bei 2d, v in MN/m²). Als d setzt die Lösung 0,235 m (= d_y) an.",
+      "notiz": "Die Lösung rechnet das Durchstanzen noch nach DIN 1045-1 (Rundschnitt bei 1,5d, β = 1,05, v in MN/m). Hier gilt wie im Skript DIN EN 1992-1-1 mit NA.",
       "pruefen": [
        {
-        "id": "uk",
-        "label": "u",
+        "id": "u1",
+        "label": "u_1",
         "einheit": "m"
        },
        {
         "id": "vEd",
         "label": "v_{Ed}",
-        "einheit": "MN/m"
+        "einheit": "MN/m²"
        }
       ],
       "werte": [
        {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 1
+       },
+       {
         "id": "d",
-        "expr": "dy",
+        "expr": "dcm/100",
         "d": 3
+       },
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "beta",
+        "expr": "1.1",
+        "d": 2
        },
        {
         "id": "V3MN",
@@ -5689,62 +5699,78 @@
         "d": 3
        },
        {
-        "id": "uk",
-        "expr": "2*(a + b) + 3*Math.PI*d",
+        "id": "u0",
+        "expr": "2*(a + b)",
+        "d": 2
+       },
+       {
+        "id": "u1",
+        "expr": "2*(a + b) + 4*Math.PI*d",
         "d": 3
        },
        {
         "id": "vEd",
-        "expr": "1.05*V3MN/uk",
+        "expr": "beta*V3MN/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "CRd",
+        "expr": "u0/d >= 4 ? 0.12 : 0.12*(0.1*u0/d + 0.6)",
         "d": 3
        }
       ]
      },
      {
-      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN EN 1992-1-1)",
       "seite": 12,
-      "titel": "Tragfähigkeit ohne und mit Durchstanzbewehrung",
-      "skript": "DIN 1045-1 (Lösung)",
-      "frage": "Berechne $\\rho_l$, $\\kappa$, $v_{Rd,ct}$ und $v_{Rd,max} = 1{,}5\\,v_{Rd,ct}$.",
+      "titel": "Durchstanzwiderstand ohne Bewehrung und Maximalwert",
+      "skript": "Skript Durchstanzen Teil 3 und 5",
+      "frage": "Berechne $k$, $\\rho_l$, $v_{min}$, $v_{Rd,c}$ und $v_{Rd,max} = 1{,}4\\,v_{Rd,c}$.",
       "formel": [
-       "\\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le 0{,}02, \\quad \\kappa = 1 + \\sqrt{200/d} \\le 2{,}0, \\quad v_{Rd,ct} = 0{,}14\\,\\eta_1\\,\\kappa\\,(100\\,\\rho_l\\,f_{ck})^{1/3}\\,d"
+       "k = 1 + \\sqrt{200/d} \\le 2{,}0, \\qquad \\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le \\min(0{,}02;\\ 0{,}5\\,f_{cd}/f_{yd})",
+       "v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min} = 0{,}035\\,k^{3/2}\\,f_{ck}^{1/2}, \\qquad v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
       ],
       "einsetzen": [
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k:3#, \\qquad u_0/d = #u0d:2# \\ge 4 \\Rightarrow C_{Rd,c} = #CRd:2#",
        "\\rho_{lx} = \\dfrac{#asx:1#}{100 \\cdot #dxcm:1#} = #rx:4#, \\quad \\rho_{ly} = \\dfrac{#asy:1#}{100 \\cdot #dycm:1#} = #ry:4#, \\quad \\rho_l = #rho:4#",
-       "\\kappa = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #kap:2#",
-       "v_{Rd,ct} = 0{,}14 \\cdot 1{,}0 \\cdot #kap:2# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} \\cdot #d:3# = #vct:3#\\,\\mathrm{MN/m}",
-       "v_{Rd,max} = 1{,}5 \\cdot #vct:3# = #vmx:3#\\,\\mathrm{MN/m}",
+       "v_{min} = 0{,}035 \\cdot #k:3#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = #CRd:2# \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
        {
-        "wenn": "vEd > vct && vEd <= vmx",
-        "t": "v_{Rd,ct} < v_{Ed} = #vEd:3# \\le v_{Rd,max} \\;\\Rightarrow\\; \\text{Durchstanzbewehrung nötig und möglich}"
+        "wenn": "vEd > vRc && vEd <= vmax",
+        "t": "v_{Rd,c} < v_{Ed} = #vEd:3# \\le v_{Rd,max} \\;\\Rightarrow\\; \\text{Durchstanzbügel nötig und möglich}"
        },
        {
-        "wenn": "vEd <= vct",
-        "t": "v_{Ed} \\le v_{Rd,ct} \\;\\Rightarrow\\; \\text{keine Durchstanzbewehrung nötig}"
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} \\le v_{Rd,c} \\;\\Rightarrow\\; \\text{keine Durchstanzbewehrung nötig}"
        },
        {
-        "wenn": "vEd > vmx",
-        "t": "v_{Ed} > v_{Rd,max} \\;\\Rightarrow\\; \\text{Platte verstärken}"
+        "wenn": "vEd > vmax",
+        "t": "v_{Ed} > v_{Rd,max} \\;\\Rightarrow\\; \\text{Platte, Stütze oder Beton ändern}"
        }
       ],
-      "notiz": "Lösung: v_Rd,ct = 0,238 und v_Rd,max = 0,358 MN/m; mit den ungerundeten ρ-Werten ergibt sich 0,237.",
       "pruefen": [
        {
-        "id": "vct",
-        "label": "v_{Rd,ct}",
-        "einheit": "MN/m"
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
        },
        {
-        "id": "vmx",
+        "id": "vmax",
         "label": "v_{Rd,max}",
-        "einheit": "MN/m"
+        "einheit": "MN/m²"
        }
       ],
       "werte": [
        {
-        "id": "dmm",
-        "expr": "d*1000",
-        "d": 0
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "u0d",
+        "expr": "u0/d",
+        "d": 2
        },
        {
         "id": "rx",
@@ -5758,222 +5784,352 @@
        },
        {
         "id": "rho",
-        "expr": "Math.min(0.02, Math.sqrt(rx*ry))",
+        "expr": "Math.min(Math.sqrt(rx*ry), 0.02, 0.5*fcd/435)",
         "d": 4
        },
        {
-        "id": "kap",
-        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
         "d": 3
        },
        {
-        "id": "vct",
-        "expr": "0.14*kap*Math.cbrt(100*rho*fck)*d",
+        "id": "vRc",
+        "expr": "Math.max(CRd*k*Math.cbrt(100*rho*fck), vmin)",
         "d": 3
        },
        {
-        "id": "vmx",
-        "expr": "1.5*vct",
+        "id": "vmax",
+        "expr": "1.4*vRc",
         "d": 3
        }
       ]
      },
      {
-      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN EN 1992-1-1)",
       "seite": 15,
-      "titel": "Durchstanzbewehrung je Reihe",
-      "skript": "DIN 1045-1 (Lösung)",
-      "frage": "Bestimme für drei Bügelreihen ($0{,}5d$, dann $s_w = 0{,}75d$) Umfang, $v_{Ed,i}$, $A_{sw,i}$ und die Mindestbewehrung.",
+      "titel": "Grundwert der Bügelbewehrung",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Berechne $f_{ywd,ef}$ und die Bügelfläche $A_{sw}$ je Reihe mit $s_r = 0{,}75\\,d$.",
       "formel": [
-       "A_{sw,1} = (v_{Ed,1} - v_{Rd,ct})\\,\\dfrac{u_1}{\\kappa_s\\,f_{yd}}, \\qquad A_{sw,i} = (v_{Ed,i} - v_{Rd,ct})\\,\\dfrac{u_i\\,s_w}{\\kappa_s\\,f_{yd}\\,d}",
-       "\\kappa_s = 0{,}7 + 0{,}3\\,\\dfrac{d - 400}{400} \\ (0{,}7 \\ldots 1{,}0), \\qquad A_{sw,min} = 0{,}6\\,\\rho_{w,min}\\,s_w\\,u_i"
+       "f_{ywd,ef} = 250 + 0{,}25\\,d \\le 435, \\qquad A_{sw} = \\dfrac{(v_{Ed} - 0{,}75\\,v_{Rd,c})\\,u_1\\,d}{1{,}5\\,\\dfrac{d}{s_r}\\,f_{ywd,ef}}"
       ],
       "einsetzen": [
-       "\\kappa_s = #ks:2#, \\qquad u_i = 2\\,(a + b) + 2\\pi\\,r_i",
-       "\\begin{array}{l|rrr} & \\text{1. Reihe} & \\text{2. Reihe} & \\text{3. Reihe}\\\\ \\hline r_i\\ [\\mathrm{m}] & #p1:3# & #p2:3# & #p3:3# \\\\ u_i\\ [\\mathrm{m}] & #ui1:2# & #ui2:2# & #ui3:2# \\\\ v_{Ed,i}\\ [\\mathrm{MN/m}] & #ve1:3# & #ve2:3# & #ve3:3# \\\\ A_{sw,i}\\ [\\mathrm{cm^2}] & #as1:2# & #as2:2# & #as3:2# \\\\ A_{sw,min}\\ [\\mathrm{cm^2}] & #am1:2# & #am2:2# & #am3:2#\\end{array}"
+       "s_r = 0{,}75 \\cdot #dcm:1# = #srcm:1#\\,\\mathrm{cm}, \\qquad f_{ywd,ef} = 250 + 0{,}25 \\cdot #dmm:0# = #fy:1#\\,\\mathrm{N/mm^2}",
+       "A_{sw} = \\dfrac{(#vEd:3# - 0{,}75 \\cdot #vRc:3#) \\cdot #u1:3# \\cdot #d:3#}{1{,}5 \\cdot \\frac{1}{0{,}75} \\cdot #fy:1#} = #Asw:2#\\,\\mathrm{cm^2}"
       ],
-      "notiz": "Weil v_Rd,ct hier 0,237 statt 0,238 MN/m ist, liegen die A_sw,i etwas über der Lösung (22,1 / 10,0 / 3,6 cm²). Gewählt in der Lösung: 30 Ø10 in Reihe 1 und 2 (23,6 cm²), 24 Ø8 in Reihe 3 (12,1 cm²); ρ_w,min = 1,12 ‰ für C40/50. In Reihe 1 wird für A_sw,min die Breite 0,5d angesetzt.",
       "pruefen": [
        {
-        "id": "as1",
-        "label": "A_{sw,1}",
-        "einheit": "cm²"
-       },
-       {
-        "id": "as2",
-        "label": "A_{sw,2}",
+        "id": "Asw",
+        "label": "A_{sw}",
         "einheit": "cm²"
        }
       ],
       "werte": [
        {
-        "id": "ks",
-        "expr": "Math.min(1, Math.max(0.7, 0.7 + 0.3*(dmm - 400)/400))",
-        "d": 2
+        "id": "srcm",
+        "expr": "0.75*dcm",
+        "d": 1
        },
        {
-        "id": "sw",
-        "expr": "0.75*d",
+        "id": "sr",
+        "expr": "srcm/100",
         "d": 4
        },
        {
-        "id": "p1",
+        "id": "s0",
         "expr": "0.5*d",
         "d": 4
        },
        {
-        "id": "p2",
-        "expr": "p1 + sw",
-        "d": 4
+        "id": "fy",
+        "expr": "Math.min(435, 250 + 0.25*dmm)",
+        "d": 1
        },
        {
-        "id": "p3",
-        "expr": "p2 + sw",
-        "d": 4
-       },
-       {
-        "id": "ui1",
-        "expr": "2*(a + b) + 2*Math.PI*p1",
-        "d": 3
-       },
-       {
-        "id": "ui2",
-        "expr": "2*(a + b) + 2*Math.PI*p2",
-        "d": 3
-       },
-       {
-        "id": "ui3",
-        "expr": "2*(a + b) + 2*Math.PI*p3",
-        "d": 3
-       },
-       {
-        "id": "ve1",
-        "expr": "1.05*V3MN/ui1",
-        "d": 3
-       },
-       {
-        "id": "ve2",
-        "expr": "1.05*V3MN/ui2",
-        "d": 3
-       },
-       {
-        "id": "ve3",
-        "expr": "1.05*V3MN/ui3",
-        "d": 3
-       },
-       {
-        "id": "as1",
-        "expr": "Math.max(0, ve1 - vct)*ui1/(ks*435)*1e4",
-        "d": 2
-       },
-       {
-        "id": "as2",
-        "expr": "Math.max(0, ve2 - vct)*ui2*sw/(ks*435*d)*1e4",
-        "d": 2
-       },
-       {
-        "id": "as3",
-        "expr": "Math.max(0, ve3 - vct)*ui3*sw/(ks*435*d)*1e4",
-        "d": 2
-       },
-       {
-        "id": "am1",
-        "expr": "0.6*rhow*p1*ui1*1e4",
-        "d": 2
-       },
-       {
-        "id": "am2",
-        "expr": "0.6*rhow*sw*ui2*1e4",
-        "d": 2
-       },
-       {
-        "id": "am3",
-        "expr": "0.6*rhow*sw*ui3*1e4",
+        "id": "Asw",
+        "expr": "Math.max(0, vEd - 0.75*vRc)*u1*d/(1.5/0.75*fy)*1e4",
         "d": 2
        }
       ]
      },
      {
-      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN EN 1992-1-1)",
       "seite": 13,
-      "titel": "Äußerer Rundschnitt",
-      "skript": "DIN 1045-1 (Lösung)",
-      "frage": "Prüfe im Abstand $1{,}5d$ hinter der letzten Reihe $v_{Ed} \\le v_{Rd,ct,a} = \\kappa_a\\,v_{Rd,ct}$ für 2 und 3 Reihen.",
+      "titel": "Äußerer Rundschnitt und Anzahl der Reihen",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Bestimme $u_{out}$ mit dem abgeminderten Widerstand, seinen Abstand $r_{out}$ von der Stütze und die Zahl der Bügelreihen.",
+      "text": "Die äußerste Reihe liegt höchstens $1{,}5d$ innerhalb von $u_{out}$; erste Reihe bei $0{,}5d$, dann $s_r = 0{,}75d$.",
       "formel": [
-       "\\kappa_a = 1 - \\dfrac{0{,}29\\,l_w}{3{,}5\\,d} \\ge 0{,}71, \\qquad u_a = 2\\,(a + b) + 2\\pi\\,(l_w + 1{,}5\\,d)"
+       "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{\\frac{0{,}15}{0{,}18}\\,v_{Rd,c}\\,d}, \\qquad r_{out} = \\dfrac{u_{out} - 2\\,(a + b)}{2\\pi}, \\qquad n \\ge \\dfrac{r_{out} - 2d}{0{,}75d} + 1"
       ],
       "einsetzen": [
-       "\\text{2 Reihen: } l_w = #p2:3#,\\ \\kappa_a = #ka2:2#,\\ u_a = #ua2:2#\\,\\mathrm{m},\\ v_{Ed} = #va2:3# \\text{ vs. } v_{Rd,ct,a} = #vr2:3#\\,\\mathrm{MN/m}",
-       {
-        "wenn": "va2 > vr2",
-        "t": "\\quad\\Rightarrow\\ \\text{nicht ausreichend}"
-       },
-       {
-        "wenn": "va2 <= vr2",
-        "t": "\\quad\\checkmark"
-       },
-       "\\text{3 Reihen: } l_w = #p3:3#,\\ \\kappa_a = #ka3:2#,\\ u_a = #ua3:2#\\,\\mathrm{m},\\ v_{Ed} = #va3:3# \\text{ vs. } v_{Rd,ct,a} = #vr3:3#\\,\\mathrm{MN/m}",
-       {
-        "wenn": "va3 <= vr3",
-        "t": "\\quad\\checkmark\\ \\text{drei Bügelreihen}"
-       },
-       {
-        "wenn": "va3 > vr3",
-        "t": "\\quad\\Rightarrow\\ \\text{weitere Reihe nötig}"
-       }
+       "u_{out} = \\dfrac{1{,}10 \\cdot #V3MN:3#}{0{,}833 \\cdot #vRc:3# \\cdot #d:3#} = #uout:2#\\,\\mathrm{m}, \\qquad r_{out} = \\dfrac{#uout:2# - #u0:2#}{2\\pi} = #rout:3#\\,\\mathrm{m}",
+       "n \\ge \\dfrac{#rout:3# - 2 \\cdot #d:3#}{0{,}75 \\cdot #d:3#} + 1 = #n0:2# \\;\\Rightarrow\\; n = #n:0#"
       ],
       "pruefen": [
        {
-        "id": "va3",
-        "label": "v_{Ed,a}",
-        "einheit": "MN/m"
+        "id": "uout",
+        "label": "u_{out}",
+        "einheit": "m"
        },
        {
-        "id": "vr3",
-        "label": "v_{Rd,ct,a}",
-        "einheit": "MN/m"
+        "id": "n",
+        "label": "n",
+        "einheit": "Reihen"
        }
       ],
       "werte": [
        {
-        "id": "ka2",
-        "expr": "Math.max(0.71, 1 - 0.29*p2/(3.5*d))",
+        "id": "uout",
+        "expr": "beta*V3MN/(0.15/0.18*vRc*d)",
+        "d": 2
+       },
+       {
+        "id": "rout",
+        "expr": "(uout - u0)/(2*Math.PI)",
         "d": 3
        },
        {
-        "id": "ka3",
-        "expr": "Math.max(0.71, 1 - 0.29*p3/(3.5*d))",
+        "id": "n0",
+        "expr": "(rout - 2*d)/(0.75*d) + 1",
+        "d": 2
+       },
+       {
+        "id": "n",
+        "expr": "Math.min(8, Math.max(2, Math.ceil(n0 - 1e-9)))",
+        "d": 0
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN EN 1992-1-1)",
+      "seite": 15,
+      "titel": "Bügel je Reihe",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Bestimme die Bügelfläche je Reihe und die Zahl der Schenkel Ø10 ($\\le 0{,}05d$), dazu die Mindestfläche eines Schenkels.",
+      "formel": [
+       "A_{sw,1} = 2{,}5\\,A_{sw}, \\quad A_{sw,2} = 1{,}4\\,A_{sw}, \\quad A_{sw,i} = A_{sw}, \\qquad A_{sw,min} = \\dfrac{0{,}08\\sqrt{f_{ck}}}{f_{yk}}\\,\\dfrac{s_r\\,s_t}{1{,}5}"
+      ],
+      "einsetzen": [
+       "u_i = 2\\,(a + b) + 2\\pi\\,r_i",
+       {
+        "wenn": "n >= 1",
+        "t": "\\text{Reihe 1: } r = #r1:3#\\,\\mathrm{m},\\ A_{sw} = #A1:2#\\,\\mathrm{cm^2},\\ u = #uR1:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS1:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 2",
+        "t": "\\text{Reihe 2: } r = #r2:3#\\,\\mathrm{m},\\ A_{sw} = #A2:2#\\,\\mathrm{cm^2},\\ u = #uR2:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS2:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 3",
+        "t": "\\text{Reihe 3: } r = #r3:3#\\,\\mathrm{m},\\ A_{sw} = #A3:2#\\,\\mathrm{cm^2},\\ u = #uR3:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS3:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 4",
+        "t": "\\text{Reihe 4: } r = #r4:3#\\,\\mathrm{m},\\ A_{sw} = #A4:2#\\,\\mathrm{cm^2},\\ u = #uR4:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS4:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 5",
+        "t": "\\text{Reihe 5: } r = #r5:3#\\,\\mathrm{m},\\ A_{sw} = #A5:2#\\,\\mathrm{cm^2},\\ u = #uR5:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS5:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 6",
+        "t": "\\text{Reihe 6: } r = #r6:3#\\,\\mathrm{m},\\ A_{sw} = #A6:2#\\,\\mathrm{cm^2},\\ u = #uR6:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS6:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 7",
+        "t": "\\text{Reihe 7: } r = #r7:3#\\,\\mathrm{m},\\ A_{sw} = #A7:2#\\,\\mathrm{cm^2},\\ u = #uR7:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS7:0# \\text{ Schenkel Ø10}"
+       },
+       {
+        "wenn": "n >= 8",
+        "t": "\\text{Reihe 8: } r = #r8:3#\\,\\mathrm{m},\\ A_{sw} = #A8:2#\\,\\mathrm{cm^2},\\ u = #uR8:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS8:0# \\text{ Schenkel Ø10}"
+       },
+       "A_{sw,min} = \\dfrac{0{,}08 \\cdot \\sqrt{#fck:0#}}{500} \\cdot \\dfrac{#srcm:1# \\cdot #stcm:1#}{1{,}5} = #Amin:2#\\,\\mathrm{cm^2} \\le 0{,}79\\,\\mathrm{cm^2}\\ \\checkmark"
+      ],
+      "text": "Schenkelzahl je Reihe aus der Fläche und dem tangentialen Abstand $s_t \\le 1{,}5d$ (innerhalb $u_1$) bzw. $2d$ (außerhalb).",
+      "notiz": "Die Lösung (DIN 1045-1) kommt mit drei Reihen aus und wählt 30 Ø10 / 30 Ø10 / 24 Ø8. Nach Eurocode ist der äußere Rundschnitt wegen des abgeminderten Widerstands größer, deshalb mehr Reihen.",
+      "pruefen": [
+       {
+        "id": "A1",
+        "label": "A_{sw,1}",
+        "einheit": "cm²"
+       },
+       {
+        "id": "nS1",
+        "label": "n_1",
+        "einheit": "Schenkel"
+       }
+      ],
+      "werte": [
+       {
+        "id": "stcm",
+        "expr": "1.5*dcm",
+        "d": 1
+       },
+       {
+        "id": "Amin",
+        "expr": "0.08*Math.sqrt(fck)/500*srcm*stcm/1.5",
+        "d": 2
+       },
+       {
+        "id": "r1",
+        "expr": "s0 + 0*sr",
         "d": 3
        },
        {
-        "id": "ua2",
-        "expr": "2*(a + b) + 2*Math.PI*(p2 + 1.5*d)",
+        "id": "A1",
+        "expr": "2.5*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR1",
+        "expr": "u0 + 2*Math.PI*r1",
         "d": 3
        },
        {
-        "id": "ua3",
-        "expr": "2*(a + b) + 2*Math.PI*(p3 + 1.5*d)",
+        "id": "nS1",
+        "expr": "Math.max(Math.ceil(A1/0.785 - 1e-9), Math.ceil(uR1/((r1 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r2",
+        "expr": "s0 + 1*sr",
         "d": 3
        },
        {
-        "id": "va2",
-        "expr": "1.05*V3MN/ua2",
+        "id": "A2",
+        "expr": "1.4*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR2",
+        "expr": "u0 + 2*Math.PI*r2",
         "d": 3
        },
        {
-        "id": "va3",
-        "expr": "1.05*V3MN/ua3",
+        "id": "nS2",
+        "expr": "Math.max(Math.ceil(A2/0.785 - 1e-9), Math.ceil(uR2/((r2 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r3",
+        "expr": "s0 + 2*sr",
         "d": 3
        },
        {
-        "id": "vr2",
-        "expr": "ka2*vct",
+        "id": "A3",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR3",
+        "expr": "u0 + 2*Math.PI*r3",
         "d": 3
        },
        {
-        "id": "vr3",
-        "expr": "ka3*vct",
+        "id": "nS3",
+        "expr": "Math.max(Math.ceil(A3/0.785 - 1e-9), Math.ceil(uR3/((r3 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r4",
+        "expr": "s0 + 3*sr",
         "d": 3
+       },
+       {
+        "id": "A4",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR4",
+        "expr": "u0 + 2*Math.PI*r4",
+        "d": 3
+       },
+       {
+        "id": "nS4",
+        "expr": "Math.max(Math.ceil(A4/0.785 - 1e-9), Math.ceil(uR4/((r4 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r5",
+        "expr": "s0 + 4*sr",
+        "d": 3
+       },
+       {
+        "id": "A5",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR5",
+        "expr": "u0 + 2*Math.PI*r5",
+        "d": 3
+       },
+       {
+        "id": "nS5",
+        "expr": "Math.max(Math.ceil(A5/0.785 - 1e-9), Math.ceil(uR5/((r5 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r6",
+        "expr": "s0 + 5*sr",
+        "d": 3
+       },
+       {
+        "id": "A6",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR6",
+        "expr": "u0 + 2*Math.PI*r6",
+        "d": 3
+       },
+       {
+        "id": "nS6",
+        "expr": "Math.max(Math.ceil(A6/0.785 - 1e-9), Math.ceil(uR6/((r6 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r7",
+        "expr": "s0 + 6*sr",
+        "d": 3
+       },
+       {
+        "id": "A7",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR7",
+        "expr": "u0 + 2*Math.PI*r7",
+        "d": 3
+       },
+       {
+        "id": "nS7",
+        "expr": "Math.max(Math.ceil(A7/0.785 - 1e-9), Math.ceil(uR7/((r7 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "r8",
+        "expr": "s0 + 7*sr",
+        "d": 3
+       },
+       {
+        "id": "A8",
+        "expr": "1.0*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR8",
+        "expr": "u0 + 2*Math.PI*r8",
+        "d": 3
+       },
+       {
+        "id": "nS8",
+        "expr": "Math.max(Math.ceil(A8/0.785 - 1e-9), Math.ceil(uR8/((r8 <= 2*d + 1e-9 ? 1.5 : 2)*d) - 1e-9))",
+        "d": 0
        }
       ]
      }
