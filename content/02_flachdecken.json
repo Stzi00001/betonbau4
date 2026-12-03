@@ -3989,6 +3989,1996 @@
      }
     ],
     "einheiten": {}
+   },
+   {
+    "id": "flachdecke2",
+    "titel": "Übung: Bürodecke mit Rand- und Wandlagerung",
+    "system": "flachdecke2",
+    "untertitel": "Gurtstreifenverfahren in beiden Richtungen, Biegebemessung, Stützenkräfte, Mindestmomente und Durchstanzen 3/B",
+    "quelle": "Hörsaalübung Massivbau III",
+    "auflage": "Flachdecken, Beispiel 2",
+    "abschnitt": "Seite 1–16",
+    "kap": "Ü",
+    "wortlaut": {
+     "quelle": "Lösung",
+     "wert": "Lösungswert",
+     "werte": "Lösungswerte",
+     "hinweis": "Hinweis zur Lösung",
+     "seite": "Seite"
+    },
+    "abb2": "Bemessungsmomente y-Richtung je Streifen",
+    "aufgabe": "Decke im Innern eines Bürogebäudes (Geschosshöhe 3,50 m), C40/50, $h = 28\\,\\mathrm{cm}$, $c_{nom} = 30\\,\\mathrm{mm}$. Raster in $x$: 4 × 7,50 m (Achsen A–E, Achse E Wand $t = 30\\,\\mathrm{cm}$), in $y$: 6,00 + 7,50 + 7,50 m (Achsen 1–4, in 1 und 4 Randunterzug ohne Einspannung). Randstützen 40/40, Mittelstützen 40/70 cm. Lasten $g_k = 9{,}5$ (Platte, Belag, Installation, Trennwände) und $q_k = 3{,}0\\,\\mathrm{kN/m^2}$. Mit dem Gurtstreifenverfahren sind die Plattenmomente zu bestimmen und zu bemessen; danach folgen Stützenkräfte, Mindestmomente und das Durchstanzen an 3/B.",
+    "fest": [
+     [
+      "Beton",
+      "C40/50, XC1"
+     ],
+     [
+      "Stützen",
+      "Rand 40/40, Mitte 40/70 cm"
+     ],
+     [
+      "Bewehrung",
+      "B500, Ø10 unten, Ø20/10 über 3/B"
+     ],
+     [
+      "Geschoss",
+      "3,50 m"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C40/50",
+      "werte": [
+       "C30/37",
+       "C35/45",
+       "C40/50",
+       "C45/55"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.28,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "lx",
+      "label": "Stützweite $l_x$",
+      "einheit": "m",
+      "wert": 7.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "ly",
+      "label": "Stützweite $l_y$ (Feld II, III)",
+      "einheit": "m",
+      "wert": 7.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "ly1",
+      "label": "Stützweite $l_{y,1}$ (Feld I)",
+      "einheit": "m",
+      "wert": 6.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gA",
+      "label": "Ausbaulast (Belag, Decke, Trennw.)",
+      "einheit": "kN/m²",
+      "wert": 2.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk",
+      "label": "Verkehrslast $q_k$",
+      "einheit": "kN/m²",
+      "wert": 3.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "dsA",
+      "label": "Randstütze $d_s$",
+      "einheit": "m",
+      "wert": 0.4,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "a",
+      "label": "Mittelstütze $a$",
+      "einheit": "m",
+      "wert": 0.7,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "b",
+      "label": "Mittelstütze $b$",
+      "einheit": "m",
+      "wert": 0.4,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "tw",
+      "label": "Wanddicke $t$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "hs",
+      "label": "Geschosshöhe $h_S$",
+      "einheit": "m",
+      "wert": 3.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "asx",
+      "label": "Obere Bewehrung 3/B $a_{s,x}$",
+      "einheit": "cm²/m",
+      "wert": 31.4,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "asy",
+      "label": "Obere Bewehrung 3/B $a_{s,y}$",
+      "einheit": "cm²/m",
+      "wert": 31.4,
+      "step": 0.1,
+      "d": 1
+     }
+    ],
+    "konstanten": {
+     "rhow": 0.00112
+    },
+    "ergebnisse": [
+     {
+      "titel": "Stütze 3, innerer Gurt",
+      "wert": "yG3e",
+      "d": 1,
+      "einheit": "kNm/m",
+      "sub": "$a_s = #bG3a:1#\\,\\mathrm{cm^2/m}$"
+     },
+     {
+      "titel": "Stütze B, innerer Gurt",
+      "wert": "xGBe",
+      "d": 1,
+      "einheit": "kNm/m",
+      "sub": "x-Richtung"
+     },
+     {
+      "titel": "Stützenkraft 3/B",
+      "wert": "V3B",
+      "d": 0,
+      "einheit": "kN",
+      "sub": "2/B: $#V2B:0#\\,\\mathrm{kN}$"
+     },
+     {
+      "titel": "Durchstanzen 3/B",
+      "wert": "vEd",
+      "d": 3,
+      "einheit": "MN/m",
+      "sub": "$v_{Rd,max} = #vmx:3#$, Reihe 1: $#as1:1#\\,\\mathrm{cm^2}$"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "1–2 System und Lasten",
+      "seite": 2,
+      "titel": "Lasten",
+      "skript": "Skript Flachdecken Teil 2",
+      "frage": "Bestimme die ständige Last $g_k$ der $#h:2#$-m-Decke (mit Belag, Installation und Trennwänden).",
+      "formel": [
+       "g_k = 25\\,\\mathrm{kN/m^3} \\cdot h + g_{Ausbau}"
+      ],
+      "einsetzen": [
+       "g_k = 25 \\cdot #h:2# + #gA:2# = #gk:2#\\,\\mathrm{kN/m^2}, \\qquad q_k = #qk:2#\\,\\mathrm{kN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "gk",
+        "label": "g_k",
+        "einheit": "kN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "gk",
+        "expr": "25*h + gA",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "1–2 System und Lasten",
+      "seite": 8,
+      "titel": "Statische Nutzhöhen und Baustoffe",
+      "skript": "Skript Flachdecken Teil 2",
+      "frage": "Bestimme $d_x$ und $d_y$ ($c_{nom} = 30\\,\\mathrm{mm}$, Ø10) sowie $f_{cd}$ und $f_{yd}$.",
+      "formel": [
+       "d_x = h - c_{nom} - \\dfrac{\\phi}{2}, \\qquad d_y = d_x - \\phi, \\qquad f_{cd} = 0{,}85\\,\\dfrac{f_{ck}}{\\gamma_c}, \\qquad f_{yd} = \\dfrac{500}{1{,}15}"
+      ],
+      "einsetzen": [
+       "d_x = #hcm:1# - 3{,}0 - 0{,}5 = #dxcm:1#\\,\\mathrm{cm}, \\qquad d_y = #dxcm:1# - 1{,}0 = #dycm:1#\\,\\mathrm{cm}",
+       "f_{cd} = 0{,}85 \\cdot \\dfrac{#fck:0#}{1{,}5} = #fcd:1#\\,\\mathrm{N/mm^2}, \\qquad f_{yd} = 435\\,\\mathrm{N/mm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "dxcm",
+        "label": "d_x",
+        "einheit": "cm"
+       },
+       {
+        "id": "dycm",
+        "label": "d_y",
+        "einheit": "cm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "hcm",
+        "expr": "h*100",
+        "d": 1
+       },
+       {
+        "id": "dxcm",
+        "expr": "hcm - 3.5",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "dxcm - 1",
+        "d": 1
+       },
+       {
+        "id": "dx",
+        "expr": "dxcm/100",
+        "d": 3
+       },
+       {
+        "id": "dy",
+        "expr": "dycm/100",
+        "d": 3
+       },
+       {
+        "id": "fcd",
+        "expr": "0.85*fck/1.5",
+        "d": 1
+       },
+       {
+        "id": "fcT",
+        "expr": "fck/1.5",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Ersatzrahmen in x-Richtung",
+      "seite": 3,
+      "titel": "Randeinspannung Achse A: Volleinspannmoment",
+      "skript": "Skript Flachdecken Teil 2, Randmoment",
+      "frage": "Bestimme $\\lambda$, die mitwirkende Breite $b_m$, $\\psi$ und die Volleinspannmomente für $g$ und $q$ (Querspannweite $\\min l_2 = #ly:2#\\,\\mathrm{m}$).",
+      "formel": [
+       "\\lambda = 0{,}2 + 4\\,\\dfrac{d_s}{\\min l_2} \\ (0{,}4 \\ldots 1{,}0), \\quad b_m = \\lambda \\min l_2, \\quad \\psi = 0{,}5 + 3\\,\\dfrac{d_s}{\\min l_2}",
+       "M^{(0)} = -\\psi \\cdot g \\cdot l_2 \\cdot \\dfrac{l_1^2}{12}"
+      ],
+      "einsetzen": [
+       "\\lambda = 0{,}2 + 4 \\cdot \\dfrac{#dsA:2#}{#ly:2#} = #lamA:3#, \\qquad b_m = #lamA:3# \\cdot #ly:2# = #bmA:2#\\,\\mathrm{m}, \\qquad \\psi = #psiA:3#",
+       "M^{(0)}_g = -#psiA:3# \\cdot #gk:2# \\cdot #ly:2# \\cdot \\dfrac{#lx:2#^2}{12} = #M0g:1#\\,\\mathrm{kNm}, \\qquad M^{(0)}_q = #M0q:1#\\,\\mathrm{kNm}"
+      ],
+      "pruefen": [
+       {
+        "id": "psiA",
+        "label": "\\psi",
+        "einheit": ""
+       },
+       {
+        "id": "M0g",
+        "label": "M^{(0)}_g",
+        "einheit": "kNm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "lamA",
+        "expr": "Math.min(1, Math.max(0.4, 0.2 + 4*dsA/ly))",
+        "d": 3
+       },
+       {
+        "id": "bmA",
+        "expr": "lamA*ly",
+        "d": 2
+       },
+       {
+        "id": "psiA",
+        "expr": "0.5 + 3*dsA/ly",
+        "d": 3
+       },
+       {
+        "id": "M0g",
+        "expr": "-psiA*gk*ly*lx*lx/12",
+        "d": 1
+       },
+       {
+        "id": "M0q",
+        "expr": "-psiA*qk*ly*lx*lx/12",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Ersatzrahmen in x-Richtung",
+      "seite": 3,
+      "titel": "Randeinspannung Achse A: Einspannmoment",
+      "skript": "Skript Flachdecken Teil 2, Randmoment",
+      "frage": "Berechne $I_{col}$, $I_B$, $c_o = c_u$, die Einspannmomente und die Momente je Meter an Stütze A.",
+      "formel": [
+       "c_o = c_u = \\dfrac{l_B\\,I_{col}}{I_B\\,l_{col}}, \\qquad M_A = M^{(0)}\\,\\dfrac{c_o + c_u}{1 + c_o + c_u}, \\qquad m_A = \\dfrac{M_A}{l_2}"
+      ],
+      "einsetzen": [
+       "I_{col} = \\dfrac{#dsA:2#^4}{12} = #IcA:5#\\,\\mathrm{m^4}, \\qquad I_B = \\dfrac{#bmA:2# \\cdot #h:2#^3}{12} = #IbA:5#\\,\\mathrm{m^4}",
+       "c_o = c_u = \\dfrac{#lx:2# \\cdot #IcA:5#}{#IbA:5# \\cdot #hs:2#} = #cA:2#",
+       "M_{A,g} = #M0g:1# \\cdot \\dfrac{2 \\cdot #cA:2#}{1 + 2 \\cdot #cA:2#} = #MAg:0#\\,\\mathrm{kNm}, \\qquad M_{A,q} = #MAq:0#\\,\\mathrm{kNm}",
+       "m_{g} = \\dfrac{#MAg:0#}{#ly:2#} = #mgA:1#\\,\\mathrm{kNm/m}, \\qquad m_{q} = #mqA:1#\\,\\mathrm{kNm/m}"
+      ],
+      "notiz": "Die Lösung rundet λ auf 0,41 (b_m = 3,08 m) und c auf 0,81; die Momente bleiben gleich.",
+      "pruefen": [
+       {
+        "id": "cA",
+        "label": "c_o",
+        "einheit": ""
+       },
+       {
+        "id": "mgA",
+        "label": "m_g",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "IcA",
+        "expr": "Math.pow(dsA, 4)/12",
+        "d": 5
+       },
+       {
+        "id": "IbA",
+        "expr": "bmA*h*h*h/12",
+        "d": 5
+       },
+       {
+        "id": "cA",
+        "expr": "lx*IcA/(IbA*hs)",
+        "d": 3
+       },
+       {
+        "id": "MAg",
+        "expr": "M0g*2*cA/(1 + 2*cA)",
+        "d": 1
+       },
+       {
+        "id": "MAq",
+        "expr": "M0q*2*cA/(1 + 2*cA)",
+        "d": 1
+       },
+       {
+        "id": "mgA",
+        "expr": "MAg/ly",
+        "d": 1
+       },
+       {
+        "id": "mqA",
+        "expr": "MAq/ly",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Ersatzrahmen in x-Richtung",
+      "seite": 4,
+      "titel": "Randeinspannung Achse E (Wand)",
+      "skript": "Skript Flachdecken Teil 2, Randmoment",
+      "frage": "Bestimme das Einspannmoment je Meter in Wandmitte (Wanddicke $t = #tw:2#\\,\\mathrm{m}$, Streifen 1 m).",
+      "text": "In Wandmitte wirkt ein 1 m breiter Wandstreifen oben und unten gegen einen 1 m breiten Plattenstreifen.",
+      "formel": [
+       "m^{(0)} = -\\dfrac{g\\,l^2}{12}, \\qquad c = \\dfrac{l\\,I_W}{I_B\\,l_W}, \\qquad m_E = m^{(0)}\\,\\dfrac{2c}{1 + 2c}"
+      ],
+      "einsetzen": [
+       "m^{(0)}_g = -\\dfrac{#gk:2# \\cdot #lx:2#^2}{12} = #m0Eg:1#\\,\\mathrm{kNm/m}, \\qquad m^{(0)}_q = #m0Eq:1#\\,\\mathrm{kNm/m}",
+       "I_W = \\dfrac{1{,}0 \\cdot #tw:2#^3}{12} = #IW:5#, \\quad I_B = \\dfrac{1{,}0 \\cdot #h:2#^3}{12} = #IB1:5#, \\quad c = #cE:2#",
+       "m_{E,g} = #m0Eg:1# \\cdot \\dfrac{2 \\cdot #cE:2#}{1 + 2 \\cdot #cE:2#} = #mgE:1#\\,\\mathrm{kNm/m}, \\qquad m_{E,q} = #mqE:1#\\,\\mathrm{kNm/m}"
+      ],
+      "notiz": "Am Wandkopf (für die halbe Platte wirksam) ergibt sich mit λ = 0,4, b_m = 1,5 m und ψ = 0,62 ein Einspannmoment von −53 bzw. −17 kNm; im Streifenschritt werden die Achsen A bis C betrachtet.",
+      "pruefen": [
+       {
+        "id": "mgE",
+        "label": "m_{E,g}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "m0Eg",
+        "expr": "-gk*lx*lx/12",
+        "d": 1
+       },
+       {
+        "id": "m0Eq",
+        "expr": "-qk*lx*lx/12",
+        "d": 1
+       },
+       {
+        "id": "IW",
+        "expr": "tw*tw*tw/12",
+        "d": 5
+       },
+       {
+        "id": "IB1",
+        "expr": "h*h*h/12",
+        "d": 5
+       },
+       {
+        "id": "cE",
+        "expr": "lx*IW/(IB1*hs)",
+        "d": 2
+       },
+       {
+        "id": "mgE",
+        "expr": "m0Eg*2*cE/(1 + 2*cE)",
+        "d": 1
+       },
+       {
+        "id": "mqE",
+        "expr": "m0Eq*2*cE/(1 + 2*cE)",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Ersatzrahmen in x-Richtung",
+      "seite": 4,
+      "titel": "Momente des Vierfeldträgers",
+      "skript": "Skript Flachdecken Teil 2, Ersatzträger",
+      "frage": "Bestimme die Feld- und Stützmomente je Meter des Vierfeldträgers in $x$-Richtung für $g$ und $q$ (ungünstige Laststellung).",
+      "text": "Beiwerte des Durchlaufträgers mit gleichen Stützweiten (Tabellenwerk); hier über die Dreimomentengleichung berechnet.",
+      "formel": [
+       "m_g = f_g \\cdot g \\cdot l_x^2, \\qquad m_q = f_q \\cdot q \\cdot l_x^2"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrr} & \\text{Feld I} & \\text{Stütze B} & \\text{Feld II} & \\text{Stütze C}\\\\ \\hline f_g & #fxIg:3# & #fxBg:3# & #fxIIg:3# & #fxCg:3# \\\\ f_q & #fxIq:3# & #fxBq:3# & #fxIIq:3# & #fxCq:3# \\\\ m_g\\ [\\mathrm{kNm/m}] & #xIg:1# & #xBg:1# & #xIIg:1# & #xCg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #xIq:1# & #xBq:1# & #xIIq:1# & #xCq:1#\\end{array}"
+      ],
+      "notiz": "Beiwerte auf drei Stellen gerundet wie im Tabellenwerk. Für das Feld II steht in der Lösung f_q = 0,08 (genau 0,0805), daher dort 13,5 statt 13,7 kNm/m.",
+      "pruefen": [
+       {
+        "id": "xBg",
+        "label": "m_{g,B}",
+        "einheit": "kNm/m"
+       },
+       {
+        "id": "xBq",
+        "label": "m_{q,B}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fxIg",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).g.f[0]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "fxIq",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).q.f[0]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "xIg",
+        "expr": "fxIg*gk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "xIq",
+        "expr": "fxIq*qk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "fxBg",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).g.s[1]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "fxBq",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).q.s[1]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "xBg",
+        "expr": "fxBg*gk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "xBq",
+        "expr": "fxBq*qk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "fxIIg",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).g.f[1]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "fxIIq",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).q.f[1]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "xIIg",
+        "expr": "fxIIg*gk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "xIIq",
+        "expr": "fxIIq*qk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "fxCg",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).g.s[2]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "fxCq",
+        "expr": "Math.round(dlt([lx, lx, lx, lx]).q.s[2]/(lx*lx)*1000)/1000",
+        "d": 3
+       },
+       {
+        "id": "xCg",
+        "expr": "fxCg*gk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "xCq",
+        "expr": "fxCq*qk*lx*lx",
+        "d": 1
+       },
+       {
+        "id": "yIg",
+        "expr": "gk*dlt([ly1, ly, ly]).g.f[0]",
+        "d": 1
+       },
+       {
+        "id": "yIq",
+        "expr": "qk*dlt([ly1, ly, ly]).q.f[0]",
+        "d": 1
+       },
+       {
+        "id": "fyIg",
+        "expr": "dlt([ly1, ly, ly]).g.f[0]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "fyIq",
+        "expr": "dlt([ly1, ly, ly]).q.f[0]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "y2g",
+        "expr": "gk*dlt([ly1, ly, ly]).g.s[1]",
+        "d": 1
+       },
+       {
+        "id": "y2q",
+        "expr": "qk*dlt([ly1, ly, ly]).q.s[1]",
+        "d": 1
+       },
+       {
+        "id": "fy2g",
+        "expr": "dlt([ly1, ly, ly]).g.s[1]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "fy2q",
+        "expr": "dlt([ly1, ly, ly]).q.s[1]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "yIIg",
+        "expr": "gk*dlt([ly1, ly, ly]).g.f[1]",
+        "d": 1
+       },
+       {
+        "id": "yIIq",
+        "expr": "qk*dlt([ly1, ly, ly]).q.f[1]",
+        "d": 1
+       },
+       {
+        "id": "fyIIg",
+        "expr": "dlt([ly1, ly, ly]).g.f[1]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "fyIIq",
+        "expr": "dlt([ly1, ly, ly]).q.f[1]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "y3g",
+        "expr": "gk*dlt([ly1, ly, ly]).g.s[2]",
+        "d": 1
+       },
+       {
+        "id": "y3q",
+        "expr": "qk*dlt([ly1, ly, ly]).q.s[2]",
+        "d": 1
+       },
+       {
+        "id": "fy3g",
+        "expr": "dlt([ly1, ly, ly]).g.s[2]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "fy3q",
+        "expr": "dlt([ly1, ly, ly]).q.s[2]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "yIIIg",
+        "expr": "gk*dlt([ly1, ly, ly]).g.f[2]",
+        "d": 1
+       },
+       {
+        "id": "yIIIq",
+        "expr": "qk*dlt([ly1, ly, ly]).q.f[2]",
+        "d": 1
+       },
+       {
+        "id": "fyIIIg",
+        "expr": "dlt([ly1, ly, ly]).g.f[2]/(ly*ly)",
+        "d": 4
+       },
+       {
+        "id": "fyIIIq",
+        "expr": "dlt([ly1, ly, ly]).q.f[2]/(ly*ly)",
+        "d": 4
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Ersatzträger in y-Richtung",
+      "seite": 5,
+      "titel": "Momente des Dreifeldträgers",
+      "skript": "Skript Flachdecken Teil 2, Ersatzträger",
+      "frage": "Bestimme die Momente des Dreifeldträgers in $y$-Richtung ($#ly1:2#$ / $#ly:2#$ / $#ly:2#\\,\\mathrm{m}$, Unterzüge in Achse 1 und 4 gelenkig).",
+      "text": "Ungleiche Stützweiten: Beiwerte aus einer Nebenrechnung (Dreimomentengleichung), bezogen auf $l_y^2$.",
+      "formel": [
+       "m_g = f_g \\cdot g \\cdot l_y^2, \\qquad m_q = f_q \\cdot q \\cdot l_y^2"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrrr} & \\text{Feld I} & \\text{Stütze 2} & \\text{Feld II} & \\text{Stütze 3} & \\text{Feld III}\\\\ \\hline f_g & #fyIg:4# & #fy2g:4# & #fyIIg:4# & #fy3g:4# & #fyIIIg:4# \\\\ f_q & #fyIq:4# & #fy2q:4# & #fyIIq:4# & #fy3q:4# & #fyIIIq:4# \\\\ m_g\\ [\\mathrm{kNm/m}] & #yIg:1# & #y2g:1# & #yIIg:1# & #y3g:1# & #yIIIg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #yIq:1# & #y2q:1# & #yIIq:1# & #y3q:1# & #yIIIq:1#\\end{array}"
+      ],
+      "notiz": "In der Lösung steht in der Formel für m_q versehentlich 9,5 statt 3,0; gerechnet ist mit q = 3,0 kN/m².",
+      "pruefen": [
+       {
+        "id": "y3g",
+        "label": "m_{g,3}",
+        "einheit": "kNm/m"
+       },
+       {
+        "id": "y3q",
+        "label": "m_{q,3}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": []
+     },
+     {
+      "abschnitt": "3.1 Streifenmomente",
+      "seite": 6,
+      "titel": "Gurtstreifenmomente x-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Verteilung auf die Streifen",
+      "frage": "Verteile die Rahmenmomente mit den Faktoren $k$ auf inneren und äußeren Gurtstreifen und Feldstreifen.",
+      "text": "Anwendbar, weil $0{,}75 \\le l_x/l_y \\le 1{,}33$. Randstütze A: 2,85 / 2,15 / 0; Innenstütze: 2,10 / 1,40 / 0,50; Feld: 1,25 / 1,25 / 0,84.",
+      "formel": [
+       "m_{Streifen} = k \\cdot m_{Rahmen}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrrr} & \\text{Stütze A} & \\text{Feld I} & \\text{Stütze B} & \\text{Feld II} & \\text{Stütze C}\\\\ \\hline \\text{innerer Gurtstreifen: k} & 2{,}85 & 1{,}25 & 2{,}10 & 1{,}25 & 2{,}10 \\\\ m_g\\ [\\mathrm{kNm/m}] & #xGAg:1# & #xGIg:1# & #xGBg:1# & #xGIIg:1# & #xGCg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #xGAq:1# & #xGIq:1# & #xGBq:1# & #xGIIq:1# & #xGCq:1# \\\\ \\text{äußerer Gurtstreifen: k} & 2{,}15 & 1{,}25 & 1{,}40 & 1{,}25 & 1{,}40 \\\\ m_g\\ [\\mathrm{kNm/m}] & #xNAg:1# & #xNIg:1# & #xNBg:1# & #xNIIg:1# & #xNCg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #xNAq:1# & #xNIq:1# & #xNBq:1# & #xNIIq:1# & #xNCq:1# \\\\ \\text{Feldstreifen: k} & 0{,}00 & 0{,}84 & 0{,}50 & 0{,}84 & 0{,}50 \\\\ m_g\\ [\\mathrm{kNm/m}] & #xFAg:1# & #xFIg:1# & #xFBg:1# & #xFIIg:1# & #xFCg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #xFAq:1# & #xFIq:1# & #xFBq:1# & #xFIIq:1# & #xFCq:1#\\end{array}"
+      ],
+      "pruefen": [
+       {
+        "id": "xGBg",
+        "label": "m_{g,B}",
+        "einheit": "kNm/m"
+       },
+       {
+        "id": "xGIg",
+        "label": "m_{g,I}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "xGAg",
+        "expr": "(2.85*mgA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGAq",
+        "expr": "(2.85*mqA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGIg",
+        "expr": "(1.25*xIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGIq",
+        "expr": "(1.25*xIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGBg",
+        "expr": "(2.1*xBg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGBq",
+        "expr": "(2.1*xBq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGIIg",
+        "expr": "(1.25*xIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGIIq",
+        "expr": "(1.25*xIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGCg",
+        "expr": "(2.1*xCg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xGCq",
+        "expr": "(2.1*xCq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNAg",
+        "expr": "(2.15*mgA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNAq",
+        "expr": "(2.15*mqA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNIg",
+        "expr": "(1.25*xIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNIq",
+        "expr": "(1.25*xIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNBg",
+        "expr": "(1.4*xBg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNBq",
+        "expr": "(1.4*xBq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNIIg",
+        "expr": "(1.25*xIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNIIq",
+        "expr": "(1.25*xIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNCg",
+        "expr": "(1.4*xCg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xNCq",
+        "expr": "(1.4*xCq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFAg",
+        "expr": "(0.0*mgA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFAq",
+        "expr": "(0.0*mqA) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFIg",
+        "expr": "(0.84*xIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFIq",
+        "expr": "(0.84*xIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFBg",
+        "expr": "(0.5*xBg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFBq",
+        "expr": "(0.5*xBq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFIIg",
+        "expr": "(0.84*xIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFIIq",
+        "expr": "(0.84*xIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFCg",
+        "expr": "(0.5*xCg) || 0",
+        "d": 1
+       },
+       {
+        "id": "xFCq",
+        "expr": "(0.5*xCq) || 0",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.1 Streifenmomente",
+      "seite": 6,
+      "titel": "Gurtstreifenmomente y-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Verteilung auf die Streifen",
+      "frage": "Verteile die Momente in $y$-Richtung auf die Streifen.",
+      "text": "An den Unterzügen (Achse 1 und 4) entsteht kein Stützmoment. Wegen der Linienlagerung erhalten Feld I und III im Feldstreifen 0,90 statt 0,84 und im Gurtstreifen 1,15.",
+      "formel": [
+       "m_{Streifen} = k \\cdot m_{Rahmen}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrrr} & \\text{Feld I} & \\text{Stütze 2} & \\text{Feld II} & \\text{Stütze 3} & \\text{Feld III}\\\\ \\hline \\text{innerer Gurtstreifen: k} & 1{,}15 & 2{,}10 & 1{,}25 & 2{,}10 & 1{,}15 \\\\ m_g\\ [\\mathrm{kNm/m}] & #yGIg:1# & #yG2g:1# & #yGIIg:1# & #yG3g:1# & #yGIIIg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #yGIq:1# & #yG2q:1# & #yGIIq:1# & #yG3q:1# & #yGIIIq:1# \\\\ \\text{äußerer Gurtstreifen: k} & 1{,}15 & 1{,}40 & 1{,}25 & 1{,}40 & 1{,}15 \\\\ m_g\\ [\\mathrm{kNm/m}] & #yNIg:1# & #yN2g:1# & #yNIIg:1# & #yN3g:1# & #yNIIIg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #yNIq:1# & #yN2q:1# & #yNIIq:1# & #yN3q:1# & #yNIIIq:1# \\\\ \\text{Feldstreifen: k} & 0{,}90 & 0{,}50 & 0{,}84 & 0{,}50 & 0{,}90 \\\\ m_g\\ [\\mathrm{kNm/m}] & #yFIg:1# & #yF2g:1# & #yFIIg:1# & #yF3g:1# & #yFIIIg:1# \\\\ m_q\\ [\\mathrm{kNm/m}] & #yFIq:1# & #yF2q:1# & #yFIIq:1# & #yF3q:1# & #yFIIIq:1#\\end{array}"
+      ],
+      "pruefen": [
+       {
+        "id": "yG3g",
+        "label": "m_{g,3}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "yGIg",
+        "expr": "(1.15*yIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yGIq",
+        "expr": "(1.15*yIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yG2g",
+        "expr": "(2.1*y2g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yG2q",
+        "expr": "(2.1*y2q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yGIIg",
+        "expr": "(1.25*yIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yGIIq",
+        "expr": "(1.25*yIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yG3g",
+        "expr": "(2.1*y3g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yG3q",
+        "expr": "(2.1*y3q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yGIIIg",
+        "expr": "(1.15*yIIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yGIIIq",
+        "expr": "(1.15*yIIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIg",
+        "expr": "(1.15*yIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIq",
+        "expr": "(1.15*yIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yN2g",
+        "expr": "(1.4*y2g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yN2q",
+        "expr": "(1.4*y2q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIIg",
+        "expr": "(1.25*yIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIIq",
+        "expr": "(1.25*yIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yN3g",
+        "expr": "(1.4*y3g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yN3q",
+        "expr": "(1.4*y3q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIIIg",
+        "expr": "(1.15*yIIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yNIIIq",
+        "expr": "(1.15*yIIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIg",
+        "expr": "(0.9*yIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIq",
+        "expr": "(0.9*yIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yF2g",
+        "expr": "(0.5*y2g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yF2q",
+        "expr": "(0.5*y2q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIIg",
+        "expr": "(0.84*yIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIIq",
+        "expr": "(0.84*yIIq) || 0",
+        "d": 1
+       },
+       {
+        "id": "yF3g",
+        "expr": "(0.5*y3g) || 0",
+        "d": 1
+       },
+       {
+        "id": "yF3q",
+        "expr": "(0.5*y3q) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIIIg",
+        "expr": "(0.9*yIIIg) || 0",
+        "d": 1
+       },
+       {
+        "id": "yFIIIq",
+        "expr": "(0.9*yIIIq) || 0",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.2 Bemessungsmomente",
+      "seite": 7,
+      "titel": "Bemessungsmomente x-Richtung",
+      "skript": "Skript Flachdecken Teil 2",
+      "frage": "Bilde die Bemessungsmomente im Grenzzustand der Tragfähigkeit.",
+      "formel": [
+       "m_{Ed} = 1{,}35\\,m_g + 1{,}5\\,m_q"
+      ],
+      "einsetzen": [
+       "\\text{z. B. Feld I, innerer Gurtstreifen: } m_{Ed} = 1{,}35 \\cdot #xGIg:1# + 1{,}5 \\cdot #xGIq:1# = #xGIe:1#\\,\\mathrm{kNm/m}",
+       "\\begin{array}{l|rrrrr} & \\text{Stütze A} & \\text{Feld I} & \\text{Stütze B} & \\text{Feld II} & \\text{Stütze C}\\\\ \\hline \\text{innerer Gurtstreifen} & #xGAe:1# & #xGIe:1# & #xGBe:1# & #xGIIe:1# & #xGCe:1# \\\\ \\text{äußerer Gurtstreifen} & #xNAe:1# & #xNIe:1# & #xNBe:1# & #xNIIe:1# & #xNCe:1# \\\\ \\text{Feldstreifen} & #xFAe:1# & #xFIe:1# & #xFBe:1# & #xFIIe:1# & #xFCe:1#\\end{array}",
+       "\\text{GZG Feld I: } m_{\\psi_1} = #xGIg:1# + 0{,}5 \\cdot #xGIq:1# = #sls1:1#, \\quad m_{\\psi_2} = #xGIg:1# + 0{,}3 \\cdot #xGIq:1# = #sls2:1#\\,\\mathrm{kNm/m}"
+      ],
+      "pruefen": [
+       {
+        "id": "xGBe",
+        "label": "m_{Ed,B}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "xGAe",
+        "expr": "1.35*xGAg + 1.5*xGAq",
+        "d": 1
+       },
+       {
+        "id": "xGIe",
+        "expr": "1.35*xGIg + 1.5*xGIq",
+        "d": 1
+       },
+       {
+        "id": "xGBe",
+        "expr": "1.35*xGBg + 1.5*xGBq",
+        "d": 1
+       },
+       {
+        "id": "xGIIe",
+        "expr": "1.35*xGIIg + 1.5*xGIIq",
+        "d": 1
+       },
+       {
+        "id": "xGCe",
+        "expr": "1.35*xGCg + 1.5*xGCq",
+        "d": 1
+       },
+       {
+        "id": "xNAe",
+        "expr": "1.35*xNAg + 1.5*xNAq",
+        "d": 1
+       },
+       {
+        "id": "xNIe",
+        "expr": "1.35*xNIg + 1.5*xNIq",
+        "d": 1
+       },
+       {
+        "id": "xNBe",
+        "expr": "1.35*xNBg + 1.5*xNBq",
+        "d": 1
+       },
+       {
+        "id": "xNIIe",
+        "expr": "1.35*xNIIg + 1.5*xNIIq",
+        "d": 1
+       },
+       {
+        "id": "xNCe",
+        "expr": "1.35*xNCg + 1.5*xNCq",
+        "d": 1
+       },
+       {
+        "id": "xFAe",
+        "expr": "1.35*xFAg + 1.5*xFAq",
+        "d": 1
+       },
+       {
+        "id": "xFIe",
+        "expr": "1.35*xFIg + 1.5*xFIq",
+        "d": 1
+       },
+       {
+        "id": "xFBe",
+        "expr": "1.35*xFBg + 1.5*xFBq",
+        "d": 1
+       },
+       {
+        "id": "xFIIe",
+        "expr": "1.35*xFIIg + 1.5*xFIIq",
+        "d": 1
+       },
+       {
+        "id": "xFCe",
+        "expr": "1.35*xFCg + 1.5*xFCq",
+        "d": 1
+       },
+       {
+        "id": "sls1",
+        "expr": "xGIg + 0.5*xGIq",
+        "d": 1
+       },
+       {
+        "id": "sls2",
+        "expr": "xGIg + 0.3*xGIq",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.2 Bemessungsmomente",
+      "seite": 7,
+      "titel": "Bemessungsmomente y-Richtung",
+      "skript": "Skript Flachdecken Teil 2",
+      "frage": "Bilde die Bemessungsmomente in $y$-Richtung.",
+      "formel": [
+       "m_{Ed} = 1{,}35\\,m_g + 1{,}5\\,m_q"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrrr} & \\text{Feld I} & \\text{Stütze 2} & \\text{Feld II} & \\text{Stütze 3} & \\text{Feld III}\\\\ \\hline \\text{innerer Gurtstreifen} & #yGIe:1# & #yG2e:1# & #yGIIe:1# & #yG3e:1# & #yGIIIe:1# \\\\ \\text{äußerer Gurtstreifen} & #yNIe:1# & #yN2e:1# & #yNIIe:1# & #yN3e:1# & #yNIIIe:1# \\\\ \\text{Feldstreifen} & #yFIe:1# & #yF2e:1# & #yFIIe:1# & #yF3e:1# & #yFIIIe:1#\\end{array}"
+      ],
+      "pruefen": [
+       {
+        "id": "yG3e",
+        "label": "m_{Ed,3}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "yGIe",
+        "expr": "1.35*yGIg + 1.5*yGIq",
+        "d": 1
+       },
+       {
+        "id": "yG2e",
+        "expr": "1.35*yG2g + 1.5*yG2q",
+        "d": 1
+       },
+       {
+        "id": "yGIIe",
+        "expr": "1.35*yGIIg + 1.5*yGIIq",
+        "d": 1
+       },
+       {
+        "id": "yG3e",
+        "expr": "1.35*yG3g + 1.5*yG3q",
+        "d": 1
+       },
+       {
+        "id": "yGIIIe",
+        "expr": "1.35*yGIIIg + 1.5*yGIIIq",
+        "d": 1
+       },
+       {
+        "id": "yNIe",
+        "expr": "1.35*yNIg + 1.5*yNIq",
+        "d": 1
+       },
+       {
+        "id": "yN2e",
+        "expr": "1.35*yN2g + 1.5*yN2q",
+        "d": 1
+       },
+       {
+        "id": "yNIIe",
+        "expr": "1.35*yNIIg + 1.5*yNIIq",
+        "d": 1
+       },
+       {
+        "id": "yN3e",
+        "expr": "1.35*yN3g + 1.5*yN3q",
+        "d": 1
+       },
+       {
+        "id": "yNIIIe",
+        "expr": "1.35*yNIIIg + 1.5*yNIIIq",
+        "d": 1
+       },
+       {
+        "id": "yFIe",
+        "expr": "1.35*yFIg + 1.5*yFIq",
+        "d": 1
+       },
+       {
+        "id": "yF2e",
+        "expr": "1.35*yF2g + 1.5*yF2q",
+        "d": 1
+       },
+       {
+        "id": "yFIIe",
+        "expr": "1.35*yFIIg + 1.5*yFIIq",
+        "d": 1
+       },
+       {
+        "id": "yF3e",
+        "expr": "1.35*yF3g + 1.5*yF3q",
+        "d": 1
+       },
+       {
+        "id": "yFIIIe",
+        "expr": "1.35*yFIIIg + 1.5*yFIIIq",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.1 Biegebemessung y-Richtung",
+      "seite": 9,
+      "titel": "Biegebemessung y-Richtung",
+      "skript": "Skript Flachdecken Teil 2; Betonbau 3 (Biegung)",
+      "frage": "Bemesse die Streifen in $y$-Richtung ($b = 1\\,\\mathrm{m}$, $d_y = #dycm:1#\\,\\mathrm{cm}$).",
+      "formel": [
+       "\\mu_{Eds} = \\dfrac{|m_{Ed}|}{b\\,d^2\\,f_{cd}} \\;\\rightarrow\\; \\omega, \\qquad a_s = \\dfrac{\\omega\\,b\\,d\\,f_{cd}}{f_{yd}}"
+      ],
+      "einsetzen": [
+       "\\text{z. B. Stütze 3, innen: } \\mu_{Eds} = \\dfrac{#yG3e:1# \\cdot 10^{-3}}{1 \\cdot #dy:3#^2 \\cdot #fcT:2#} = #bG3u:3#, \\quad \\omega = #bG3w:3#, \\quad a_s = #bG3a:1#\\,\\mathrm{cm^2/m}",
+       "\\begin{array}{l|rrrrr} & \\text{Feld I} & \\text{Stütze 2} & \\text{Feld II} & \\text{Stütze 3} & \\text{Feld III}\\\\ \\hline \\text{innerer Gurtstreifen:}\\ \\mu_{Eds} & #bGIu:3# & #bG2u:3# & #bGIIu:3# & #bG3u:3# & #bGIIIu:3# \\\\ \\omega & #bGIw:3# & #bG2w:3# & #bGIIw:3# & #bG3w:3# & #bGIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bGIa:1# & #bG2a:1# & #bGIIa:1# & #bG3a:1# & #bGIIIa:1# \\\\ \\text{äußerer Gurtstreifen:}\\ \\mu_{Eds} & #bNIu:3# & #bN2u:3# & #bNIIu:3# & #bN3u:3# & #bNIIIu:3# \\\\ \\omega & #bNIw:3# & #bN2w:3# & #bNIIw:3# & #bN3w:3# & #bNIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bNIa:1# & #bN2a:1# & #bNIIa:1# & #bN3a:1# & #bNIIIa:1# \\\\ \\text{Feldstreifen:}\\ \\mu_{Eds} & #bFIu:3# & #bF2u:3# & #bFIIu:3# & #bF3u:3# & #bFIIIu:3# \\\\ \\omega & #bFIw:3# & #bF2w:3# & #bFIIw:3# & #bF3w:3# & #bFIIIw:3# \\\\ \\text{erf } a_s\\ [\\mathrm{cm^2/m}] & #bFIa:1# & #bF2a:1# & #bFIIa:1# & #bF3a:1# & #bFIIIa:1#\\end{array}"
+      ],
+      "notiz": "Die Lösung bildet μ und a_s mit f_ck/γ_c = 26,7 N/mm² (ohne 0,85), obwohl oben 22,7 angegeben ist; das wird hier übernommen. ω ist zwischen den Tafelzeilen interpoliert. Gewählt sind z. B. über Stütze 3 innen Ø20/10 (31,4 cm²/m), über Stütze 2 innen Ø16/10 (20,1 cm²/m).",
+      "pruefen": [
+       {
+        "id": "bG3a",
+        "label": "a_{s,3}",
+        "einheit": "cm²/m"
+       },
+       {
+        "id": "bG2a",
+        "label": "a_{s,2}",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "bGIu",
+        "expr": "Math.abs(yGIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bGIw",
+        "expr": "tafel(bGIu).w",
+        "d": 3
+       },
+       {
+        "id": "bGIa",
+        "expr": "bGIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bG2u",
+        "expr": "Math.abs(yG2e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bG2w",
+        "expr": "tafel(bG2u).w",
+        "d": 3
+       },
+       {
+        "id": "bG2a",
+        "expr": "bG2w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bGIIu",
+        "expr": "Math.abs(yGIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bGIIw",
+        "expr": "tafel(bGIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bGIIa",
+        "expr": "bGIIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bG3u",
+        "expr": "Math.abs(yG3e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bG3w",
+        "expr": "tafel(bG3u).w",
+        "d": 3
+       },
+       {
+        "id": "bG3a",
+        "expr": "bG3w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bGIIIu",
+        "expr": "Math.abs(yGIIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bGIIIw",
+        "expr": "tafel(bGIIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bGIIIa",
+        "expr": "bGIIIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bNIu",
+        "expr": "Math.abs(yNIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bNIw",
+        "expr": "tafel(bNIu).w",
+        "d": 3
+       },
+       {
+        "id": "bNIa",
+        "expr": "bNIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bN2u",
+        "expr": "Math.abs(yN2e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bN2w",
+        "expr": "tafel(bN2u).w",
+        "d": 3
+       },
+       {
+        "id": "bN2a",
+        "expr": "bN2w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bNIIu",
+        "expr": "Math.abs(yNIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bNIIw",
+        "expr": "tafel(bNIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bNIIa",
+        "expr": "bNIIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bN3u",
+        "expr": "Math.abs(yN3e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bN3w",
+        "expr": "tafel(bN3u).w",
+        "d": 3
+       },
+       {
+        "id": "bN3a",
+        "expr": "bN3w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bNIIIu",
+        "expr": "Math.abs(yNIIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bNIIIw",
+        "expr": "tafel(bNIIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bNIIIa",
+        "expr": "bNIIIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bFIu",
+        "expr": "Math.abs(yFIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bFIw",
+        "expr": "tafel(bFIu).w",
+        "d": 3
+       },
+       {
+        "id": "bFIa",
+        "expr": "bFIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bF2u",
+        "expr": "Math.abs(yF2e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bF2w",
+        "expr": "tafel(bF2u).w",
+        "d": 3
+       },
+       {
+        "id": "bF2a",
+        "expr": "bF2w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bFIIu",
+        "expr": "Math.abs(yFIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bFIIw",
+        "expr": "tafel(bFIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bFIIa",
+        "expr": "bFIIw*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bF3u",
+        "expr": "Math.abs(yF3e)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bF3w",
+        "expr": "tafel(bF3u).w",
+        "d": 3
+       },
+       {
+        "id": "bF3a",
+        "expr": "bF3w*100*dy*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "bFIIIu",
+        "expr": "Math.abs(yFIIIe)/1000/(fcT*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "bFIIIw",
+        "expr": "tafel(bFIIIu).w",
+        "d": 3
+       },
+       {
+        "id": "bFIIIa",
+        "expr": "bFIIIw*100*dy*100*fcT/435",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.2/4.4 Stützenkräfte und Mindestmomente",
+      "seite": 8,
+      "titel": "Stützenkräfte 3/B und 2/B",
+      "skript": "Skript Flachdecken Teil 2, Querkräfte",
+      "frage": "Bestimme die Stützenkräfte der Mittelstützen 3/B und 2/B über die Durchlauffaktoren beider Richtungen.",
+      "formel": [
+       "V_g = g\\,f_{gx}\\,f_{gy}\\,l_x\\,l_y, \\qquad V_q = q\\,f_{qx}\\,f_{qy}\\,l_x\\,l_y, \\qquad V_{Ed} = 1{,}35\\,V_g + 1{,}5\\,V_q"
+      ],
+      "einsetzen": [
+       "f_{gx} = #fgxB:3#,\\ f_{qx} = #fqxB:3#;\\quad \\text{Achse 3: } f_{gy} = #fgy3:3#,\\ f_{qy} = #fqy3:3#;\\quad \\text{Achse 2: } f_{gy} = #fgy2:3#,\\ f_{qy} = #fqy2:3#",
+       "\\text{3/B: } V_g = #Vg3:0#,\\ V_q = #Vq3:0#,\\ V_{Ed} = #V3B:0#\\,\\mathrm{kN}",
+       "\\text{2/B: } V_g = #Vg2:0#,\\ V_q = #Vq2:0#,\\ V_{Ed} = #V2B:0#\\,\\mathrm{kN}"
+      ],
+      "pruefen": [
+       {
+        "id": "V3B",
+        "label": "V_{Ed,3/B}",
+        "einheit": "kN"
+       },
+       {
+        "id": "V2B",
+        "label": "V_{Ed,2/B}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fgxB",
+        "expr": "dlt([lx, lx, lx, lx]).g.r[1]/lx",
+        "d": 3
+       },
+       {
+        "id": "fqxB",
+        "expr": "dlt([lx, lx, lx, lx]).q.r[1]/lx",
+        "d": 3
+       },
+       {
+        "id": "fgy3",
+        "expr": "dlt([ly1, ly, ly]).g.r[2]/ly",
+        "d": 3
+       },
+       {
+        "id": "fqy3",
+        "expr": "dlt([ly1, ly, ly]).q.r[2]/ly",
+        "d": 3
+       },
+       {
+        "id": "fgy2",
+        "expr": "dlt([ly1, ly, ly]).g.r[1]/ly",
+        "d": 3
+       },
+       {
+        "id": "fqy2",
+        "expr": "dlt([ly1, ly, ly]).q.r[1]/ly",
+        "d": 3
+       },
+       {
+        "id": "Vg3",
+        "expr": "gk*fgxB*fgy3*lx*ly",
+        "d": 0
+       },
+       {
+        "id": "Vq3",
+        "expr": "qk*fqxB*fqy3*lx*ly",
+        "d": 0
+       },
+       {
+        "id": "V3B",
+        "expr": "1.35*Vg3 + 1.5*Vq3",
+        "d": 0
+       },
+       {
+        "id": "Vg2",
+        "expr": "gk*fgxB*fgy2*lx*ly",
+        "d": 0
+       },
+       {
+        "id": "Vq2",
+        "expr": "qk*fqxB*fqy2*lx*ly",
+        "d": 0
+       },
+       {
+        "id": "V2B",
+        "expr": "1.35*Vg2 + 1.5*Vq2",
+        "d": 0
+       }
+      ]
+     },
+     {
+      "abschnitt": "3.2/4.4 Stützenkräfte und Mindestmomente",
+      "seite": 16,
+      "titel": "Mindestmomente an der Mittelstütze 3/B",
+      "skript": "Skript Flachdecken Teil 2, Mindestmomente",
+      "frage": "Bestimme das Mindestmoment oben an 3/B und die zugehörige Bewehrung in beiden Richtungen.",
+      "formel": [
+       "m_{Ed} = \\eta \\cdot V_{Ed}, \\quad \\eta = -0{,}125 \\ \\text{(Innenstütze, oben)}"
+      ],
+      "einsetzen": [
+       "m_{Ed} = -0{,}125 \\cdot #V3B:0# = -#mm3:1#\\,\\mathrm{kNm/m}",
+       "x: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dx:3#^2 \\cdot #fcT:2#} = #mmxu:3# \\Rightarrow \\omega = #mmxw:3#,\\ a_s = #mmxa:1#\\,\\mathrm{cm^2/m}",
+       "y: \\ \\mu_{Eds} = \\dfrac{#mm3:1# \\cdot 10^{-3}}{#dy:3#^2 \\cdot #fcT:2#} = #mmyu:3# \\Rightarrow \\omega = #mmyw:3#,\\ a_s = #mmya:1#\\,\\mathrm{cm^2/m}"
+      ],
+      "notiz": "Lösung: 16,4 bzw. 17,2 cm²/m (ω aus einer etwas anderen Tafel). Das Mindestmoment ist im äußeren Gurtstreifen maßgebend; gewählt Ø16/10.",
+      "pruefen": [
+       {
+        "id": "mm3",
+        "label": "|m_{Ed}|",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "mm3",
+        "expr": "0.125*V3B",
+        "d": 1
+       },
+       {
+        "id": "mmxu",
+        "expr": "mm3/1000/(dx*dx*fcT)",
+        "d": 3
+       },
+       {
+        "id": "mmxw",
+        "expr": "tafel(mmxu).w",
+        "d": 3
+       },
+       {
+        "id": "mmxa",
+        "expr": "mmxw*100*dx*100*fcT/435",
+        "d": 1
+       },
+       {
+        "id": "mmyu",
+        "expr": "mm3/1000/(dy*dy*fcT)",
+        "d": 3
+       },
+       {
+        "id": "mmyw",
+        "expr": "tafel(mmyu).w",
+        "d": 3
+       },
+       {
+        "id": "mmya",
+        "expr": "mmyw*100*dy*100*fcT/435",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "seite": 11,
+      "titel": "Kritischer Rundschnitt und Einwirkung",
+      "skript": "DIN 1045-1 (Lösung)",
+      "frage": "Bestimme den kritischen Rundschnitt im Abstand $1{,}5d$ und $v_{Ed}$ je Meter für die Stütze $#a:2# \\times #b:2#\\,\\mathrm{m}$ ($\\beta = 1{,}05$).",
+      "formel": [
+       "u = 2\\,(a + b) + 2\\pi \\cdot 1{,}5\\,d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u}"
+      ],
+      "einsetzen": [
+       "u = 2 \\cdot (#a:2# + #b:2#) + 3\\pi \\cdot #d:3# = #uk:2#\\,\\mathrm{m}",
+       "v_{Ed} = \\dfrac{1{,}05 \\cdot #V3MN:3#}{#uk:2#} = #vEd:3#\\,\\mathrm{MN/m}"
+      ],
+      "notiz": "Die Lösung rechnet das Durchstanzen noch nach DIN 1045-1 (Rundschnitt bei 1,5d, v in MN/m, v_Rd,ct, κ_a). Im Skript und in Thema 3 gilt DIN EN 1992-1-1 (Rundschnitt bei 2d, v in MN/m²). Als d setzt die Lösung 0,235 m (= d_y) an.",
+      "pruefen": [
+       {
+        "id": "uk",
+        "label": "u",
+        "einheit": "m"
+       },
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "d",
+        "expr": "dy",
+        "d": 3
+       },
+       {
+        "id": "V3MN",
+        "expr": "V3B/1000",
+        "d": 3
+       },
+       {
+        "id": "uk",
+        "expr": "2*(a + b) + 3*Math.PI*d",
+        "d": 3
+       },
+       {
+        "id": "vEd",
+        "expr": "1.05*V3MN/uk",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "seite": 12,
+      "titel": "Tragfähigkeit ohne und mit Durchstanzbewehrung",
+      "skript": "DIN 1045-1 (Lösung)",
+      "frage": "Berechne $\\rho_l$, $\\kappa$, $v_{Rd,ct}$ und $v_{Rd,max} = 1{,}5\\,v_{Rd,ct}$.",
+      "formel": [
+       "\\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le 0{,}02, \\quad \\kappa = 1 + \\sqrt{200/d} \\le 2{,}0, \\quad v_{Rd,ct} = 0{,}14\\,\\eta_1\\,\\kappa\\,(100\\,\\rho_l\\,f_{ck})^{1/3}\\,d"
+      ],
+      "einsetzen": [
+       "\\rho_{lx} = \\dfrac{#asx:1#}{100 \\cdot #dxcm:1#} = #rx:4#, \\quad \\rho_{ly} = \\dfrac{#asy:1#}{100 \\cdot #dycm:1#} = #ry:4#, \\quad \\rho_l = #rho:4#",
+       "\\kappa = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #kap:2#",
+       "v_{Rd,ct} = 0{,}14 \\cdot 1{,}0 \\cdot #kap:2# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} \\cdot #d:3# = #vct:3#\\,\\mathrm{MN/m}",
+       "v_{Rd,max} = 1{,}5 \\cdot #vct:3# = #vmx:3#\\,\\mathrm{MN/m}",
+       {
+        "wenn": "vEd > vct && vEd <= vmx",
+        "t": "v_{Rd,ct} < v_{Ed} = #vEd:3# \\le v_{Rd,max} \\;\\Rightarrow\\; \\text{Durchstanzbewehrung nötig und möglich}"
+       },
+       {
+        "wenn": "vEd <= vct",
+        "t": "v_{Ed} \\le v_{Rd,ct} \\;\\Rightarrow\\; \\text{keine Durchstanzbewehrung nötig}"
+       },
+       {
+        "wenn": "vEd > vmx",
+        "t": "v_{Ed} > v_{Rd,max} \\;\\Rightarrow\\; \\text{Platte verstärken}"
+       }
+      ],
+      "notiz": "Lösung: v_Rd,ct = 0,238 und v_Rd,max = 0,358 MN/m; mit den ungerundeten ρ-Werten ergibt sich 0,237.",
+      "pruefen": [
+       {
+        "id": "vct",
+        "label": "v_{Rd,ct}",
+        "einheit": "MN/m"
+       },
+       {
+        "id": "vmx",
+        "label": "v_{Rd,max}",
+        "einheit": "MN/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "dmm",
+        "expr": "d*1000",
+        "d": 0
+       },
+       {
+        "id": "rx",
+        "expr": "asx/(100*dxcm)",
+        "d": 4
+       },
+       {
+        "id": "ry",
+        "expr": "asy/(100*dycm)",
+        "d": 4
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(0.02, Math.sqrt(rx*ry))",
+        "d": 4
+       },
+       {
+        "id": "kap",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "vct",
+        "expr": "0.14*kap*Math.cbrt(100*rho*fck)*d",
+        "d": 3
+       },
+       {
+        "id": "vmx",
+        "expr": "1.5*vct",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "seite": 15,
+      "titel": "Durchstanzbewehrung je Reihe",
+      "skript": "DIN 1045-1 (Lösung)",
+      "frage": "Bestimme für drei Bügelreihen ($0{,}5d$, dann $s_w = 0{,}75d$) Umfang, $v_{Ed,i}$, $A_{sw,i}$ und die Mindestbewehrung.",
+      "formel": [
+       "A_{sw,1} = (v_{Ed,1} - v_{Rd,ct})\\,\\dfrac{u_1}{\\kappa_s\\,f_{yd}}, \\qquad A_{sw,i} = (v_{Ed,i} - v_{Rd,ct})\\,\\dfrac{u_i\\,s_w}{\\kappa_s\\,f_{yd}\\,d}",
+       "\\kappa_s = 0{,}7 + 0{,}3\\,\\dfrac{d - 400}{400} \\ (0{,}7 \\ldots 1{,}0), \\qquad A_{sw,min} = 0{,}6\\,\\rho_{w,min}\\,s_w\\,u_i"
+      ],
+      "einsetzen": [
+       "\\kappa_s = #ks:2#, \\qquad u_i = 2\\,(a + b) + 2\\pi\\,r_i",
+       "\\begin{array}{l|rrr} & \\text{1. Reihe} & \\text{2. Reihe} & \\text{3. Reihe}\\\\ \\hline r_i\\ [\\mathrm{m}] & #p1:3# & #p2:3# & #p3:3# \\\\ u_i\\ [\\mathrm{m}] & #ui1:2# & #ui2:2# & #ui3:2# \\\\ v_{Ed,i}\\ [\\mathrm{MN/m}] & #ve1:3# & #ve2:3# & #ve3:3# \\\\ A_{sw,i}\\ [\\mathrm{cm^2}] & #as1:2# & #as2:2# & #as3:2# \\\\ A_{sw,min}\\ [\\mathrm{cm^2}] & #am1:2# & #am2:2# & #am3:2#\\end{array}"
+      ],
+      "notiz": "Weil v_Rd,ct hier 0,237 statt 0,238 MN/m ist, liegen die A_sw,i etwas über der Lösung (22,1 / 10,0 / 3,6 cm²). Gewählt in der Lösung: 30 Ø10 in Reihe 1 und 2 (23,6 cm²), 24 Ø8 in Reihe 3 (12,1 cm²); ρ_w,min = 1,12 ‰ für C40/50. In Reihe 1 wird für A_sw,min die Breite 0,5d angesetzt.",
+      "pruefen": [
+       {
+        "id": "as1",
+        "label": "A_{sw,1}",
+        "einheit": "cm²"
+       },
+       {
+        "id": "as2",
+        "label": "A_{sw,2}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "ks",
+        "expr": "Math.min(1, Math.max(0.7, 0.7 + 0.3*(dmm - 400)/400))",
+        "d": 2
+       },
+       {
+        "id": "sw",
+        "expr": "0.75*d",
+        "d": 4
+       },
+       {
+        "id": "p1",
+        "expr": "0.5*d",
+        "d": 4
+       },
+       {
+        "id": "p2",
+        "expr": "p1 + sw",
+        "d": 4
+       },
+       {
+        "id": "p3",
+        "expr": "p2 + sw",
+        "d": 4
+       },
+       {
+        "id": "ui1",
+        "expr": "2*(a + b) + 2*Math.PI*p1",
+        "d": 3
+       },
+       {
+        "id": "ui2",
+        "expr": "2*(a + b) + 2*Math.PI*p2",
+        "d": 3
+       },
+       {
+        "id": "ui3",
+        "expr": "2*(a + b) + 2*Math.PI*p3",
+        "d": 3
+       },
+       {
+        "id": "ve1",
+        "expr": "1.05*V3MN/ui1",
+        "d": 3
+       },
+       {
+        "id": "ve2",
+        "expr": "1.05*V3MN/ui2",
+        "d": 3
+       },
+       {
+        "id": "ve3",
+        "expr": "1.05*V3MN/ui3",
+        "d": 3
+       },
+       {
+        "id": "as1",
+        "expr": "Math.max(0, ve1 - vct)*ui1/(ks*435)*1e4",
+        "d": 2
+       },
+       {
+        "id": "as2",
+        "expr": "Math.max(0, ve2 - vct)*ui2*sw/(ks*435*d)*1e4",
+        "d": 2
+       },
+       {
+        "id": "as3",
+        "expr": "Math.max(0, ve3 - vct)*ui3*sw/(ks*435*d)*1e4",
+        "d": 2
+       },
+       {
+        "id": "am1",
+        "expr": "0.6*rhow*p1*ui1*1e4",
+        "d": 2
+       },
+       {
+        "id": "am2",
+        "expr": "0.6*rhow*sw*ui2*1e4",
+        "d": 2
+       },
+       {
+        "id": "am3",
+        "expr": "0.6*rhow*sw*ui3*1e4",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "4.2 Durchstanzen Mittelstütze 3/B (DIN 1045-1)",
+      "seite": 13,
+      "titel": "Äußerer Rundschnitt",
+      "skript": "DIN 1045-1 (Lösung)",
+      "frage": "Prüfe im Abstand $1{,}5d$ hinter der letzten Reihe $v_{Ed} \\le v_{Rd,ct,a} = \\kappa_a\\,v_{Rd,ct}$ für 2 und 3 Reihen.",
+      "formel": [
+       "\\kappa_a = 1 - \\dfrac{0{,}29\\,l_w}{3{,}5\\,d} \\ge 0{,}71, \\qquad u_a = 2\\,(a + b) + 2\\pi\\,(l_w + 1{,}5\\,d)"
+      ],
+      "einsetzen": [
+       "\\text{2 Reihen: } l_w = #p2:3#,\\ \\kappa_a = #ka2:2#,\\ u_a = #ua2:2#\\,\\mathrm{m},\\ v_{Ed} = #va2:3# \\text{ vs. } v_{Rd,ct,a} = #vr2:3#\\,\\mathrm{MN/m}",
+       {
+        "wenn": "va2 > vr2",
+        "t": "\\quad\\Rightarrow\\ \\text{nicht ausreichend}"
+       },
+       {
+        "wenn": "va2 <= vr2",
+        "t": "\\quad\\checkmark"
+       },
+       "\\text{3 Reihen: } l_w = #p3:3#,\\ \\kappa_a = #ka3:2#,\\ u_a = #ua3:2#\\,\\mathrm{m},\\ v_{Ed} = #va3:3# \\text{ vs. } v_{Rd,ct,a} = #vr3:3#\\,\\mathrm{MN/m}",
+       {
+        "wenn": "va3 <= vr3",
+        "t": "\\quad\\checkmark\\ \\text{drei Bügelreihen}"
+       },
+       {
+        "wenn": "va3 > vr3",
+        "t": "\\quad\\Rightarrow\\ \\text{weitere Reihe nötig}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "va3",
+        "label": "v_{Ed,a}",
+        "einheit": "MN/m"
+       },
+       {
+        "id": "vr3",
+        "label": "v_{Rd,ct,a}",
+        "einheit": "MN/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "ka2",
+        "expr": "Math.max(0.71, 1 - 0.29*p2/(3.5*d))",
+        "d": 3
+       },
+       {
+        "id": "ka3",
+        "expr": "Math.max(0.71, 1 - 0.29*p3/(3.5*d))",
+        "d": 3
+       },
+       {
+        "id": "ua2",
+        "expr": "2*(a + b) + 2*Math.PI*(p2 + 1.5*d)",
+        "d": 3
+       },
+       {
+        "id": "ua3",
+        "expr": "2*(a + b) + 2*Math.PI*(p3 + 1.5*d)",
+        "d": 3
+       },
+       {
+        "id": "va2",
+        "expr": "1.05*V3MN/ua2",
+        "d": 3
+       },
+       {
+        "id": "va3",
+        "expr": "1.05*V3MN/ua3",
+        "d": 3
+       },
+       {
+        "id": "vr2",
+        "expr": "ka2*vct",
+        "d": 3
+       },
+       {
+        "id": "vr3",
+        "expr": "ka3*vct",
+        "d": 3
+       }
+      ]
+     }
+    ],
+    "einheiten": {}
    }
   ]
  },

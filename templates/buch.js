@@ -72,6 +72,25 @@ const BUCHFN = {
       for (let i = 0; i < 4; i++) out.push(bis(ax, by, (i + 1) * Math.PI / 8) - bis(ax, by, i * Math.PI / 8));
     return out;
   },
+  /* Durchlaufträger mit gelenkigen Endauflagern (Dreimomentengleichung), Stützweiten L[]:
+     g = Volllast 1, q = ungünstigste feldweise Laststellung 1. Liefert Stützmomente s (≤ 0), Feldmomente f (max) und Auflagerkräfte r (max), je Einheitslast. */
+  dlt(L){
+    const key = L.join("/"); BUCHFN._dlt ??= {}; if (BUCHFN._dlt[key]) return BUCHFN._dlt[key];
+    const n = L.length;
+    const stuetz = w => { const m = n - 1, A = [...Array(m)].map(() => Array(m).fill(0)), b = Array(m).fill(0);
+      for (let i = 0; i < m; i++){ const a = L[i], c = L[i + 1]; A[i][i] = 2 * (a + c); if (i) A[i][i - 1] = a; if (i < m - 1) A[i][i + 1] = c; b[i] = -(w[i] * a ** 3 + w[i + 1] * c ** 3) / 4; }
+      for (let i = 1; i < m; i++){ const f = A[i][i - 1] / A[i - 1][i - 1]; A[i][i] -= f * A[i - 1][i]; A[i][i - 1] = 0; b[i] -= f * b[i - 1]; }
+      const M = Array(m).fill(0); for (let i = m - 1; i >= 0; i--) M[i] = (b[i] - (i < m - 1 ? A[i][i + 1] * M[i + 1] : 0)) / A[i][i];
+      return [0, ...M, 0]; };
+    const auswerten = w => { const M = stuetz(w), f = [], r = Array(n + 1).fill(0);
+      L.forEach((l, i) => { const Va = w[i] * l / 2 + (M[i + 1] - M[i]) / l; r[i] += Va; r[i + 1] += w[i] * l - Va;
+        f.push(w[i] > 0 ? M[i] + Va * Va / (2 * w[i]) : -Infinity); });
+      return {M, f, r}; };
+    const g = auswerten(Array(n).fill(1)), q = {s: Array(n + 1).fill(0), f: Array(n).fill(0), r: Array(n + 1).fill(0)};
+    for (let k = 1; k < 1 << n; k++){ const w = L.map((_, i) => (k >> i) & 1), e = auswerten(w);
+      e.M.forEach((v, i) => q.s[i] = Math.min(q.s[i], v)); e.f.forEach((v, i) => q.f[i] = Math.max(q.f[i], v)); e.r.forEach((v, i) => q.r[i] = Math.max(q.r[i], v)); }
+    return BUCHFN._dlt[key] = {g: {s: g.M, f: g.f, r: g.r}, q};
+  },
   cotStufe(summe, nfcd){
     for (const c of [1.8, 1.6, 1.4, 1.2, 1.0]) if (summe / (nfcd / (c + 1 / c)) <= 1) return c;
     return 1.0;
@@ -88,7 +107,7 @@ function Buch(t, el){
     el.innerHTML = `<p class="note">Rechenbeispiele aus ${quellen.map(esc).join(" und ")}. Die Ausgangswerte lassen sich um ±10 % verändern; System, Rechenweg und Ergebnisse rechnen mit.</p>
     <div class="bb-wahl">${BB.beispiele.map((b, k) => `
       <button class="bb-karte" type="button" data-k="${k}">
-        <svg viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ, stanz_ecke: ICON_STANZ_ECKE, stanz_innen: ICON_STANZ, stanz_duebel: ICON_DUEBEL})[b.system] || ICON_TRAEGER}</svg>
+        <svg viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, flachdecke2: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ, stanz_ecke: ICON_STANZ_ECKE, stanz_innen: ICON_STANZ, stanz_duebel: ICON_DUEBEL})[b.system] || ICON_TRAEGER}</svg>
         <span class="label">${esc((b.quelle || BB.quelle).split(":")[0])} · ${esc(b.abschnitt)}</span>
         <h3>${esc(b.titel)}</h3>
         <p>${esc(b.untertitel)} · ${b.schritte.length} Schritte</p>
@@ -110,7 +129,7 @@ function Buch(t, el){
     el.innerHTML = `
     <div class="bb-top"><button class="back" id="bb-zur" type="button">← Beispiel wählen</button>
       <div class="seg qkarten bb-tabs" id="bb-sel">${BB.beispiele.map((b, i) => `<button type="button" data-k="${i}" class="${i === wahl ? "on" : ""}" title="${esc(b.untertitel)}">
-        <svg class="qsym" viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ, stanz_ecke: ICON_STANZ_ECKE, stanz_innen: ICON_STANZ, stanz_duebel: ICON_DUEBEL})[b.system] || ICON_TRAEGER}</svg>
+        <svg class="qsym" viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, flachdecke2: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ, stanz_ecke: ICON_STANZ_ECKE, stanz_innen: ICON_STANZ, stanz_duebel: ICON_DUEBEL})[b.system] || ICON_TRAEGER}</svg>
         <span class="qt">${esc(b.titel).replace(/(Plattenbalken|Torsions|Hohlkasten)(?=\p{Ll})/gu, "$1&shy;")}</span><span class="qq">${esc((b.quelle || BB.quelle).split(":")[0])}</span></button>`).join("")}</div></div>
     <div class="bb-head"><span class="label">${esc(B.quelle || BB.quelle)} · ${esc(B.abschnitt)}</span><h3>${esc(B.untertitel)}</h3><p>${B.aufgabe}</p>
       <details class="bb-quellen" id="bb-quellen"><summary>Quelle und eigene Unterlagen <span class="bb-qn" id="bb-qn"></span></summary>
@@ -221,7 +240,7 @@ function Buch(t, el){
       const {ctx} = ctxNeu();
       $("#bb-sg").innerHTML = svgSchnitt(B, ctx).replace(/bb-(pf|pk|ms|hatch)/g, "sg-$1");
       if (v3) v3.update(ctx);
-      $("#bb-svg").innerHTML = (({kern: svgKern, balken: svgBalken, kragarm: svgKragarm, kreuz: svgKreuz, bruecke: svgBruecke, flachdecke: svgFlachdecke, durchstanzen: svgDurchstanzen, stanz_ecke: (c, k) => svgStanz(c, k, "ecke"), stanz_innen: (c, k) => svgStanz(c, k, "innen"), stanz_duebel: (c, k) => svgStanz(c, k, "duebel")})[B.system] || svgTraeger)(ctx, id => { const e = B.eingaben.find(x => x.id === id); return !!e && (typeof e.wert === "string" ? p[id] !== e.wert : Math.abs(p[id] / e.wert - 1) > 0.0005); });
+      $("#bb-svg").innerHTML = (({kern: svgKern, balken: svgBalken, kragarm: svgKragarm, kreuz: svgKreuz, bruecke: svgBruecke, flachdecke: svgFlachdecke, flachdecke2: svgFD2, durchstanzen: svgDurchstanzen, stanz_ecke: (c, k) => svgStanz(c, k, "ecke"), stanz_innen: (c, k) => svgStanz(c, k, "innen"), stanz_duebel: (c, k) => svgStanz(c, k, "duebel")})[B.system] || svgTraeger)(ctx, id => { const e = B.eingaben.find(x => x.id === id); return !!e && (typeof e.wert === "string" ? p[id] !== e.wert : Math.abs(p[id] / e.wert - 1) > 0.0005); });
     }
     function rechnen(){
       const {ctx, digits} = ctxNeu(); ctxJetzt = ctx; richtig.clear(); versucht.clear();
@@ -733,6 +752,80 @@ function svgFlachdecke(c, chg){
   const p = `(g<tspan class="ix" dy="4">d</tspan><tspan dy="-4"> + q</tspan><tspan class="ix" dy="4">d</tspan><tspan dy="-4">)</tspan>`;
   s += system(420, 3, `l<tspan class="ix" dy="4">y</tspan><tspan dy="-4"> = ${fmt(ly, 2)}</tspan>`, "Y-Richtung (m<tspan class=\"ix\" dy=\"4\">xx</tspan><tspan dy=\"-4\">): Dreifeldträger</tspan>", `l<tspan class="ix" dy="4">x</tspan><tspan dy="-4"> · ${p}</tspan>`, ["A", "B", "C", "D"]);
   s += system(548, 4, `l<tspan class="ix" dy="4">x</tspan><tspan dy="-4"> = ${fmt(lx, 2)}</tspan>`, "X-Richtung (m<tspan class=\"ix\" dy=\"4\">yy</tspan><tspan dy=\"-4\">): Vierfeldträger</tspan>", `l<tspan class="ix" dy="4">y</tspan><tspan dy="-4"> · ${p}</tspan>`, ["A", "B", "C", "D", "E"]);
+  return s;
+}
+
+/* Übung Flachdecken Beispiel 2: Grundriss (A–E, 1–4) mit Rand-/Mittelstützen, Wand und Unterzügen, darunter die Ersatzträger */
+function svgFD2(c, chg){
+  const k = id => chg(id) ? "chg" : "";
+  const Ly = [c.ly1, c.ly, c.ly], Lx = 4 * c.lx, LyS = Ly.reduce((a, b) => a + b, 0);
+  let s = BB_DEFS;
+  const sk = Math.min(440 / Lx, 270 / LyS), X = 50, Y = 52;
+  const gx = i => X + i * c.lx * sk, gy = j => Y + (LyS - Ly.slice(0, j).reduce((a, b) => a + b, 0)) * sk;   /* Achse 1 unten */
+  s += bbU(24, 24, "Grundriss");
+  s += `<rect class="conc" x="${X}" y="${Y}" width="${Lx * sk}" height="${LyS * sk}"/>`;
+  /* Gurtstreifen um Achse B (je 0,2·l) zur Orientierung */
+  s += `<rect class="sg neg" opacity="0.3" x="${gx(1) - 0.2 * c.lx * sk}" y="${Y}" width="${0.4 * c.lx * sk}" height="${LyS * sk}"/>`;
+  for (let i = 0; i <= 4; i++) s += `<line class="dim" stroke-dasharray="8 4" x1="${gx(i)}" y1="${Y - 12}" x2="${gx(i)}" y2="${gy(0) + 8}"/><text x="${gx(i)}" y="${Y - 16}" text-anchor="middle" class="lbl2">${"ABCDE"[i]}</text>`;
+  for (let j = 0; j <= 3; j++) s += `<line class="dim" stroke-dasharray="8 4" x1="${X - 12}" y1="${gy(j)}" x2="${gx(4) + 8}" y2="${gy(j)}"/><text x="${X - 16}" y="${gy(j) + 4}" text-anchor="end" class="lbl2">${j + 1}</text>`;
+  /* Unterzüge in 1 und 4, Wand in E */
+  s += `<line x1="${X}" y1="${gy(0)}" x2="${gx(4)}" y2="${gy(0)}" stroke="currentColor" stroke-width="5"/><line x1="${X}" y1="${gy(3)}" x2="${gx(4)}" y2="${gy(3)}" stroke="currentColor" stroke-width="5"/>`;
+  s += `<rect x="${gx(4) - c.tw * sk / 2}" y="${Y}" width="${Math.max(4, c.tw * sk)}" height="${LyS * sk}" fill="currentColor"/>`;
+  for (let i = 0; i <= 3; i++) for (const j of [1, 2]){
+    const w = (i === 0 ? c.dsA : c.a) * sk, h = (i === 0 ? c.dsA : c.b) * sk;
+    s += `<rect x="${gx(i) - Math.max(4, w) / 2}" y="${gy(j) - Math.max(4, h) / 2}" width="${Math.max(4, w)}" height="${Math.max(4, h)}" fill="currentColor"/>`;
+  }
+  s += `<circle cx="${gx(1)}" cy="${gy(2)}" r="16" fill="none" stroke="var(--accent)" stroke-width="2.4"/><text x="${gx(1) + 20}" y="${gy(2) - 12}" class="lbl2" fill="var(--accent)">3/B</text>`;
+  s += `<text x="${X + 6}" y="${gy(0) - 6}" class="dl">Unterzug</text><text x="${gx(4) - 8}" y="${Y + 14}" text-anchor="end" class="dl">Wand</text>`;
+  s += bbKette([gx(1), gx(2)], gy(0) + 26, [`l<tspan class="ix" dy="4">x</tspan><tspan dy="-4"> = ${fmt(c.lx, 2)}</tspan>`], true, [k("lx")]);
+  s += bbKette([gy(1), gy(0)], gx(4) + 22, [fmt(c.ly1, 2)], false, [k("ly1")]);
+  s += bbKette([gy(2), gy(1)], gx(4) + 22, [fmt(c.ly, 2)], false, [k("ly")]);
+  s += bbKette([gy(3), gy(2)], gx(4) + 22, [fmt(c.ly, 2)], false, [k("ly")]);
+
+  const tx = 556;
+  s += bbU(704, 24, "Vorgaben", "end");
+  s += `<text x="${tx}" y="62" class="in2 ${k("beton")}">${esc(c.beton)}</text>
+    <text x="${tx}" y="84" class="in2 ${k("h")}">h = ${fmt(c.h * 100, 0)} cm</text>
+    <text x="${tx}" y="106" class="in2 ${k("a") || k("b")}">Mitte ${fmt(c.a * 100, 0)}/${fmt(c.b * 100, 0)} cm</text>
+    <text x="${tx}" y="128" class="in2 ${k("dsA")}">Rand ${fmt(c.dsA * 100, 0)}/${fmt(c.dsA * 100, 0)} cm</text>
+    <text x="${tx}" y="158" class="in2 ${k("gA")}">g<tspan class="ix" dy="4">k</tspan><tspan dy="-4"> = ${fmt(c.gk, 2)} kN/m²</tspan></text>
+    <text x="${tx}" y="180" class="in2 ${k("qk")}">q<tspan class="ix" dy="4">k</tspan><tspan dy="-4"> = ${fmt(c.qk, 2)} kN/m²</tspan></text>
+    <text x="${tx}" y="210" class="in2 gr">V<tspan class="ix" dy="4">Ed,3/B</tspan><tspan dy="-4"> = ${fmt(c.V3B, 0)} kN</tspan></text>`;
+
+  /* Ersatzträger */
+  const traeger = (y, L, titel, links, rechts) => {
+    const x0 = 60, W = 600, ges = L.reduce((a, b) => a + b, 0), f = W / ges;
+    let t = `<text x="24" y="${y - 40}" class="ttl-u">${titel}</text><line class="bb-beam" x1="${x0}" y1="${y}" x2="${x0 + W}" y2="${y}"/>`;
+    let xa = x0;
+    const pos = [x0]; L.forEach(l => { xa += l * f; pos.push(xa); });
+    pos.forEach((x, i) => {
+      const art = i === 0 ? links : i === pos.length - 1 ? rechts : "stuetze";
+      if (art === "gelenk") t += `<path d="M${x} ${y + 2}l-7 12h14z" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+      else t += `<line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y + 22}" stroke="currentColor" stroke-width="${art === "wand" ? 6 : 3}"/>`;
+    });
+    for (let i = 0; i <= 24; i++){ const x = x0 + 4 + i * (W - 8) / 24; t += bbPfeil(x, y - 24, x, y - 3, "ld thin"); }
+    L.forEach((l, i) => t += `<text x="${(pos[i] + pos[i + 1]) / 2}" y="${y + 30}" text-anchor="middle" class="dl">${fmt(l, 2)}</text>`);
+    return t;
+  };
+  s += traeger(420, [c.lx, c.lx, c.lx, c.lx], "x-Richtung: Vierfeldträger, eingespannt in Stütze A und Wand E", "stuetze", "wand");
+  s += traeger(540, Ly, "y-Richtung: Dreifeldträger auf den Unterzügen 1 und 4", "gelenk", "gelenk");
+  return s;
+}
+/* Abb. 2: Bemessungsmomente y-Richtung in den drei Streifen */
+function fd2Schnitt(c){
+  const pos = ["I", "2", "II", "3", "III"], st = [["G", "innerer Gurt", "neg"], ["N", "äußerer Gurt", "pos"], ["F", "Feldstreifen", "pos"]];
+  const max = Math.max(...pos.flatMap(p => st.map(([z]) => Math.abs(c["y" + z + p + "e"] || 0)))) || 1, y0 = 118, H = 70;
+  let s = `<text x="14" y="18" class="ttl-u">m<tspan class="ix" dy="3">Ed,y</tspan><tspan dy="-3"> [kNm/m] – innerer Gurt / äußerer Gurt / Feldstreifen</tspan></text>`;
+  pos.forEach((p, i) => {
+    const x0 = 50 + i * 132;
+    st.forEach(([z, , cls], j) => {
+      const v = c["y" + z + p + "e"] || 0, hb = Math.abs(v) / max * H, x = x0 + j * 30, yb = v < 0 ? y0 - hb : y0;
+      s += `<rect class="sg ${v < 0 ? "neg" : "pos"}" opacity="${1 - j * 0.28}" x="${x}" y="${yb}" width="26" height="${hb}"/>`;
+      if (j === 0) s += `<text x="${x + 13}" y="${v < 0 ? yb - 4 : yb + hb + 12}" text-anchor="middle" class="sgv ${v < 0 ? "neg" : "pos"}">${fmt(v, 0)}</text>`;
+    });
+    s += `<text x="${x0 + 43}" y="${y0 + 86}" text-anchor="middle" class="dl">${/\d/.test(p) ? "Stütze" : "Feld"} ${p}</text>`;
+  });
+  s += `<line class="bb-gnd" x1="40" y1="${y0}" x2="700" y2="${y0}"/>`;
   return s;
 }
 
@@ -1389,6 +1482,7 @@ function svgTraeger(c, chg){
 function svgSchnitt(B, c){
   let s = BB_DEFS;
   if (B.system === "flachdecke") return s + fdStreifen(c);
+  if (B.system === "flachdecke2") return s + fd2Schnitt(c);
   if (B.system === "durchstanzen") return s + dsSchnitt(c);
   if (B.system?.startsWith("stanz_")) return s + stanzSchnitt(c, B.system.slice(6));
   if (B.system === "bruecke"){

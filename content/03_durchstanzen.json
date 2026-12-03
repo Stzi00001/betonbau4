@@ -8195,6 +8195,623 @@
       ]
      }
     ]
+   },
+   {
+    "id": "uebung5",
+    "titel": "Übung 5: Innenstütze B/2 mit Bügeln",
+    "system": "stanz_innen",
+    "untertitel": "Durchstanzen einer Flachdecke im Raster 4 × 6 m: u₁, v_Rd,c, v_Rd,max, u_out, Bügelreihen",
+    "quelle": "Übung Massivbau III",
+    "auflage": "Übung 5 mit Lösungsergebnissen",
+    "abschnitt": "Übung 5",
+    "kap": "Ü5",
+    "wortlaut": {
+     "quelle": "Lösung",
+     "wert": "Lösungswert",
+     "werte": "Lösungswerte",
+     "hinweis": "Hinweis zur Lösung",
+     "seite": "Seite"
+    },
+    "abb2": "Erforderliche Bügelfläche je Reihe",
+    "aufgabe": "Flachdecke eines ausgesteiften Bürogebäudes, $h = 22\\,\\mathrm{cm}$, C30/37, quadratisches Stützenraster $4 \\times 6{,}0\\,\\mathrm{m}$ in beiden Richtungen, Platte biegefest mit den Stützen verbunden. Lasten: Eigenlast $5{,}5$, Belag $1{,}0$, Nutzlast $2{,}0$ und Trennwandzuschlag $1{,}2\\,\\mathrm{kN/m^2}$. Für die Innenstütze B/2 (40/40 cm) sind der Durchstanznachweis zu führen und die Durchstanzbügel nach DIN EN 1992-1-1 mit NA zu bemessen.",
+    "fest": [
+     [
+      "Beton",
+      "C30/37"
+     ],
+     [
+      "Stütze",
+      "Innenstütze B/2, 40/40 cm"
+     ],
+     [
+      "Bewehrung",
+      "B500, Bügel Ø8"
+     ],
+     [
+      "β",
+      "1,10 (Innenstütze)"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C30/37",
+      "werte": [
+       "C25/30",
+       "C30/37",
+       "C35/45",
+       "C40/50"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.22,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "c",
+      "label": "Stützenbreite $c$",
+      "einheit": "m",
+      "wert": 0.4,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "l",
+      "label": "Stützweite $l$",
+      "einheit": "m",
+      "wert": 6.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gk1",
+      "label": "Eigenlast $g_{k,1}$",
+      "einheit": "kN/m²",
+      "wert": 5.5,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gk2",
+      "label": "Belag $g_{k,2}$",
+      "einheit": "kN/m²",
+      "wert": 1.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk1",
+      "label": "Nutzlast $q_{k,1}$",
+      "einheit": "kN/m²",
+      "wert": 2.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk2",
+      "label": "Trennwandzuschlag $q_{k,2}$",
+      "einheit": "kN/m²",
+      "wert": 1.2,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "rhoP",
+      "label": "Längsbewehrungsgrad $\\rho_l$",
+      "einheit": "%",
+      "wert": 1.52,
+      "step": 0.01,
+      "d": 2
+     }
+    ],
+    "konstanten": {},
+    "ergebnisse": [
+     {
+      "titel": "Einwirkung",
+      "wert": "vEd",
+      "d": 3,
+      "einheit": "MN/m²",
+      "sub": "$V_{Ed} = #VEd:1#\\,\\mathrm{kN}$, $u_1 = #u1:2#\\,\\mathrm{m}$"
+     },
+     {
+      "titel": "Widerstand ohne Bügel",
+      "wert": "vRc",
+      "d": 3,
+      "einheit": "MN/m²",
+      "sub": "$v_{Rd,max} = #vmax:2#\\,\\mathrm{MN/m^2}$"
+     },
+     {
+      "titel": "Grundwert der Bügel",
+      "wert": "Asw",
+      "d": 2,
+      "einheit": "cm²",
+      "sub": "Reihe 1: $#A1:2#\\,\\mathrm{cm^2}$"
+     },
+     {
+      "titel": "Äußerer Rundschnitt",
+      "wert": "rout",
+      "d": 2,
+      "einheit": "m",
+      "sub": "$u_{out} = #uout:2#\\,\\mathrm{m}$"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "a) Kritischer Rundschnitt",
+      "seite": 13,
+      "titel": "Bemessungslast",
+      "skript": "Skript Durchstanzen Teil 2",
+      "frage": "Bestimme die Bemessungsflächenlast $q_{Ed}$ aus ständigen und veränderlichen Lasten.",
+      "formel": [
+       "q_{Ed} = 1{,}35\\,(g_{k,1} + g_{k,2}) + 1{,}5\\,(q_{k,1} + q_{k,2})"
+      ],
+      "einsetzen": [
+       "q_{Ed} = 1{,}35 \\cdot (#gk1:2# + #gk2:2#) + 1{,}5 \\cdot (#qk1:2# + #qk2:2#) = #qEd:3#\\,\\mathrm{kN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "qEd",
+        "label": "q_{Ed}",
+        "einheit": "kN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "qEd",
+        "expr": "1.35*(gk1 + gk2) + 1.5*(qk1 + qk2)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "a) Kritischer Rundschnitt",
+      "seite": 13,
+      "titel": "Auflagerkraft der Innenstütze B/2",
+      "skript": "Skript Durchstanzen Teil 2",
+      "frage": "Bestimme die Stützenkraft von B/2 mit den Durchlauffaktoren des Vierfeldträgers.",
+      "text": "B und 2 sind jeweils die erste Innenstütze eines Vierfeldträgers mit gleichen Stützweiten: Auflagerfaktor $1{,}143$ in beiden Richtungen.",
+      "formel": [
+       "V_{Ed} = 1{,}143 \\cdot 1{,}143 \\cdot q_{Ed}\\,l^2"
+      ],
+      "einsetzen": [
+       "V_{Ed} = 1{,}143 \\cdot 1{,}143 \\cdot #qEd:3# \\cdot #l:2#^2 = #VEd:1#\\,\\mathrm{kN}"
+      ],
+      "pruefen": [
+       {
+        "id": "VEd",
+        "label": "V_{Ed}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "VEd",
+        "expr": "1.143*1.143*qEd*l*l",
+        "d": 1
+       },
+       {
+        "id": "VEdMN",
+        "expr": "VEd/1000",
+        "d": 4
+       },
+       {
+        "id": "beta",
+        "expr": "1.1",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "a) Kritischer Rundschnitt",
+      "seite": 13,
+      "titel": "Kritischer Rundschnitt und Einwirkung",
+      "skript": "Skript Durchstanzen Teil 1–2",
+      "frage": "Bestimme $u_0$, $u_1$ (im Abstand $2d$) und $v_{Ed}$ mit $\\beta = 1{,}10$.",
+      "text": "Wie in der Lösung wird mit der mittleren Nutzhöhe $d \\approx h - 5\\,\\mathrm{cm}$ gerechnet.",
+      "formel": [
+       "u_0 = 4c, \\qquad u_1 = 4c + 2\\pi \\cdot 2d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
+      ],
+      "einsetzen": [
+       "d = #h:2# - 0{,}05 = #d:3#\\,\\mathrm{m}, \\qquad u_0 = 4 \\cdot #c:2# = #u0:2#\\,\\mathrm{m}",
+       "u_1 = 4 \\cdot #c:2# + 4\\pi \\cdot #d:3# = #u1:2#\\,\\mathrm{m}",
+       "v_{Ed} = \\dfrac{1{,}1 \\cdot #VEdMN:4#}{#u1:3# \\cdot #d:3#} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "u1",
+        "label": "u_1",
+        "einheit": "m"
+       },
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "d",
+        "expr": "h - 0.05",
+        "d": 3
+       },
+       {
+        "id": "dcm",
+        "expr": "d*100",
+        "d": 1
+       },
+       {
+        "id": "dmm",
+        "expr": "d*1000",
+        "d": 0
+       },
+       {
+        "id": "u0",
+        "expr": "4*c",
+        "d": 2
+       },
+       {
+        "id": "u1",
+        "expr": "4*c + 4*Math.PI*d",
+        "d": 3
+       },
+       {
+        "id": "vEd",
+        "expr": "beta*VEdMN/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "u0d",
+        "expr": "u0/d",
+        "d": 2
+       },
+       {
+        "id": "CRd",
+        "expr": "u0d >= 4 ? 0.12 : 0.12*(0.1*u0d + 0.6)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "a) Kritischer Rundschnitt",
+      "seite": 13,
+      "titel": "Durchstanzwiderstand ohne Bügel",
+      "skript": "Skript Durchstanzen Teil 3",
+      "frage": "Berechne $k$, $v_{min}$ und $v_{Rd,c}$ und entscheide, ob Durchstanzbewehrung nötig ist.",
+      "text": "$u_0/d \\ge 4$, also $C_{Rd,c} = 0{,}18/\\gamma_c = 0{,}12$.",
+      "formel": [
+       "k = 1 + \\sqrt{200/d} \\le 2{,}0, \\qquad v_{Rd,c} = C_{Rd,c}\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min} = 0{,}035\\,k^{3/2}\\,f_{ck}^{1/2}"
+      ],
+      "einsetzen": [
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k0:3# \\;\\Rightarrow\\; k = #k:2#",
+       "v_{min} = 0{,}035 \\cdot #k:2#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,c} = #CRd:2# \\cdot #k:2# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd > vRc",
+        "t": "v_{Ed} = #vEd:3# > v_{Rd,c} \\;\\Rightarrow\\; \\text{Durchstanzbewehrung erforderlich}"
+       },
+       {
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} = #vEd:3# \\le v_{Rd,c} \\quad\\checkmark\\ \\text{keine Durchstanzbewehrung nötig}"
+       }
+      ],
+      "notiz": "Die Anlage mit der Biegebewehrung enthält im Aufgabenblatt keine Zahlen. Aus v_Rd,c = 0,857 MN/m² der Lösung folgt ρ_l ≈ 1,52 % – dieser Wert ist hier voreingestellt.",
+      "pruefen": [
+       {
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       },
+       {
+        "id": "vmin",
+        "label": "v_{min}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "k0",
+        "expr": "1 + Math.sqrt(200/dmm)",
+        "d": 3
+       },
+       {
+        "id": "k",
+        "expr": "Math.min(2, k0)",
+        "d": 2
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(rhoP/100, 0.02)",
+        "d": 4
+       },
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(CRd*k*Math.cbrt(100*rho*fck), 0.035*Math.pow(k, 1.5)*Math.sqrt(fck))",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "b)–c) Maximalwiderstand und äußerer Rundschnitt",
+      "seite": 13,
+      "titel": "Maximaler Durchstanzwiderstand",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Prüfe $v_{Ed} \\le v_{Rd,max}$.",
+      "formel": [
+       "v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
+      ],
+      "einsetzen": [
+       "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vmax",
+        "t": "v_{Ed} = #vEd:3# \\le #vmax:3# \\quad\\checkmark"
+       },
+       {
+        "wenn": "vEd > vmax",
+        "t": "v_{Ed} = #vEd:3# > #vmax:3# \\;\\Rightarrow\\; \\text{Bügel reichen nicht}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "vmax",
+        "label": "v_{Rd,max}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "vmax",
+        "expr": "1.4*vRc",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "b)–c) Maximalwiderstand und äußerer Rundschnitt",
+      "seite": 13,
+      "titel": "Äußerer Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Bestimme $u_{out}$, ab dem keine Durchstanzbewehrung mehr nötig ist, und seinen Abstand $a_{out}$ vom Stützenrand.",
+      "formel": [
+       "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{v_{Rd,c}\\,d}, \\qquad a_{out} = \\dfrac{u_{out} - 4c}{2\\pi}"
+      ],
+      "einsetzen": [
+       "u_{out} = \\dfrac{1{,}1 \\cdot #VEdMN:4#}{#vRc:3# \\cdot #d:3#} = #uout:2#\\,\\mathrm{m}",
+       "a_{out} = \\dfrac{#uout:2# - 4 \\cdot #c:2#}{2\\pi} = #rout:3#\\,\\mathrm{m}"
+      ],
+      "notiz": "Die Lösung setzt im äußeren Rundschnitt den vollen Wert v_Rd,c an. Nach NA (und in Skript Teil 5 / Tiefgarage) wird dort mit C_Rd,c = 0,15/γ_c gerechnet; dann wäre u_out = 5,79 m und a_out = 0,67 m.",
+      "pruefen": [
+       {
+        "id": "uout",
+        "label": "u_{out}",
+        "einheit": "m"
+       },
+       {
+        "id": "rout",
+        "label": "a_{out}",
+        "einheit": "m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "uout",
+        "expr": "beta*VEdMN/(vRc*d)",
+        "d": 2
+       },
+       {
+        "id": "rout",
+        "expr": "(uout - 4*c)/(2*Math.PI)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "d)–f) Durchstanzbügel",
+      "seite": 13,
+      "titel": "Abstände und Mindestbügel",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Lege den radialen Abstand $s_r$, den tangentialen Abstand $s_t$ und die Mindestfläche eines Bügelschenkels fest.",
+      "formel": [
+       "s_r \\le 0{,}75\\,d, \\qquad s_t \\le 1{,}5\\,d \\ \\text{(innerhalb } u_1), \\qquad A_{sw,min} = \\dfrac{0{,}08\\,\\sqrt{f_{ck}}}{f_{yk}}\\,\\dfrac{s_r\\,s_t}{1{,}5}"
+      ],
+      "einsetzen": [
+       "s_r = 0{,}75 \\cdot #dcm:1# = #srcm:2#\\,\\mathrm{cm}, \\qquad s_t = 1{,}5 \\cdot #dcm:1# = #stcm:2#\\,\\mathrm{cm}",
+       "A_{sw,min} = \\dfrac{0{,}08 \\cdot \\sqrt{#fck:0#}}{500} \\cdot \\dfrac{#srcm:2# \\cdot #stcm:2#}{1{,}5} = #Amin:2#\\,\\mathrm{cm^2} \\le 0{,}50\\,\\mathrm{cm^2}\\ (\\text{Ø}8)\\ \\checkmark"
+      ],
+      "pruefen": [
+       {
+        "id": "srcm",
+        "label": "s_r",
+        "einheit": "cm"
+       },
+       {
+        "id": "Amin",
+        "label": "A_{sw,min}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "srcm",
+        "expr": "0.75*dcm",
+        "d": 2
+       },
+       {
+        "id": "stcm",
+        "expr": "1.5*dcm",
+        "d": 2
+       },
+       {
+        "id": "sr",
+        "expr": "srcm/100",
+        "d": 4
+       },
+       {
+        "id": "s0",
+        "expr": "0.5*d",
+        "d": 4
+       },
+       {
+        "id": "Amin",
+        "expr": "0.08*Math.sqrt(fck)/500*srcm*stcm/1.5",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "d)–f) Durchstanzbügel",
+      "seite": 13,
+      "titel": "Grundbewehrung im kritischen Rundschnitt",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Berechne $f_{ywd,ef}$ und die erforderliche Bügelfläche $A_{sw}$ je Reihe aus $v_{Rd,cs} = v_{Ed}$.",
+      "formel": [
+       "f_{ywd,ef} = 250 + 0{,}25\\,d \\le f_{ywd}, \\qquad A_{sw} = \\dfrac{(v_{Ed} - 0{,}75\\,v_{Rd,c})\\,u_1\\,d}{1{,}5\\,\\dfrac{d}{s_r}\\,f_{ywd,ef}}"
+      ],
+      "einsetzen": [
+       "f_{ywd,ef} = 250 + 0{,}25 \\cdot #dmm:0# = #fy:1#\\,\\mathrm{N/mm^2}",
+       "A_{sw} = \\dfrac{(#vEd:3# - 0{,}75 \\cdot #vRc:3#) \\cdot #u1:3# \\cdot #d:3#}{1{,}5 \\cdot \\frac{1}{0{,}75} \\cdot #fy:1#} = #Asw:2#\\,\\mathrm{cm^2}"
+      ],
+      "pruefen": [
+       {
+        "id": "Asw",
+        "label": "A_{sw}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fy",
+        "expr": "Math.min(435, 250 + 0.25*dmm)",
+        "d": 1
+       },
+       {
+        "id": "Asw",
+        "expr": "Math.max(0, vEd - 0.75*vRc)*u1*d/(1.5/0.75*fy)*1e4",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "d)–f) Durchstanzbügel",
+      "seite": 13,
+      "titel": "Bügelreihen",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Bestimme die Bügelfläche der Reihen ($s_0 = 0{,}5d$, dann $s_r = 0{,}75d$) und die Zahl der Schenkel Ø8.",
+      "text": "Reihe 1 mit $2{,}5\\,A_{sw}$, Reihe 2 mit $1{,}4\\,A_{sw}$, weitere Reihen mit $A_{sw}$. Schenkel: Fläche und $s_t$ je Reihe.",
+      "formel": [
+       "A_{sw,1} = 2{,}5\\,A_{sw}, \\quad A_{sw,2} = 1{,}4\\,A_{sw}, \\qquad n_i = \\max\\!\\left(\\dfrac{A_{sw,i}}{0{,}503},\\ \\dfrac{u_i}{s_t}\\right), \\quad u_i = 4c + 2\\pi\\,r_i"
+      ],
+      "einsetzen": [
+       "\\text{Reihe 1: } r = 0{,}5d = #r1:3#\\,\\mathrm{m},\\ A_{sw,1} = 2{,}5 \\cdot #Asw:2# = #A1:2#\\,\\mathrm{cm^2},\\ u = #uR1:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS1:0# \\text{ Schenkel Ø8}",
+       "\\text{Reihe 2: } r = 1{,}25d = #r2:3#\\,\\mathrm{m},\\ A_{sw,2} = 1{,}4 \\cdot #Asw:2# = #A2:2#\\,\\mathrm{cm^2},\\ u = #uR2:2#\\,\\mathrm{m} \\;\\Rightarrow\\; #nS2:0# \\text{ Schenkel Ø8}",
+       "\\text{Reihe 3: } r = 2d = #r3:3#\\,\\mathrm{m} \\;(= u_1),\\quad a_{out} - 1{,}5d = #rgr:3#\\,\\mathrm{m}",
+       {
+        "wenn": "r3 > rgr",
+        "t": "\\text{Lösung: Reihe 3 liegt außerhalb } a_{out} - 1{,}5d \\;\\Rightarrow\\; \\text{keine weitere Reihe}"
+       },
+       {
+        "wenn": "r3 <= rgr",
+        "t": "\\text{Reihe 3 liegt innerhalb } a_{out} - 1{,}5d \\;\\Rightarrow\\; A_{sw,3} = #Asw:2#\\,\\mathrm{cm^2}"
+       },
+       "\\text{Abstand Reihe 2} \\rightarrow u_{out}: \\ #rout:3# - #r2:3# = #luecke:3#\\,\\mathrm{m}\\ \\text{ zum Vergleich } 1{,}5d = #d15:3#\\,\\mathrm{m}"
+      ],
+      "notiz": "Die Lösung wählt 12 Bügel Ø8 zweischnittig (24 Schenkel = 12,1 cm²) für Reihe 1 und 10 Bügel (20 Schenkel) für Reihe 2. Nach Skript Teil 5 darf die äußerste Reihe höchstens 1,5d vor u_out liegen; hier sind es nach Reihe 2 noch 0,30 m > 0,255 m – streng genommen wäre also eine 3. Reihe mit A_sw nötig. Die Skizze zeigt die Reihen wie in der Lösung.",
+      "pruefen": [
+       {
+        "id": "A1",
+        "label": "A_{sw,1}",
+        "einheit": "cm²"
+       },
+       {
+        "id": "A2",
+        "label": "A_{sw,2}",
+        "einheit": "cm²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "r1",
+        "expr": "s0",
+        "d": 3
+       },
+       {
+        "id": "r2",
+        "expr": "s0 + sr",
+        "d": 4
+       },
+       {
+        "id": "r3",
+        "expr": "s0 + 2*sr",
+        "d": 3
+       },
+       {
+        "id": "A1",
+        "expr": "2.5*Asw",
+        "d": 2
+       },
+       {
+        "id": "A2",
+        "expr": "1.4*Asw",
+        "d": 2
+       },
+       {
+        "id": "uR1",
+        "expr": "4*c + 2*Math.PI*r1",
+        "d": 2
+       },
+       {
+        "id": "uR2",
+        "expr": "4*c + 2*Math.PI*r2",
+        "d": 2
+       },
+       {
+        "id": "nS1",
+        "expr": "Math.max(Math.ceil(A1/0.503 - 1e-9), Math.ceil(uR1/(stcm/100) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "nS2",
+        "expr": "Math.max(Math.ceil(A2/0.503 - 1e-9), Math.ceil(uR2/(stcm/100) - 1e-9))",
+        "d": 0
+       },
+       {
+        "id": "rgr",
+        "expr": "rout - 1.5*d",
+        "d": 3
+       },
+       {
+        "id": "d15",
+        "expr": "1.5*d",
+        "d": 3
+       },
+       {
+        "id": "luecke",
+        "expr": "rout - r2",
+        "d": 3
+       },
+       {
+        "id": "n",
+        "expr": "Math.max(2, Math.min(8, Math.floor((rgr - s0)/sr + 1e-9) + 1))",
+        "d": 0
+       }
+      ]
+     }
+    ]
    }
   ]
  },
