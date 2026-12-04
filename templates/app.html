@@ -3,6 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>try{const m=JSON.parse(localStorage.getItem("bb4:theme"));if(m==="dark"||m==="light")document.documentElement.dataset.theme=m;}catch(e){}</script>
 <style>
 /* Layout: Schalplan-Raster – Themen als Bauteilkarten, Werkzeuge als Positionskacheln, Rechner im Zwei-Spalten-Statikblatt */
 :root{
@@ -627,9 +628,17 @@ mjx-container{font-size:105%!important}mjx-container[display="true"]{margin:0!im
 .lt-bar i{display:block;height:100%}
 .lt-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
 .lt-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* Hell-/Dunkelmodus */
+.thema-btn{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:50;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.thema-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.thema-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{.thema-btn{display:none}}
 </style>
 
 <div class="wrap" id="app"></div>
+<button type="button" id="thema-btn" class="thema-btn" aria-label="Hell- oder Dunkelmodus umschalten" title="Hell-/Dunkelmodus"></button>
 
 <script>
 window.__texQ = [];
@@ -684,9 +693,6 @@ function toolsFor(t){
   if (t.mindmap) list.push({id:"mindmap", name:"Mindmap", desc:"Aufklappbare Themenübersicht"});
   if (t.formeln?.length) list.push({id:"formeln", name:"Formelsammlung", desc:`${t.formeln.length} Formeln mit Erläuterung`});
   if (t.paare?.length) list.push({id:"zuordnen", name:"Zuordnen", desc:`${t.paare.length} Begriffe zu Bedeutungen`});
-  if (ablaufListe(t).length) list.push({id:"ablauf", name:"Ablauf sortieren", desc:`${ablaufListe(t).length} Abläufe in die richtige Reihenfolge bringen`});
-  if (puzzleFormeln(t).length >= 3) list.push({id:"puzzle", name:"Formel-Puzzle", desc:`${puzzleFormeln(t).length} Formeln aus Bausteinen zusammensetzen`});
-  if (t.buchbeispiele?.beispiele?.length) list.push({id:"wasware", name:"Was wäre wenn?", desc:"Erst schätzen, dann rechnen: Wie reagiert das Ergebnis?"});
   if ((t.begriffe || []).length >= 9) list.push({id:"begriffe", name:"Begriffe-Rätsel", desc:"Kreuzworträtsel und Bingo mit Fachbegriffen"});
   if ((t.quiz || []).length >= DUELL_N) list.push({id:"duell", name:"Duell", desc:"Zu zweit: auf einem Gerät oder per Code auf zwei Geräten"});
   return list;
@@ -695,6 +701,17 @@ function toolsFor(t){
 /* ---------- Routing ---------- */
 function go(hash){ if (location.hash.slice(1) === hash) render(); else location.hash = hash; }
 window.addEventListener("hashchange", render);
+
+/* ---------- Hell-/Dunkelmodus ---------- */
+const SONNE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+const MOND = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>';
+function themaJetzt(){ return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function themaKnopf(){ const b = $("#thema-btn"), dunkel = themaJetzt() === "dark";
+  b.innerHTML = dunkel ? SONNE : MOND; b.title = dunkel ? "Hellmodus" : "Dunkelmodus"; b.setAttribute("aria-label", dunkel ? "Zum Hellmodus wechseln" : "Zum Dunkelmodus wechseln"); }
+$("#thema-btn").onclick = () => { const neu = themaJetzt() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = neu; store.set("theme", neu); themaKnopf(); render(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", themaKnopf);
+themaKnopf();
+
 
 function render(){
   const h = location.hash.slice(1);
@@ -706,7 +723,7 @@ function render(){
   if (!tool){ app.innerHTML = topicView(t); bindTopic(t); window.scrollTo(0,0); tex(app); return; }
   app.innerHTML = header(t, tool) + '<div id="tool"></div>';
   $("#back").onclick = () => go(t.id);
-  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen, ablauf:Ablauf, puzzle:Puzzle, wasware:Wasware, begriffe:Begriffe, duell:Duell}[tool] || (()=>{}))(t, $("#tool"));
+  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen, begriffe:Begriffe, duell:Duell}[tool] || (()=>{}))(t, $("#tool"));
   window.scrollTo(0,0); tex($("#app"));
 }
 
