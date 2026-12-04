@@ -113,6 +113,8 @@ def lade_themen():
         except json.JSONDecodeError as e:
             fehler.append(f"{f.name}: kein gültiges JSON ({e})")
             continue
+        if t.get("ausgeblendet"):          # Thema vorerst nicht anzeigen
+            continue
         for k in PFLICHT:
             if k not in t:
                 fehler.append(f"{f.name}: Feld '{k}' fehlt")
