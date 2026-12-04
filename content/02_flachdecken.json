@@ -6135,6 +6135,1593 @@
      }
     ],
     "einheiten": {}
+   },
+   {
+    "id": "flachdecke3",
+    "titel": "Übung: Flachdecke mit Kragrand",
+    "system": "flachdecke3",
+    "untertitel": "2 × 2 Felder mit 1 m Überstand und Linienlager – Gurtstreifen, Bemessung, Stützenkräfte und Durchstanzen nach DIN EN 1992-1-1",
+    "quelle": "Übung Flachdecke 2",
+    "auflage": "nach DIN EN 1992-1-1 mit NA neu gerechnet",
+    "abschnitt": "Übung 2",
+    "kap": "Ü2",
+    "wortlaut": {
+     "quelle": "Übung",
+     "wert": "Ausgangswert",
+     "werte": "Ausgangswerte",
+     "hinweis": "Hinweis",
+     "seite": "Seite"
+    },
+    "abb2": "Bemessungsmomente im inneren Gurtstreifen",
+    "aufgabe": "Flachdecke eines Bürogebäudes, $h = 25\\,\\mathrm{cm}$, C25/30, XC1, B500. Stützenachsen 1–2–3 in $x$ mit $l_x = 6{,}0\\,\\mathrm{m}$, Achsen a–b–c in $y$ mit $l_y = 5{,}0\\,\\mathrm{m}$; Achse 3 ist ein Linienlager, an den anderen Rändern kragt die Platte $1{,}0\\,\\mathrm{m}$ über die Stützenachsen aus. Stützen A–F 30/30 cm. Lasten: Eigengewicht, Fußbodenaufbau und Putz $1{,}3\\,\\mathrm{kN/m^2}$, Büro-Nutzlast. Gesucht sind die Biegebewehrung (Gurtstreifenverfahren) und der Durchstanznachweis – nach deutscher Norm und dem Vorgehen im Skript.",
+    "fest": [
+     [
+      "Beton",
+      "C25/30, XC1"
+     ],
+     [
+      "Stahl",
+      "B500"
+     ],
+     [
+      "Stützen",
+      "30/30 cm"
+     ],
+     [
+      "Lager",
+      "Achse 3 Linienlager"
+     ]
+    ],
+    "eingaben": [
+     {
+      "id": "beton",
+      "label": "Betonfestigkeitsklasse",
+      "typ": "auswahl",
+      "wert": "C25/30",
+      "werte": [
+       "C20/25",
+       "C25/30",
+       "C30/37",
+       "C35/45"
+      ]
+     },
+     {
+      "id": "xk",
+      "label": "Expositionsklasse",
+      "typ": "auswahl",
+      "wert": "XC1",
+      "werte": [
+       "XC1",
+       "XC2",
+       "XC3"
+      ]
+     },
+     {
+      "id": "h",
+      "label": "Deckendicke $h$",
+      "einheit": "m",
+      "wert": 0.25,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "lx",
+      "label": "Stützweite $l_x$",
+      "einheit": "m",
+      "wert": 6.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "ly",
+      "label": "Stützweite $l_y$",
+      "einheit": "m",
+      "wert": 5.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "lu",
+      "label": "Überstand $l_{\\ddot{u}}$",
+      "einheit": "m",
+      "wert": 1.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "gk2",
+      "label": "Fußbodenaufbau, Putz $g_{k,2}$",
+      "einheit": "kN/m²",
+      "wert": 1.3,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk1",
+      "label": "Nutzlast Büro $q_{k,1}$",
+      "einheit": "kN/m²",
+      "wert": 2.0,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "qk2",
+      "label": "Trennwandzuschlag",
+      "einheit": "kN/m²",
+      "wert": 1.2,
+      "step": 0.05,
+      "d": 2
+     },
+     {
+      "id": "c",
+      "label": "Stützenbreite $c$",
+      "einheit": "m",
+      "wert": 0.3,
+      "step": 0.01,
+      "d": 2
+     },
+     {
+      "id": "asxD",
+      "label": "Obere Bewehrung über D $a_{s,x}$",
+      "einheit": "cm²/m",
+      "wert": 20.1,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "asyD",
+      "label": "Obere Bewehrung über D $a_{s,y}$",
+      "einheit": "cm²/m",
+      "wert": 20.1,
+      "step": 0.1,
+      "d": 1
+     },
+     {
+      "id": "asR",
+      "label": "Obere Bewehrung Rand-/Eckstützen",
+      "einheit": "cm²/m",
+      "wert": 11.31,
+      "step": 0.01,
+      "d": 2
+     }
+    ],
+    "konstanten": {},
+    "ergebnisse": [
+     {
+      "titel": "Stütze 2, innerer Gurt",
+      "wert": "sxG2",
+      "d": 1,
+      "einheit": "kNm/m",
+      "sub": "$a_s = #bxG2a:1#\\,\\mathrm{cm^2/m}$"
+     },
+     {
+      "titel": "Feld 2–3, Gurtstreifen",
+      "wert": "sxGII",
+      "d": 1,
+      "einheit": "kNm/m",
+      "sub": "$a_s = #bxGIIa:1#\\,\\mathrm{cm^2/m}$"
+     },
+     {
+      "titel": "Stützenkraft D",
+      "wert": "VD",
+      "d": 0,
+      "einheit": "kN",
+      "sub": "A $#VA:0#$ · B $#VB:0#$ · C $#VC:0#$ kN"
+     },
+     {
+      "titel": "Durchstanzen D",
+      "wert": "vEd",
+      "d": 3,
+      "einheit": "MN/m²",
+      "sub": "$v_{Rd,max} = #vmax:3#$, $#n:0#$ Bügelreihen"
+     }
+    ],
+    "schritte": [
+     {
+      "abschnitt": "1 Baustoffe, Nutzhöhen, Lasten",
+      "seite": 3,
+      "titel": "Betondeckung, Nutzhöhen und Baustoffe",
+      "skript": "Skript Flachdecken Teil 2; DIN EN 1992-1-1/NA, 4.4.1",
+      "frage": "Bestimme $c_{nom}$ für #xk# (Ø12 oben/unten), die Nutzhöhen $d_x$ (äußere Lage, größere Spannweite) und $d_y$ sowie $f_{cd}$ und $f_{yd}$.",
+      "formel": [
+       "c_{nom} = \\max(c_{min,b};\\ c_{min,dur}) + \\Delta c_{dev}, \\qquad d_x = h - c_{nom} - \\dfrac{\\phi}{2}, \\qquad d_y = d_x - \\phi",
+       "f_{cd} = 0{,}85\\,\\dfrac{f_{ck}}{1{,}5}, \\qquad f_{yd} = \\dfrac{500}{1{,}15}"
+      ],
+      "einsetzen": [
+       "c_{nom} = \\max(12;\\ #cdur:0#) + #dc:0# = #cnom:0#\\,\\mathrm{mm}",
+       "d_x = #hmm:0# - #cnom:0# - 6 = #dxmm:0#\\,\\mathrm{mm}, \\qquad d_y = #dxmm:0# - 12 = #dymm:0#\\,\\mathrm{mm}",
+       "f_{cd} = 0{,}85 \\cdot \\dfrac{#fck:0#}{1{,}5} = #fcd:1#\\,\\mathrm{N/mm^2}, \\qquad f_{yd} = 435\\,\\mathrm{N/mm^2}"
+      ],
+      "notiz": "Die Vorlage ist nach ÖNORM gerechnet (B550A, c_min,dur = 15 mm, Δc_dev = 5 mm). In Deutschland: B500 und nach NA für XC1 c_min,dur = 10 mm, Δc_dev = 10 mm.",
+      "pruefen": [
+       {
+        "id": "cnom",
+        "label": "c_{nom}",
+        "einheit": "mm"
+       },
+       {
+        "id": "dxmm",
+        "label": "d_x",
+        "einheit": "mm"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fck",
+        "expr": "FCK(beton)",
+        "d": 0
+       },
+       {
+        "id": "hmm",
+        "expr": "h*1000",
+        "d": 0
+       },
+       {
+        "id": "cdur",
+        "expr": "expo(xk).cdur",
+        "d": 0
+       },
+       {
+        "id": "dc",
+        "expr": "expo(xk).dc",
+        "d": 0
+       },
+       {
+        "id": "cnom",
+        "expr": "Math.max(12, cdur) + dc",
+        "d": 0
+       },
+       {
+        "id": "dxmm",
+        "expr": "hmm - cnom - 6",
+        "d": 0
+       },
+       {
+        "id": "dymm",
+        "expr": "dxmm - 12",
+        "d": 0
+       },
+       {
+        "id": "dx",
+        "expr": "dxmm/1000",
+        "d": 3
+       },
+       {
+        "id": "dy",
+        "expr": "dymm/1000",
+        "d": 3
+       },
+       {
+        "id": "dxcm",
+        "expr": "dxmm/10",
+        "d": 1
+       },
+       {
+        "id": "dycm",
+        "expr": "dymm/10",
+        "d": 1
+       },
+       {
+        "id": "fcd",
+        "expr": "Math.round(0.85*fck/1.5*10)/10",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "1 Baustoffe, Nutzhöhen, Lasten",
+      "seite": 4,
+      "titel": "Biegeschlankheit",
+      "skript": "DIN EN 1992-1-1/NA, 7.4.2",
+      "frage": "Prüfe die Deckendicke über die Biegeschlankheit (Flachdecke $K = 1{,}2$, maßgebend die größere Stützweite).",
+      "formel": [
+       "\\dfrac{l}{d} \\le K \\cdot 35, \\qquad \\dfrac{l}{d} \\le \\dfrac{K^2 \\cdot 150}{l}\\ \\text{(Trennwände)}"
+      ],
+      "einsetzen": [
+       "\\dfrac{#lx:2#}{#dx:3#} = #schl:1# \\;\\le\\; \\min\\!\\left(1{,}2 \\cdot 35;\\ \\dfrac{1{,}2^2 \\cdot 150}{#lx:2#}\\right) = #schlz:1#",
+       {
+        "wenn": "schl <= schlz",
+        "t": "\\quad\\checkmark\\ h = #hmm:0#\\,\\mathrm{mm}\\ \\text{reicht}"
+       },
+       {
+        "wenn": "schl > schlz",
+        "t": "\\quad\\Rightarrow\\ \\text{Platte dicker wählen oder Durchbiegung nachweisen}"
+       }
+      ],
+      "pruefen": [
+       {
+        "id": "schl",
+        "label": "l/d",
+        "einheit": ""
+       }
+      ],
+      "werte": [
+       {
+        "id": "schl",
+        "expr": "lx/dx",
+        "d": 1
+       },
+       {
+        "id": "schlz",
+        "expr": "Math.min(1.2*35, 1.44*150/lx)",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "1 Baustoffe, Nutzhöhen, Lasten",
+      "seite": 4,
+      "titel": "Lasten und Bemessungswerte",
+      "skript": "Skript Flachdecken Teil 2",
+      "frage": "Stelle $g_k$ und $q_k$ auf (Büro Kategorie B1 mit Trennwandzuschlag) und bilde $g_d$, $q_d$ und $e_d$.",
+      "formel": [
+       "g_k = 25\\,h + g_{k,2}, \\qquad q_k = q_{k,1} + \\Delta q_{Trennw}, \\qquad e_d = 1{,}35\\,g_k + 1{,}5\\,q_k"
+      ],
+      "einsetzen": [
+       "g_k = 25 \\cdot #h:2# + #gk2:2# = #gk:2#\\,\\mathrm{kN/m^2}, \\qquad q_k = #qk1:2# + #qk2:2# = #qk:2#\\,\\mathrm{kN/m^2}",
+       "g_d = 1{,}35 \\cdot #gk:2# = #gd:2#, \\quad q_d = 1{,}5 \\cdot #qk:2# = #qd:2#, \\quad e_d = #ed:2#\\,\\mathrm{kN/m^2}"
+      ],
+      "notiz": "Vorlage: Nutzlast 3,0 kN/m² nach ÖNORM (Kategorie B2). Nach DIN EN 1991-1-1/NA: Büroflächen B1 = 2,0 kN/m² plus Trennwandzuschlag 1,2 kN/m².",
+      "pruefen": [
+       {
+        "id": "gk",
+        "label": "g_k",
+        "einheit": "kN/m²"
+       },
+       {
+        "id": "ed",
+        "label": "e_d",
+        "einheit": "kN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "gk",
+        "expr": "25*h + gk2",
+        "d": 2
+       },
+       {
+        "id": "qk",
+        "expr": "qk1 + qk2",
+        "d": 2
+       },
+       {
+        "id": "gd",
+        "expr": "1.35*gk",
+        "d": 3
+       },
+       {
+        "id": "qd",
+        "expr": "1.5*qk",
+        "d": 2
+       },
+       {
+        "id": "ed",
+        "expr": "gd + qd",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "2 Schnittgrößen (Ersatzträger)",
+      "seite": 5,
+      "titel": "Ersatzträger in x-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Ersatzträger",
+      "frage": "Bestimme die Momente je Meter des Ersatzträgers in $x$: Kragarm $#lu:2#\\,\\mathrm{m}$ an Achse 1, zwei Felder $#lx:2#\\,\\mathrm{m}$, Linienlager in Achse 3 (gelenkig).",
+      "text": "Ständige Last überall, Nutzlast feldweise ungünstig (auch auf dem Kragarm). Die Beiwerte $f$ gelten für eine Einheitslast von 1 kN/m.",
+      "formel": [
+       "m_{Ed} = g_d\\,f_g + q_d\\,f_q, \\qquad \\text{Kragmoment: } f = -\\dfrac{l_{\\ddot{u}}^2}{2}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrr} & \\text{Stütze 1 (Krag)} & \\text{Feld 1–2} & \\text{Stütze 2} & \\text{Feld 2–3}\\\\ \\hline f_g & #fx1g:3# & #fxIg:3# & #fx2g:3# & #fxIIg:3# \\\\ f_q & #fx1q:3# & #fxIq:3# & #fx2q:3# & #fxIIq:3# \\\\ m_{Ed}\\ [\\mathrm{kNm/m}] & #mx1:1# & #mxI:1# & #mx2:1# & #mxII:1#\\end{array}"
+      ],
+      "notiz": "Die Vorlage hat die Umhüllende mit einem Stabwerksprogramm (q = 3,0) ermittelt: −7,35 / 38,53 / −64,84 / 41,81 kNm/m. Mit q_k = 3,2 kN/m² liegen die Werte hier etwas höher.",
+      "pruefen": [
+       {
+        "id": "mx2",
+        "label": "m_{Ed,2}",
+        "einheit": "kNm/m"
+       },
+       {
+        "id": "mxII",
+        "label": "m_{Ed,2-3}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fx1g",
+        "expr": "dltk([lx, lx], lu, 0).g.s[0]",
+        "d": 3
+       },
+       {
+        "id": "fx1q",
+        "expr": "dltk([lx, lx], lu, 0).q.s[0]",
+        "d": 3
+       },
+       {
+        "id": "mx1",
+        "expr": "gd*fx1g + qd*fx1q",
+        "d": 2
+       },
+       {
+        "id": "fxIg",
+        "expr": "dltk([lx, lx], lu, 0).g.f[0]",
+        "d": 3
+       },
+       {
+        "id": "fxIq",
+        "expr": "dltk([lx, lx], lu, 0).q.f[0]",
+        "d": 3
+       },
+       {
+        "id": "mxI",
+        "expr": "gd*fxIg + qd*fxIq",
+        "d": 2
+       },
+       {
+        "id": "fx2g",
+        "expr": "dltk([lx, lx], lu, 0).g.s[1]",
+        "d": 3
+       },
+       {
+        "id": "fx2q",
+        "expr": "dltk([lx, lx], lu, 0).q.s[1]",
+        "d": 3
+       },
+       {
+        "id": "mx2",
+        "expr": "gd*fx2g + qd*fx2q",
+        "d": 2
+       },
+       {
+        "id": "fxIIg",
+        "expr": "dltk([lx, lx], lu, 0).g.f[1]",
+        "d": 3
+       },
+       {
+        "id": "fxIIq",
+        "expr": "dltk([lx, lx], lu, 0).q.f[1]",
+        "d": 3
+       },
+       {
+        "id": "mxII",
+        "expr": "gd*fxIIg + qd*fxIIq",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "2 Schnittgrößen (Ersatzträger)",
+      "seite": 7,
+      "titel": "Ersatzträger in y-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Ersatzträger",
+      "frage": "Bestimme die Momente des Ersatzträgers in $y$: Kragarme $#lu:2#\\,\\mathrm{m}$ an a und c, zwei Felder $#ly:2#\\,\\mathrm{m}$.",
+      "formel": [
+       "m_{Ed} = g_d\\,f_g + q_d\\,f_q"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrr} & \\text{Stütze a/c (Krag)} & \\text{Feld a–b} & \\text{Stütze b}\\\\ \\hline f_g & #fyag:3# & #fyIg:3# & #fybg:3# \\\\ f_q & #fyaq:3# & #fyIq:3# & #fybq:3# \\\\ m_{Ed}\\ [\\mathrm{kNm/m}] & #mya:1# & #myI:1# & #myb:1#\\end{array}",
+       "\\text{Symmetrisch: Stütze c wie a, Feld b–c wie a–b.}"
+      ],
+      "pruefen": [
+       {
+        "id": "myb",
+        "label": "m_{Ed,b}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fyag",
+        "expr": "dltk([ly, ly], lu, lu).g.s[0]",
+        "d": 3
+       },
+       {
+        "id": "fyaq",
+        "expr": "dltk([ly, ly], lu, lu).q.s[0]",
+        "d": 3
+       },
+       {
+        "id": "mya",
+        "expr": "gd*fyag + qd*fyaq",
+        "d": 2
+       },
+       {
+        "id": "fyIg",
+        "expr": "dltk([ly, ly], lu, lu).g.f[0]",
+        "d": 3
+       },
+       {
+        "id": "fyIq",
+        "expr": "dltk([ly, ly], lu, lu).q.f[0]",
+        "d": 3
+       },
+       {
+        "id": "myI",
+        "expr": "gd*fyIg + qd*fyIq",
+        "d": 2
+       },
+       {
+        "id": "fybg",
+        "expr": "dltk([ly, ly], lu, lu).g.s[1]",
+        "d": 3
+       },
+       {
+        "id": "fybq",
+        "expr": "dltk([ly, ly], lu, lu).q.s[1]",
+        "d": 3
+       },
+       {
+        "id": "myb",
+        "expr": "gd*fybg + qd*fybq",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "3 Verteilung auf die Streifen",
+      "seite": 6,
+      "titel": "Streifenmomente x-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Verteilung auf die Streifen (Folie 14)",
+      "frage": "Verteile die Momente je Meter mit den Faktoren aus dem Skript auf inneren und äußeren Gurtstreifen und Feldstreifen.",
+      "text": "Stützmoment: 2,10 / 1,40 / 0,50; Feldmoment: 1,25 / 1,25 / 0,84. Das Kragmoment an Achse 1 wird wie ein Stützmoment verteilt.",
+      "formel": [
+       "m_{Streifen} = k \\cdot m_{Ed}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrr} & \\text{Stütze 1 (Krag)} & \\text{Feld 1–2} & \\text{Stütze 2} & \\text{Feld 2–3}\\\\ \\hline \\text{innerer Gurtstreifen (2,10 / 1,25 / 2,10 / 1,25)} & #sxG1:1# & #sxGI:1# & #sxG2:1# & #sxGII:1# \\\\ \\text{äußerer Gurtstreifen (1,40 / 1,25 / 1,40 / 1,25)} & #sxN1:1# & #sxNI:1# & #sxN2:1# & #sxNII:1# \\\\ \\text{Feldstreifen (0,50 / 0,84 / 0,50 / 0,84)} & #sxF1:1# & #sxFI:1# & #sxF2:1# & #sxFII:1#\\end{array}"
+      ],
+      "notiz": "Die Vorlage verteilt nach EC2 Anhang I pauschal 70/30 % (Stütze) bzw. 60/40 % (Feld) auf Gurt- und Feldstreifen; das Skript nutzt die Faktoren nach Heft 240 / Finckh.",
+      "pruefen": [
+       {
+        "id": "sxG2",
+        "label": "m_{G,2}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "sxG1",
+        "expr": "2.1*mx1",
+        "d": 1
+       },
+       {
+        "id": "sxGI",
+        "expr": "1.25*mxI",
+        "d": 1
+       },
+       {
+        "id": "sxG2",
+        "expr": "2.1*mx2",
+        "d": 1
+       },
+       {
+        "id": "sxGII",
+        "expr": "1.25*mxII",
+        "d": 1
+       },
+       {
+        "id": "sxN1",
+        "expr": "1.4*mx1",
+        "d": 1
+       },
+       {
+        "id": "sxNI",
+        "expr": "1.25*mxI",
+        "d": 1
+       },
+       {
+        "id": "sxN2",
+        "expr": "1.4*mx2",
+        "d": 1
+       },
+       {
+        "id": "sxNII",
+        "expr": "1.25*mxII",
+        "d": 1
+       },
+       {
+        "id": "sxF1",
+        "expr": "0.5*mx1",
+        "d": 1
+       },
+       {
+        "id": "sxFI",
+        "expr": "0.84*mxI",
+        "d": 1
+       },
+       {
+        "id": "sxF2",
+        "expr": "0.5*mx2",
+        "d": 1
+       },
+       {
+        "id": "sxFII",
+        "expr": "0.84*mxII",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "3 Verteilung auf die Streifen",
+      "seite": 7,
+      "titel": "Streifenmomente y-Richtung",
+      "skript": "Skript Flachdecken Teil 2, Verteilung auf die Streifen (Folie 14)",
+      "frage": "Verteile die Momente in $y$ auf die Streifen.",
+      "formel": [
+       "m_{Streifen} = k \\cdot m_{Ed}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrr} & \\text{Stütze a/c (Krag)} & \\text{Feld a–b} & \\text{Stütze b}\\\\ \\hline \\text{innerer Gurtstreifen (2,10 / 1,25 / 2,10)} & #syGa:1# & #syGI:1# & #syGb:1# \\\\ \\text{äußerer Gurtstreifen (1,40 / 1,25 / 1,40)} & #syNa:1# & #syNI:1# & #syNb:1# \\\\ \\text{Feldstreifen (0,50 / 0,84 / 0,50)} & #syFa:1# & #syFI:1# & #syFb:1#\\end{array}"
+      ],
+      "pruefen": [
+       {
+        "id": "syGb",
+        "label": "m_{G,b}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "syGa",
+        "expr": "2.1*mya",
+        "d": 1
+       },
+       {
+        "id": "syGI",
+        "expr": "1.25*myI",
+        "d": 1
+       },
+       {
+        "id": "syGb",
+        "expr": "2.1*myb",
+        "d": 1
+       },
+       {
+        "id": "syNa",
+        "expr": "1.4*mya",
+        "d": 1
+       },
+       {
+        "id": "syNI",
+        "expr": "1.25*myI",
+        "d": 1
+       },
+       {
+        "id": "syNb",
+        "expr": "1.4*myb",
+        "d": 1
+       },
+       {
+        "id": "syFa",
+        "expr": "0.5*mya",
+        "d": 1
+       },
+       {
+        "id": "syFI",
+        "expr": "0.84*myI",
+        "d": 1
+       },
+       {
+        "id": "syFb",
+        "expr": "0.5*myb",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "4 Biegebemessung",
+      "seite": 8,
+      "titel": "Biegebemessung x-Richtung",
+      "skript": "Skript Flachdecken Teil 2; mb-Tafel",
+      "frage": "Bemesse alle Streifen in $x$ ($b = 1\\,\\mathrm{m}$, $d_x = #dxcm:1#\\,\\mathrm{cm}$).",
+      "formel": [
+       "\\mu_{Eds} = \\dfrac{|m_{Ed}|}{b\\,d^2\\,f_{cd}} \\;\\rightarrow\\; \\omega, \\qquad a_s = \\dfrac{\\omega\\,b\\,d\\,f_{cd}}{f_{yd}}"
+      ],
+      "einsetzen": [
+       "\\text{z. B. Stütze 2, innerer Gurt: } \\mu_{Eds} = \\dfrac{#sxG2:1# \\cdot 10^{-3}}{1 \\cdot #dx:3#^2 \\cdot #fcd:1#} = #bxG2u:3# \\rightarrow \\text{Zeile } #bxG2Z:2#,\\ \\omega = #bxG2w:4#,\\ a_s = #bxG2a:2#\\,\\mathrm{cm^2/m}",
+       "\\begin{array}{l|rrrr} & \\text{Stütze 1 (Krag)} & \\text{Feld 1–2} & \\text{Stütze 2} & \\text{Feld 2–3}\\\\ \\hline \\text{innerer Gurtstreifen:}\\ \\mu_{Eds} & #bxG1u:3# & #bxGIu:3# & #bxG2u:3# & #bxGIIu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #bxG1w:4# & #bxGIw:4# & #bxG2w:4# & #bxGIIw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #bxG1a:2# & #bxGIa:2# & #bxG2a:2# & #bxGIIa:2# \\\\ \\text{äußerer Gurtstreifen:}\\ \\mu_{Eds} & #bxN1u:3# & #bxNIu:3# & #bxN2u:3# & #bxNIIu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #bxN1w:4# & #bxNIw:4# & #bxN2w:4# & #bxNIIw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #bxN1a:2# & #bxNIa:2# & #bxN2a:2# & #bxNIIa:2# \\\\ \\text{Feldstreifen:}\\ \\mu_{Eds} & #bxF1u:3# & #bxFIu:3# & #bxF2u:3# & #bxFIIu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #bxF1w:4# & #bxFIw:4# & #bxF2w:4# & #bxFIIw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #bxF1a:2# & #bxFIa:2# & #bxF2a:2# & #bxFIIa:2#\\end{array}"
+      ],
+      "notiz": "μ_Eds wird wie im Skript auf die nächste Zeile der mb-Tafel gerundet (ab 0,005 auf), ohne Interpolation. Felder und Kragrand bekommen mindestens die konstruktive Grundbewehrung.",
+      "pruefen": [
+       {
+        "id": "bxG2a",
+        "label": "a_{s,2}",
+        "einheit": "cm²/m"
+       },
+       {
+        "id": "bxGIIa",
+        "label": "a_{s,2-3}",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "bxG1u",
+        "expr": "Math.abs(sxG1)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxG1Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxG1u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxG1w",
+        "expr": "tafelZeile(bxG1Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxG1a",
+        "expr": "bxG1w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxGIu",
+        "expr": "Math.abs(sxGI)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxGIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxGIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxGIw",
+        "expr": "tafelZeile(bxGIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxGIa",
+        "expr": "bxGIw*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxG2u",
+        "expr": "Math.abs(sxG2)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxG2Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxG2u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxG2w",
+        "expr": "tafelZeile(bxG2Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxG2a",
+        "expr": "bxG2w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxGIIu",
+        "expr": "Math.abs(sxGII)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxGIIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxGIIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxGIIw",
+        "expr": "tafelZeile(bxGIIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxGIIa",
+        "expr": "bxGIIw*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxN1u",
+        "expr": "Math.abs(sxN1)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxN1Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxN1u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxN1w",
+        "expr": "tafelZeile(bxN1Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxN1a",
+        "expr": "bxN1w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxNIu",
+        "expr": "Math.abs(sxNI)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxNIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxNIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxNIw",
+        "expr": "tafelZeile(bxNIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxNIa",
+        "expr": "bxNIw*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxN2u",
+        "expr": "Math.abs(sxN2)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxN2Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxN2u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxN2w",
+        "expr": "tafelZeile(bxN2Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxN2a",
+        "expr": "bxN2w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxNIIu",
+        "expr": "Math.abs(sxNII)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxNIIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxNIIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxNIIw",
+        "expr": "tafelZeile(bxNIIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxNIIa",
+        "expr": "bxNIIw*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxF1u",
+        "expr": "Math.abs(sxF1)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxF1Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxF1u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxF1w",
+        "expr": "tafelZeile(bxF1Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxF1a",
+        "expr": "bxF1w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxFIu",
+        "expr": "Math.abs(sxFI)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxFIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxFIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxFIw",
+        "expr": "tafelZeile(bxFIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxFIa",
+        "expr": "bxFIw*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxF2u",
+        "expr": "Math.abs(sxF2)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxF2Z",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxF2u*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxF2w",
+        "expr": "tafelZeile(bxF2Z).w",
+        "d": 4
+       },
+       {
+        "id": "bxF2a",
+        "expr": "bxF2w*100*dxcm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "bxFIIu",
+        "expr": "Math.abs(sxFII)/1000/(fcd*dx*dx)",
+        "d": 3
+       },
+       {
+        "id": "bxFIIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(bxFIIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "bxFIIw",
+        "expr": "tafelZeile(bxFIIZ).w",
+        "d": 4
+       },
+       {
+        "id": "bxFIIa",
+        "expr": "bxFIIw*100*dxcm*fcd/435",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "4 Biegebemessung",
+      "seite": 11,
+      "titel": "Biegebemessung y-Richtung",
+      "skript": "Skript Flachdecken Teil 2; mb-Tafel",
+      "frage": "Bemesse die Streifen in $y$ ($d_y = #dycm:1#\\,\\mathrm{cm}$).",
+      "formel": [
+       "\\mu_{Eds} = \\dfrac{|m_{Ed}|}{b\\,d^2\\,f_{cd}} \\;\\rightarrow\\; \\omega, \\qquad a_s = \\dfrac{\\omega\\,b\\,d\\,f_{cd}}{f_{yd}}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrr} & \\text{Stütze a/c (Krag)} & \\text{Feld a–b} & \\text{Stütze b}\\\\ \\hline \\text{innerer Gurtstreifen:}\\ \\mu_{Eds} & #byGau:3# & #byGIu:3# & #byGbu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #byGaw:4# & #byGIw:4# & #byGbw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #byGaa:2# & #byGIa:2# & #byGba:2# \\\\ \\text{äußerer Gurtstreifen:}\\ \\mu_{Eds} & #byNau:3# & #byNIu:3# & #byNbu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #byNaw:4# & #byNIw:4# & #byNbw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #byNaa:2# & #byNIa:2# & #byNba:2# \\\\ \\text{Feldstreifen:}\\ \\mu_{Eds} & #byFau:3# & #byFIu:3# & #byFbu:3# \\\\ \\omega\\ (\\text{Zeile gerundet}) & #byFaw:4# & #byFIw:4# & #byFbw:4# \\\\ a_{s,erf}\\ [\\mathrm{cm^2/m}] & #byFaa:2# & #byFIa:2# & #byFba:2#\\end{array}"
+      ],
+      "pruefen": [
+       {
+        "id": "byGba",
+        "label": "a_{s,b}",
+        "einheit": "cm²/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "byGau",
+        "expr": "Math.abs(syGa)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byGaZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byGau*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byGaw",
+        "expr": "tafelZeile(byGaZ).w",
+        "d": 4
+       },
+       {
+        "id": "byGaa",
+        "expr": "byGaw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byGIu",
+        "expr": "Math.abs(syGI)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byGIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byGIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byGIw",
+        "expr": "tafelZeile(byGIZ).w",
+        "d": 4
+       },
+       {
+        "id": "byGIa",
+        "expr": "byGIw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byGbu",
+        "expr": "Math.abs(syGb)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byGbZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byGbu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byGbw",
+        "expr": "tafelZeile(byGbZ).w",
+        "d": 4
+       },
+       {
+        "id": "byGba",
+        "expr": "byGbw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byNau",
+        "expr": "Math.abs(syNa)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byNaZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byNau*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byNaw",
+        "expr": "tafelZeile(byNaZ).w",
+        "d": 4
+       },
+       {
+        "id": "byNaa",
+        "expr": "byNaw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byNIu",
+        "expr": "Math.abs(syNI)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byNIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byNIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byNIw",
+        "expr": "tafelZeile(byNIZ).w",
+        "d": 4
+       },
+       {
+        "id": "byNIa",
+        "expr": "byNIw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byNbu",
+        "expr": "Math.abs(syNb)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byNbZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byNbu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byNbw",
+        "expr": "tafelZeile(byNbZ).w",
+        "d": 4
+       },
+       {
+        "id": "byNba",
+        "expr": "byNbw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byFau",
+        "expr": "Math.abs(syFa)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byFaZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byFau*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byFaw",
+        "expr": "tafelZeile(byFaZ).w",
+        "d": 4
+       },
+       {
+        "id": "byFaa",
+        "expr": "byFaw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byFIu",
+        "expr": "Math.abs(syFI)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byFIZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byFIu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byFIw",
+        "expr": "tafelZeile(byFIZ).w",
+        "d": 4
+       },
+       {
+        "id": "byFIa",
+        "expr": "byFIw*100*dycm*fcd/435",
+        "d": 2
+       },
+       {
+        "id": "byFbu",
+        "expr": "Math.abs(syFb)/1000/(fcd*dy*dy)",
+        "d": 3
+       },
+       {
+        "id": "byFbZ",
+        "expr": "Math.max(0.01, Math.min(Math.round(byFbu*100 + 1e-9)/100, 0.37))",
+        "d": 2
+       },
+       {
+        "id": "byFbw",
+        "expr": "tafelZeile(byFbZ).w",
+        "d": 4
+       },
+       {
+        "id": "byFba",
+        "expr": "byFbw*100*dycm*fcd/435",
+        "d": 2
+       }
+      ]
+     },
+     {
+      "abschnitt": "5 Stützenkräfte und Mindestmoment",
+      "seite": 13,
+      "titel": "Stützenkräfte über die Durchlauffaktoren",
+      "skript": "Skript Flachdecken Teil 2, Lasteinzugsflächen",
+      "frage": "Bestimme die Stützenkräfte A bis D aus den Auflagerkräften der beiden Ersatzträger (je Einheitslast, Kraglast eingeschlossen).",
+      "text": "E und F liegen symmetrisch zu A und B. $r$ ist die Auflagerkraft des 1-m-Streifens für 1 kN/m.",
+      "formel": [
+       "V_{Ed} = g_d\\,r_{g,x}\\,r_{g,y} + q_d\\,r_{q,x}\\,r_{q,y}"
+      ],
+      "einsetzen": [
+       "\\begin{array}{l|rrrr} & \\text{A (1/c)} & \\text{B (2/c)} & \\text{C (1/b)} & \\text{D (2/b)}\\\\ \\hline A_g = r_{g,x}\\,r_{g,y}\\ [\\mathrm{m^2}] & #VAg:2# & #VBg:2# & #VCg:2# & #VDg:2# \\\\ A_q = r_{q,x}\\,r_{q,y}\\ [\\mathrm{m^2}] & #VAq:2# & #VBq:2# & #VCq:2# & #VDq:2# \\\\ V_{Ed}\\ [\\mathrm{kN}] & #VA:1# & #VB:1# & #VC:1# & #VD:1#\\end{array}"
+      ],
+      "notiz": "Vorlage (ÖNORM, q = 3,0): A 159, B 340, C 308, D 658 kN – die Werte hier liegen wegen q_k = 3,2 kN/m² etwas darüber.",
+      "pruefen": [
+       {
+        "id": "VD",
+        "label": "V_{Ed,D}",
+        "einheit": "kN"
+       },
+       {
+        "id": "VA",
+        "label": "V_{Ed,A}",
+        "einheit": "kN"
+       }
+      ],
+      "werte": [
+       {
+        "id": "VAg",
+        "expr": "dltk([lx, lx], lu, 0).g.r[0]*dltk([ly, ly], lu, lu).g.r[0]",
+        "d": 2
+       },
+       {
+        "id": "VAq",
+        "expr": "dltk([lx, lx], lu, 0).q.r[0]*dltk([ly, ly], lu, lu).q.r[0]",
+        "d": 2
+       },
+       {
+        "id": "VA",
+        "expr": "gd*VAg + qd*VAq",
+        "d": 1
+       },
+       {
+        "id": "VBg",
+        "expr": "dltk([lx, lx], lu, 0).g.r[1]*dltk([ly, ly], lu, lu).g.r[0]",
+        "d": 2
+       },
+       {
+        "id": "VBq",
+        "expr": "dltk([lx, lx], lu, 0).q.r[1]*dltk([ly, ly], lu, lu).q.r[0]",
+        "d": 2
+       },
+       {
+        "id": "VB",
+        "expr": "gd*VBg + qd*VBq",
+        "d": 1
+       },
+       {
+        "id": "VCg",
+        "expr": "dltk([lx, lx], lu, 0).g.r[0]*dltk([ly, ly], lu, lu).g.r[1]",
+        "d": 2
+       },
+       {
+        "id": "VCq",
+        "expr": "dltk([lx, lx], lu, 0).q.r[0]*dltk([ly, ly], lu, lu).q.r[1]",
+        "d": 2
+       },
+       {
+        "id": "VC",
+        "expr": "gd*VCg + qd*VCq",
+        "d": 1
+       },
+       {
+        "id": "VDg",
+        "expr": "dltk([lx, lx], lu, 0).g.r[1]*dltk([ly, ly], lu, lu).g.r[1]",
+        "d": 2
+       },
+       {
+        "id": "VDq",
+        "expr": "dltk([lx, lx], lu, 0).q.r[1]*dltk([ly, ly], lu, lu).q.r[1]",
+        "d": 2
+       },
+       {
+        "id": "VD",
+        "expr": "gd*VDg + qd*VDq",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "5 Stützenkräfte und Mindestmoment",
+      "seite": 14,
+      "titel": "Mindestmoment an der Innenstütze D",
+      "skript": "Skript Flachdecken Teil 2, Mindestmomente",
+      "frage": "Bestimme das Mindestmoment oben an D und vergleiche es mit den Gurtstreifenmomenten.",
+      "formel": [
+       "m_{Ed,min} = \\eta \\cdot V_{Ed}, \\qquad \\eta = 0{,}125 \\ \\text{(Innenstütze, oben, Breite } 0{,}3\\,l)"
+      ],
+      "einsetzen": [
+       "m_{Ed,min} = 0{,}125 \\cdot #VD:1# = #mmD:1#\\,\\mathrm{kNm/m}",
+       "x: |m_{G,2}| = #sxG2a:1#, \\qquad y: |m_{G,b}| = #syGba:1#\\,\\mathrm{kNm/m}",
+       {
+        "wenn": "Math.min(sxG2a, syGba) >= mmD",
+        "t": "\\Rightarrow\\ \\text{Mindestmoment nicht maßgebend}"
+       },
+       {
+        "wenn": "Math.min(sxG2a, syGba) < mmD",
+        "t": "\\Rightarrow\\ \\text{Mindestmoment maßgebend – Bewehrung dafür erhöhen}"
+       }
+      ],
+      "notiz": "Die Vorlage prüft stattdessen die Mindestbiegebewehrung nach ÖNORM B 1992-1-1, 9.4 (e/b_eff). In Deutschland gelten die Mindestmomente nach NA.6.4.5.",
+      "pruefen": [
+       {
+        "id": "mmD",
+        "label": "m_{Ed,min}",
+        "einheit": "kNm/m"
+       }
+      ],
+      "werte": [
+       {
+        "id": "mmD",
+        "expr": "0.125*VD",
+        "d": 1
+       },
+       {
+        "id": "sxG2a",
+        "expr": "Math.abs(sxG2)",
+        "d": 1
+       },
+       {
+        "id": "syGba",
+        "expr": "Math.abs(syGb)",
+        "d": 1
+       }
+      ]
+     },
+     {
+      "abschnitt": "6 Durchstanzen",
+      "seite": 17,
+      "titel": "Kritischer Rundschnitt und Einwirkung an D",
+      "skript": "Skript Durchstanzen Teil 1–2",
+      "frage": "Bestimme $d$, $u_1$ (Abstand $2d$) und $v_{Ed}$ an der Innenstütze D ($#c:2# \\times #c:2#\\,\\mathrm{m}$, $\\beta = 1{,}10$).",
+      "formel": [
+       "d = \\dfrac{d_x + d_y}{2}, \\qquad u_1 = 4c + 2\\pi \\cdot 2d, \\qquad v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}"
+      ],
+      "einsetzen": [
+       "d = \\dfrac{#dxcm:1# + #dycm:1#}{2} = #dcm:2#\\,\\mathrm{cm}, \\qquad u_1 = 4 \\cdot #c:2# + 4\\pi \\cdot #d:4# = #u1:3#\\,\\mathrm{m}",
+       "v_{Ed} = \\dfrac{1{,}10 \\cdot #VDMN:4#}{#u1:3# \\cdot #d:4#} = #vEd:3#\\,\\mathrm{MN/m^2}"
+      ],
+      "notiz": "Nach ÖNORM gilt für Innenstützen β = 1,15, nach DIN EN 1992-1-1/NA (Bild NA.6.21.1) β = 1,10.",
+      "pruefen": [
+       {
+        "id": "u1",
+        "label": "u_1",
+        "einheit": "m"
+       },
+       {
+        "id": "vEd",
+        "label": "v_{Ed}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "dcm",
+        "expr": "(dxcm + dycm)/2",
+        "d": 2
+       },
+       {
+        "id": "d",
+        "expr": "dcm/100",
+        "d": 4
+       },
+       {
+        "id": "dmm",
+        "expr": "dcm*10",
+        "d": 0
+       },
+       {
+        "id": "VDMN",
+        "expr": "VD/1000",
+        "d": 4
+       },
+       {
+        "id": "u0",
+        "expr": "4*c",
+        "d": 2
+       },
+       {
+        "id": "u1",
+        "expr": "4*c + 4*Math.PI*d",
+        "d": 3
+       },
+       {
+        "id": "beta",
+        "expr": "1.1",
+        "d": 2
+       },
+       {
+        "id": "vEd",
+        "expr": "beta*VDMN/(u1*d)",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "6 Durchstanzen",
+      "seite": 18,
+      "titel": "Durchstanzwiderstand an D",
+      "skript": "Skript Durchstanzen Teil 3 und 5",
+      "frage": "Berechne $k$, $\\rho_l$ (gewählte obere Bewehrung über D), $v_{Rd,c}$ und $v_{Rd,max} = 1{,}4\\,v_{Rd,c}$.",
+      "text": "Aus der Biegung reichen über D $a_{s,x} = #bxG2a:1#$ und $a_{s,y} = #byGba:1#\\,\\mathrm{cm^2/m}$; damit wäre $v_{Rd,max}$ zu klein. Deshalb wird über D mehr Bewehrung gewählt (Eingabe).",
+      "formel": [
+       "k = 1 + \\sqrt{200/d} \\le 2, \\quad \\rho_l = \\sqrt{\\rho_{lx}\\,\\rho_{ly}} \\le \\min(0{,}02;\\ 0{,}5\\,f_{cd}/f_{yd})",
+       "v_{Rd,c} = 0{,}12\\,k\\,(100\\,\\rho_l\\,f_{ck})^{1/3} \\ge v_{min} = 0{,}035\\,k^{3/2} f_{ck}^{1/2}, \\qquad v_{Rd,max} = 1{,}4\\,v_{Rd,c}"
+      ],
+      "einsetzen": [
+       "k = 1 + \\sqrt{\\dfrac{200}{#dmm:0#}} = #k:3#, \\quad \\rho_{lx} = \\dfrac{#asxD:1#}{100 \\cdot #dxcm:1#} = #rx:4#, \\quad \\rho_{ly} = \\dfrac{#asyD:1#}{100 \\cdot #dycm:1#} = #ry:4#, \\quad \\rho_l = #rho:4#",
+       "v_{min} = 0{,}035 \\cdot #k:3#^{3/2} \\cdot #fck:0#^{1/2} = #vmin:3#, \\qquad v_{Rd,c} = 0{,}12 \\cdot #k:3# \\cdot (100 \\cdot #rho:4# \\cdot #fck:0#)^{1/3} = #vRc:3#\\,\\mathrm{MN/m^2}",
+       "v_{Rd,max} = 1{,}4 \\cdot #vRc:3# = #vmax:3#\\,\\mathrm{MN/m^2}",
+       {
+        "wenn": "vEd <= vRc",
+        "t": "v_{Ed} = #vEd:3# \\le v_{Rd,c} \\;\\Rightarrow\\; \\text{keine Durchstanzbewehrung nötig}"
+       },
+       {
+        "wenn": "vEd > vRc && vEd <= vmax",
+        "t": "v_{Rd,c} < v_{Ed} = #vEd:3# \\le v_{Rd,max} \\;\\Rightarrow\\; \\text{Durchstanzbügel nötig und möglich}"
+       },
+       {
+        "wenn": "vEd > vmax",
+        "t": "v_{Ed} = #vEd:3# > v_{Rd,max} \\;\\Rightarrow\\; \\text{mehr Bewehrung über D, dickere Platte oder größere Stütze}"
+       }
+      ],
+      "notiz": "Nach ÖNORM darf mit Bügeln bis 1,65 v_Rd,c gegangen werden, nach DIN EN 1992-1-1/NA nur bis 1,4 v_Rd,c. Mit nur der Biegebewehrung über D wäre v_Rd,max hier zu klein; gewählt Ø16/10 in beiden Richtungen.",
+      "pruefen": [
+       {
+        "id": "vRc",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       },
+       {
+        "id": "vmax",
+        "label": "v_{Rd,max}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "k",
+        "expr": "Math.min(2, 1 + Math.sqrt(200/dmm))",
+        "d": 3
+       },
+       {
+        "id": "rx",
+        "expr": "asxD/(100*dxcm)",
+        "d": 4
+       },
+       {
+        "id": "ry",
+        "expr": "asyD/(100*dycm)",
+        "d": 4
+       },
+       {
+        "id": "rho",
+        "expr": "Math.min(Math.sqrt(rx*ry), 0.02, 0.5*fcd/435)",
+        "d": 4
+       },
+       {
+        "id": "vmin",
+        "expr": "0.035*Math.pow(k, 1.5)*Math.sqrt(fck)",
+        "d": 3
+       },
+       {
+        "id": "vRc",
+        "expr": "Math.max(0.12*k*Math.cbrt(100*rho*fck), vmin)",
+        "d": 3
+       },
+       {
+        "id": "vmax",
+        "expr": "1.4*vRc",
+        "d": 3
+       }
+      ]
+     },
+     {
+      "abschnitt": "6 Durchstanzen",
+      "seite": 21,
+      "titel": "Durchstanzbügel an D",
+      "skript": "Skript Durchstanzen Teil 5",
+      "frage": "Bestimme $A_{sw}$ je Reihe ($s_r = 0{,}75d$), $u_{out}$ mit $0{,}15/0{,}18 \\cdot v_{Rd,c}$, $r_{out}$ und die Zahl der Reihen.",
+      "formel": [
+       "A_{sw} = \\dfrac{(v_{Ed} - 0{,}75\\,v_{Rd,c})\\,u_1\\,d}{1{,}5\\,\\frac{d}{s_r}\\,f_{ywd,ef}}, \\quad f_{ywd,ef} = 250 + 0{,}25\\,d",
+       "u_{out} = \\dfrac{\\beta\\,V_{Ed}}{\\frac{0{,}15}{0{,}18}\\,v_{Rd,c}\\,d}, \\quad r_{out} = \\dfrac{u_{out} - 4c}{2\\pi}, \\quad n \\ge \\dfrac{r_{out} - 2d}{0{,}75\\,d} + 1"
+      ],
+      "einsetzen": [
+       "f_{ywd,ef} = 250 + 0{,}25 \\cdot #dmm:0# = #fy:1#\\,\\mathrm{N/mm^2}, \\qquad A_{sw} = \\dfrac{(#vEd:3# - 0{,}75 \\cdot #vRc:3#) \\cdot #u1:3# \\cdot #d:4#}{1{,}5 \\cdot \\frac{1}{0{,}75} \\cdot #fy:1#} = #Asw:2#\\,\\mathrm{cm^2}",
+       "u_{out} = \\dfrac{1{,}10 \\cdot #VDMN:4#}{0{,}833 \\cdot #vRc:3# \\cdot #d:4#} = #uout:2#\\,\\mathrm{m}, \\qquad r_{out} = \\dfrac{#uout:2# - #u0:2#}{2\\pi} = #rout:3#\\,\\mathrm{m}",
+       "n \\ge \\dfrac{#rout:3# - 2 \\cdot #d:4#}{0{,}75 \\cdot #d:4#} + 1 = #n0:2# \\;\\Rightarrow\\; n = #n:0#",
+       "A_{sw,1} = 2{,}5 \\cdot #Asw:2# = #A1:2#, \\quad A_{sw,2} = 1{,}4 \\cdot #Asw:2# = #A2:2#, \\quad A_{sw,i \\ge 3} = #Asw:2#\\,\\mathrm{cm^2}"
+      ],
+      "notiz": "Die Vorlage (ÖNORM) rechnet u_out ohne die Abminderung 0,15/0,18 und kommt auf 6,29 m und 4 Bewehrungslagen mit je 8 Schenkeln Ø12.",
+      "pruefen": [
+       {
+        "id": "Asw",
+        "label": "A_{sw}",
+        "einheit": "cm²"
+       },
+       {
+        "id": "n",
+        "label": "n",
+        "einheit": "Reihen"
+       }
+      ],
+      "werte": [
+       {
+        "id": "fy",
+        "expr": "Math.min(435, 250 + 0.25*dmm)",
+        "d": 1
+       },
+       {
+        "id": "Asw",
+        "expr": "Math.max(0, vEd - 0.75*vRc)*u1*d/(1.5/0.75*fy)*1e4",
+        "d": 2
+       },
+       {
+        "id": "uout",
+        "expr": "beta*VDMN/(0.15/0.18*vRc*d)",
+        "d": 2
+       },
+       {
+        "id": "rout",
+        "expr": "Math.max(0, (uout - u0)/(2*Math.PI))",
+        "d": 3
+       },
+       {
+        "id": "n0",
+        "expr": "(rout - 2*d)/(0.75*d) + 1",
+        "d": 2
+       },
+       {
+        "id": "n",
+        "expr": "vEd > vRc ? Math.min(8, Math.max(2, Math.ceil(n0 - 1e-9))) : 0",
+        "d": 0
+       },
+       {
+        "id": "A1",
+        "expr": "2.5*Asw",
+        "d": 2
+       },
+       {
+        "id": "A2",
+        "expr": "1.4*Asw",
+        "d": 2
+       },
+       {
+        "id": "s0",
+        "expr": "0.5*d",
+        "d": 4
+       },
+       {
+        "id": "sr",
+        "expr": "0.75*d",
+        "d": 4
+       }
+      ]
+     },
+     {
+      "abschnitt": "6 Durchstanzen",
+      "seite": 20,
+      "titel": "Rand- und Eckstützen A, B und C",
+      "skript": "Skript Durchstanzen Teil 2–3",
+      "frage": "Prüfe die Rand- und Eckstützen mit konstantem β nach NA und der oberen Grundbewehrung $a_s = #asR:1#\\,\\mathrm{cm^2/m}$.",
+      "text": "Wegen des Kragrands liegt $u_1$ vollständig in der Platte: Überstand ab Stützenrand $#lu:2# - #c:2#/2 = #ueb:2#\\,\\mathrm{m} \\ge 2d = #d2:3#\\,\\mathrm{m}$. β bleibt trotzdem der der Rand- bzw. Eckstütze (Lastexzentrizität).",
+      "formel": [
+       "v_{Ed} = \\dfrac{\\beta\\,V_{Ed}}{u_1\\,d}, \\qquad \\beta_{Rand} = 1{,}40,\\ \\beta_{Ecke} = 1{,}50"
+      ],
+      "einsetzen": [
+       "\\rho_l = \\sqrt{\\dfrac{#asR:1#}{100 \\cdot #dxcm:1#} \\cdot \\dfrac{#asR:1#}{100 \\cdot #dycm:1#}} = #rhoR:4#, \\qquad v_{Rd,c} = #vRcR:3#\\,\\mathrm{MN/m^2}",
+       "\\begin{array}{l|rrr} & \\text{A (Ecke)} & \\text{B (Rand)} & \\text{C (Rand)}\\\\ \\hline \\beta & 1{,}50 & 1{,}40 & 1{,}40 \\\\ V_{Ed}\\ [\\mathrm{kN}] & #VA:1# & #VB:1# & #VC:1# \\\\ v_{Ed}\\ [\\mathrm{MN/m^2}] & #vEA:3# & #vEB:3# & #vEC:3# \\\\ v_{Rd,c}\\ [\\mathrm{MN/m^2}] & #vRcR:3# & #vRcR:3# & #vRcR:3#\\end{array}",
+       {
+        "wenn": "Math.max(vEA, vEB, vEC) <= vRcR",
+        "t": "\\Rightarrow\\ \\text{A, B und C ohne Durchstanzbewehrung}"
+       },
+       {
+        "wenn": "Math.max(vEA, vEB, vEC) > vRcR",
+        "t": "\\Rightarrow\\ \\text{Stützen mit } v_{Ed} > v_{Rd,c} \\text{ brauchen Bügel oder mehr obere Bewehrung}"
+       }
+      ],
+      "notiz": "Nach ÖNORM nimmt die Vorlage für Rand- und Eckstützen dieselben β (1,40 / 1,50). Die Grundbewehrung Ø12/10 = 11,31 cm²/m über den Randstützen ist vorgegeben (Eingabe).",
+      "pruefen": [
+       {
+        "id": "vEB",
+        "label": "v_{Ed,B}",
+        "einheit": "MN/m²"
+       },
+       {
+        "id": "vRcR",
+        "label": "v_{Rd,c}",
+        "einheit": "MN/m²"
+       }
+      ],
+      "werte": [
+       {
+        "id": "ueb",
+        "expr": "lu - c/2",
+        "d": 2
+       },
+       {
+        "id": "d2",
+        "expr": "2*d",
+        "d": 3
+       },
+       {
+        "id": "rhoR",
+        "expr": "Math.min(Math.sqrt(asR/(100*dxcm)*asR/(100*dycm)), 0.02)",
+        "d": 4
+       },
+       {
+        "id": "vRcR",
+        "expr": "Math.max(0.12*k*Math.cbrt(100*rhoR*fck), vmin)",
+        "d": 3
+       },
+       {
+        "id": "vEA",
+        "expr": "1.5*VA/1000/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "vEB",
+        "expr": "1.4*VB/1000/(u1*d)",
+        "d": 3
+       },
+       {
+        "id": "vEC",
+        "expr": "1.4*VC/1000/(u1*d)",
+        "d": 3
+       }
+      ]
+     }
+    ],
+    "einheiten": {}
    }
   ]
  },
