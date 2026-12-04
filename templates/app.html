@@ -627,6 +627,58 @@ mjx-container{font-size:105%!important}mjx-container[display="true"]{margin:0!im
 .lt-bar i{display:block;height:100%}
 .lt-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
 .lt-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+/* Fehlerdetektiv */
+.dt-auf p{margin:0}
+.dt-ein{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.dt-ein b{color:var(--ink);font-weight:600}
+.dt-step{border-left:3px solid transparent;padding-left:12px;margin-left:-15px}
+.dt-step.dt-no{border-left-color:var(--bad)}
+.dt-step.dt-ok{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 7%,transparent)}
+.dt-step .row{margin:0}
+.dt-hier{font-size:14px;padding:6px 12px}
+.dt-msg:empty{display:none}
+.dt-loes{border-left:4px solid var(--good)}
+.dt-loes .rw-step{border-bottom:0;padding:4px 0 0}
+.dt-tipp{border-left:3px solid var(--accent);padding-left:10px}
+/* Durchstanz-Planer */
+.pl-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.pl-grid{grid-template-columns:1fr}}
+.pl-plan{padding:10px}
+#pl-svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;color:var(--ink)}
+.pl-side{display:grid;gap:16px;min-width:0}
+.pl-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl-f{display:grid;gap:4px}
+.pl-f input,.pl-f select{font:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);min-width:0}
+.pl-chk{display:flex;gap:8px;align-items:center;font-size:15px}
+#pl-hinw:empty{display:none}
+.pl-slab{fill:var(--surface);stroke:none}
+.pl-gl{stroke:var(--line);stroke-width:.6}
+.pl-rand{stroke:var(--ink);stroke-width:3}
+.pl-t{font-size:12px;fill:var(--muted);font-family:var(--body)}
+.pl-u1t{fill:var(--accent);font-weight:700;font-size:13px}
+.pl-st{fill:var(--ink)}
+.pl-drag{cursor:grab}.pl-drag:active{cursor:grabbing}
+.pl-loch{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.pl-x{stroke:var(--muted);stroke-width:1}
+.pl-u1{fill:none;stroke:var(--accent);stroke-width:3}
+.pl-u1.aus{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.pl-uout{fill:none;stroke:var(--good);stroke-width:2;stroke-dasharray:8 5}
+.pl-uout.aus{stroke:var(--muted);stroke-width:1;opacity:.6}
+.pl-reihe{fill:none;stroke:var(--link);stroke-width:2.2;stroke-dasharray:1.5 5;stroke-linecap:round}
+.pl-tan{stroke:var(--bad);stroke-width:1;stroke-dasharray:5 4}
+.pl-mass{stroke:var(--muted);stroke-width:1.5}
+.pl-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);padding:6px 4px 0}
+.pl-leg i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:5px;border-top:3px solid var(--accent)}
+.pl-leg .pl-l0{border-top:2px dashed var(--muted)}.pl-leg .pl-lo{border-top:2px dashed var(--good)}.pl-leg .pl-lr{border-top:3px dotted var(--link)}
+.pl-amp{padding:10px 12px;border-radius:4px;border-left:4px solid var(--good);background:var(--bg);font-size:15px}
+.pl-amp.warn{border-left-color:var(--accent)}.pl-amp.bad{border-left-color:var(--bad)}
+.pl-tab{width:100%;border-collapse:collapse;font-size:14.5px}
+.pl-tab th{text-align:left;font-weight:600;padding:7px 6px 2px 0}
+.pl-tab td{padding:7px 0 2px;text-align:right;font-variant-numeric:tabular-nums}
+.pl-tab td:last-child{width:52px;text-align:left;padding-left:6px;color:var(--muted)}
+.pl-tab .pl-hint td{text-align:left;font-size:13px;color:var(--muted);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.pl-tab td[colspan]{text-align:left}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -670,6 +722,8 @@ const ICONS = {
   puzzle: '<svg viewBox="0 0 44 44"><path d="M8 8h11v4a3 3 0 1 0 6 0V8h11v11h-4a3 3 0 1 0 0 6h4v11H25v-4a3 3 0 1 0-6 0v4H8V25h4a3 3 0 1 0 0-6H8z"/></svg>',
   wasware: '<svg viewBox="0 0 44 44"><path d="M6 34h32M10 30l8-10 7 5 10-14"/><path d="M30 11h5v5"/><circle cx="34" cy="34" r="0"/></svg>',
   begriffe: '<svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32"/><path d="M6 17h32M6 28h32M17 6v32M28 6v32"/><path d="M8 8h7v7H8zM30 19h6v7h-6z" fill="currentColor" stroke="none"/></svg>',
+  detektiv: '<svg viewBox="0 0 44 44"><circle cx="18" cy="18" r="10"/><path d="M25.5 25.5L37 37"/><path d="M14 15l8 6M22 15l-8 6"/></svg>',
+  planer: '<svg viewBox="0 0 44 44"><rect x="17" y="17" width="10" height="10" fill="currentColor"/><rect x="9" y="9" width="26" height="26" rx="8" stroke-dasharray="3 3"/><path d="M4 40V4M4 40h36"/></svg>',
   duell: '<svg viewBox="0 0 44 44"><path d="M8 36L30 14M30 14l2-8 6 6-8 2M36 36L14 14M14 14l-2-8-6 6 8 2"/><path d="M11 30l3 3M33 30l-3 3"/></svg>',
   zuordnen: '<svg viewBox="0 0 44 44"><rect x="5" y="8" width="12" height="8" rx="1"/><rect x="5" y="28" width="12" height="8" rx="1"/><rect x="27" y="8" width="12" height="8" rx="1"/><rect x="27" y="28" width="12" height="8" rx="1"/><path d="M17 12l10 20M17 32l10-20"/></svg>'
 };
@@ -688,6 +742,8 @@ function toolsFor(t){
   if (puzzleFormeln(t).length >= 3) list.push({id:"puzzle", name:"Formel-Puzzle", desc:`${puzzleFormeln(t).length} Formeln aus Bausteinen zusammensetzen`});
   if (t.buchbeispiele?.beispiele?.length) list.push({id:"wasware", name:"Was wäre wenn?", desc:"Erst schätzen, dann rechnen: Wie reagiert das Ergebnis?"});
   if ((t.begriffe || []).length >= 9) list.push({id:"begriffe", name:"Begriffe-Rätsel", desc:"Kreuzworträtsel und Bingo mit Fachbegriffen"});
+  if (detektivPool(t).length) list.push({id:"detektiv", name:"Fehlerdetektiv", desc:`${detektivPool(t).length} typische Klausurfehler in den Übungsaufgaben finden`});
+  if (t.id === "durchstanzen") list.push({id:"planer", name:"Durchstanz-Planer", desc:"Stütze und Aussparung im Grundriss verschieben – u₁, β und Bügel rechnen live mit"});
   if ((t.quiz || []).length >= DUELL_N) list.push({id:"duell", name:"Duell", desc:"Zu zweit: auf einem Gerät oder per Code auf zwei Geräten"});
   return list;
 }
@@ -706,7 +762,7 @@ function render(){
   if (!tool){ app.innerHTML = topicView(t); bindTopic(t); window.scrollTo(0,0); tex(app); return; }
   app.innerHTML = header(t, tool) + '<div id="tool"></div>';
   $("#back").onclick = () => go(t.id);
-  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen, ablauf:Ablauf, puzzle:Puzzle, wasware:Wasware, begriffe:Begriffe, duell:Duell}[tool] || (()=>{}))(t, $("#tool"));
+  ({bearbeiten:Editor, buch:Buch, uebung:Uebung, quiz:Quiz, karten:Karten, rechner:Rechner, mindmap:Mindmap, formeln:Formeln, zuordnen:Zuordnen, ablauf:Ablauf, puzzle:Puzzle, wasware:Wasware, begriffe:Begriffe, duell:Duell, detektiv:Detektiv, planer:Planer}[tool] || (()=>{}))(t, $("#tool"));
   window.scrollTo(0,0); tex($("#app"));
 }
 
