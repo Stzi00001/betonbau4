@@ -380,7 +380,7 @@ function druckBuch(BB, B, ctx, digits, mitLoesung, svg, svg2 = "", bew = null){
   }
   box.innerHTML = `<div class="buchdruck">
     <div class="bd-kopf"><span>${esc(Q)} · ${esc(B.abschnitt)}</span><span>Betonbau 4 · ${mitLoesung ? "Rechenweg" : "Aufgabenblatt"} · ${datum}</span></div>
-    <h2 class="bd-h2"><span>${esc(kap)}</span>${esc(B.titel)}${/torsion/i.test(B.titel) ? "" : " Torsionsbemessung"}</h2>
+    <h2 class="bd-h2"><span>${esc(kap)}</span>${esc(B.titel)}${/torsion/i.test(B.titel) || /^(flachdecke|durchstanzen|stanz_)/.test(B.system || "") ? "" : " Torsionsbemessung"}</h2>
     <h3 class="bd-h3"><span>${esc(kap)}.1</span>Aufgabenstellung</h3>
     <p>${fill(B.aufgabe, ctx, digits)}${geaendert ? ` Die Ausgangswerte sind gegenüber ${B.wortlaut ? "der Vorgabe" : "dem Buch"} verändert (Werte siehe Tabelle).` : ""}</p>
     <figure class="bd-abb"><div class="bb-sys"><svg viewBox="0 0 720 600">${abb}</svg></div>
