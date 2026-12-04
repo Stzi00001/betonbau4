@@ -733,7 +733,7 @@ function home(){
       <span class="nr">${String(t.nr).padStart(2,"0")}</span>
       <h2>${esc(t.titel)}</h2>
       <p>${esc(t.untertitel)}</p>
-      <span class="row">${toolsFor(t).length ? `<span class="label">${toolsFor(t).length} Lernangebote</span>` : '<span class="label">Inhalte folgen</span>'}${t.karten?.length && leitnerStand(t).faellig ? `<span class="chip">${leitnerStand(t).faellig} Karten heute fällig</span>` : ""}${t.status === "vorläufig" ? '<span class="chip warn">vorläufig</span>' : t.status === "teilweise" ? '<span class="chip warn">teilweise abgeglichen</span>' : ""}</span>
+      <span class="row">${toolsFor(t).length ? `<span class="label">${toolsFor(t).length} Lernangebote</span>` : '<span class="label">Inhalte folgen</span>'}${t.karten?.length && leitnerStand(t).faellig ? `<span class="chip">${leitnerStand(t).faellig} Karten heute fällig</span>` : ""}</span>
     </button>`).join("");
   return `
   <header class="top"><h1>Betonbau <span>4</span></h1>
@@ -747,7 +747,6 @@ function topicView(t){
   return `
   <div class="crumbs" style="margin-top:20px"><button class="back" id="home">← Alle Themen</button><span class="label">Betonbau 4 · Thema ${t.nr}</span></div>
   <div class="thead"><h2>${esc(t.titel)}</h2><p>${esc(t.untertitel)}</p></div>
-  ${t.statusText && t.status !== "fertig" ? `<p class="note">${esc(t.statusText)}</p>` : ""}
   <div class="tools">${toolsFor(t).map(x => `
     <button class="tool" data-tool="${x.id}">${ICONS[x.id]}<h3>${x.name}</h3><p>${x.desc}</p></button>`).join("")}
   </div>
