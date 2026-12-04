@@ -177,7 +177,7 @@ function Buch(t, el){
     </div>
     ${(B.videos || []).length ? `<div class="bb-vids">${B.videos.map(v => `<figure class="bb-vid"><video src="${videoPfad(v.datei)}"${v.bild ? ` poster="${videoPfad(v.bild)}"` : ""} controls muted loop playsinline preload="metadata"></video>
       <figcaption><b>${esc(v.titel)}</b>${v.text ? ` – ${esc(v.text)}` : ""}</figcaption></figure>`).join("")}</div>` : ""}
-    ${B.system === "flachdecke" ? fd3dHtml() : ""}
+    ${B.system?.startsWith("flachdecke") ? fd3dHtml() : ""}
     <div class="results" id="bb-res" style="margin-top:16px"></div>
     <section class="rw">
       <div class="row bb-druck">${IN_FRAME ? `<p class="note" style="margin:0">PDF-Export: in der Web-App unter ${esc((DATA.site || "").replace(/^https?:\/\//, ""))} öffnen.</p>`
@@ -191,7 +191,7 @@ function Buch(t, el){
       <p class="bb-score" id="bb-score"></p>
     </section>`;
 
-    const v3 = B.system === "flachdecke" ? fd3d($("#bb-3d")) : null;
+    const v3 = B.system?.startsWith("flachdecke") ? fd3d($("#bb-3d"), B.system) : null;
     $("#bb-zur").onclick = () => { waehlen(); window.scrollTo(0, 0); };
     el.querySelectorAll("#bb-sel button").forEach(b => b.onclick = () => { wahl = +b.dataset.k; zeigen(); });
     if ($("#bb-pdf")){
@@ -949,18 +949,61 @@ function fdLinie(stuetz, feld){
 function fdQuer(u, neg){   /* u = Abstand zur nächsten Stützenachse / Streifenbreite (0 … 0,5) */
   return neg ? (u < 0.1 ? 2.1 : u < 0.2 ? 1.4 : 0.5) : (u < 0.2 ? 1.25 : 0.84);
 }
-function fdFeld(c, art){
-  /* art "xx": Ersatzträger in y (3 Felder, Breite l_x); "yy": in x (4 Felder, Breite l_y). Rückgabe m(x, y) in kNm/m */
-  const Lx = 4 * c.lx, Ly = 3 * c.ly;
-  const ly = fdLinie([c.MR1, c.MBa, c.MBa, c.MR1], [c.M1a, c.M2a, c.M1a]);
-  const lx = fdLinie([c.MR2, c.MBb, c.MCb, c.MBb, c.MR2], [c.M1b, c.M2b, c.M2b, c.M1b]);
-  return (x, y) => {
-    x = Math.min(Lx, Math.max(0, x)); y = Math.min(Ly, Math.max(0, y));
-    if (art === "xx"){ const M = ly(y / c.ly), u = Math.abs(x / c.lx - Math.round(x / c.lx)); return fdQuer(u, M < 0) * M / c.lx; }
-    const M = lx(x / c.lx), u = Math.abs(y / c.ly - Math.round(y / c.ly)); return fdQuer(u, M < 0) * M / c.ly;
+/* Geometrie und Momentenlinien je Beispiel: Achsen, Kragarme, Stützen, Wände/Unterzüge, Linien je Meter (Bemessungswerte) und markierte Werte.
+   linY = Ersatzträger in y (liefert m_xx, quer über x auf die Streifen verteilt), linX = Ersatzträger in x (m_yy). */
+function fdGeo(c, sys){
+  const e = (g, q) => 1.35 * c[g] + 1.5 * c[q];
+  if (sys === "flachdecke2"){
+    const ay = [0, c.ly1, c.ly1 + c.ly, c.ly1 + 2 * c.ly], ax = [0, 1, 2, 3, 4].map(i => i * c.lx);
+    return {x0: 0, x1: 4 * c.lx, y0: 0, y1: ay[3], ax, ay, labX: ["A", "B", "C", "D", "E"], labY: ["1", "2", "3", "4"],
+      linY: {P: ay, S: [0, e("y2g", "y2q"), e("y3g", "y3q"), 0], F: [e("yIg", "yIq"), e("yIIg", "yIIq"), e("yIIIg", "yIIIq")]},
+      linX: {P: ax, S: [e("mgA", "mqA"), e("xBg", "xBq"), e("xCg", "xCq"), e("xBg", "xBq"), e("mgE", "mqE")], F: [e("xIg", "xIq"), e("xIIg", "xIIq"), e("xIIg", "xIIq"), e("xIg", "xIq")]},
+      cols: [0, 1, 2, 3].flatMap(i => [1, 2].map(j => [ax[i], ay[j]])), waende: [[ax[4], 0, ax[4], ay[3], 1]], unterzuege: [[0, 0, ax[4], 0], [0, ay[3], ax[4], ay[3]]], hs: c.hs,
+      marks: {xx: [[c.lx, ay[2], c.yG3e], [c.lx, (ay[1] + ay[2]) / 2, c.yGIIe], [1.5 * c.lx, (ay[1] + ay[2]) / 2, c.yFIIe]],
+              yy: [[c.lx, ay[2], c.xGBe], [0.4 * c.lx, ay[2], c.xGIe], [0.4 * c.lx, (ay[1] + ay[2]) / 2, c.xFIe]]}};
+  }
+  if (sys === "flachdecke3"){
+    const ax = [0, c.lx, 2 * c.lx], ay = [0, c.ly, 2 * c.ly];
+    return {x0: -c.lu, x1: 2 * c.lx, y0: -c.lu, y1: 2 * c.ly + c.lu, ax, ay, labX: ["1", "2", "3"], labY: ["a", "b", "c"],
+      linY: {P: ay, S: [c.mya, c.myb, c.mya], F: [c.myI, c.myI], ka: c.lu, ke: c.lu},
+      linX: {P: ax, S: [c.mx1, c.mx2, 0], F: [c.mxI, c.mxII], ka: c.lu, ke: 0},
+      cols: [0, 1].flatMap(i => [0, 1, 2].map(j => [ax[i], ay[j]])), waende: [[ax[2], -c.lu, ax[2], 2 * c.ly + c.lu, 1]], unterzuege: [], hs: 3,
+      marks: {xx: [[c.lx, c.ly, c.syGb], [c.lx, 0.5 * c.ly, c.syGI], [0.5 * c.lx, 0.5 * c.ly, c.syFI]],
+              yy: [[c.lx, c.ly, c.sxG2], [1.5 * c.lx, c.ly, c.sxGII], [1.5 * c.lx, 0.5 * c.ly, c.sxFII]]}};
+  }
+  /* Finckh: 4 × 3 Felder, Momente der Ersatzträger auf die Streifenbreite bezogen */
+  const ax = [0, 1, 2, 3, 4].map(i => i * c.lx), ay = [0, 1, 2, 3].map(j => j * c.ly);
+  return {x0: 0, x1: 4 * c.lx, y0: 0, y1: 3 * c.ly, ax, ay, labX: ["1", "2", "3", "4", "5"], labY: ["A", "B", "C", "D"],
+    linY: {P: ay, S: [c.MR1, c.MBa, c.MBa, c.MR1].map(v => v / c.lx), F: [c.M1a, c.M2a, c.M1a].map(v => v / c.lx)},
+    linX: {P: ax, S: [c.MR2, c.MBb, c.MCb, c.MBb, c.MR2].map(v => v / c.ly), F: [c.M1b, c.M2b, c.M2b, c.M1b].map(v => v / c.ly)},
+    cols: ax.flatMap(x => ay.map(y => [x, y])), waende: [], unterzuege: [], hs: c.hs,
+    marks: {xx: [[c.lx, c.ly, c.mSG1], [c.lx, 0.42 * c.ly, c.mFG1], [1.5 * c.lx, 0.42 * c.ly, c.mFF1]],
+            yy: [[c.lx, c.ly, c.mSG2], [0.4 * c.lx, c.ly, c.mFG2], [0.4 * c.lx, 1.5 * c.ly, c.mFF2]]}};
+}
+function fdLinieAbs(L){   /* m(t) längs der Achsen P mit Kragarmen ka/ke (Kragmoment quadratisch zum freien Ende) */
+  const P = L.P, n = P.length - 1, inner = fdLinie(L.S, L.F), ka = L.ka || 0, ke = L.ke || 0;
+  return t => {
+    if (t <= P[0]) return ka > 0 ? L.S[0] * Math.pow(Math.max(0, t - (P[0] - ka)) / ka, 2) : L.S[0];
+    if (t >= P[n]) return ke > 0 ? L.S[n] * Math.pow(Math.max(0, P[n] + ke - t) / ke, 2) : L.S[n];
+    let i = 0; while (i < n - 1 && t > P[i + 1]) i++;
+    return inner(i + (t - P[i]) / (P[i + 1] - P[i]));
   };
 }
-function fd3d(el){
+function fdU(t, A){   /* Abstand zur nächsten Achse, bezogen auf die angrenzende Feldbreite */
+  let i = 0; while (i < A.length - 2 && t > A[i + 1]) i++;
+  const w = A[i + 1] - A[i], d = Math.min(...A.map(a => Math.abs(t - a)));
+  return Math.min(0.5, d / w);
+}
+function fdFeld(c, art, G = fdGeo(c)){
+  /* art "xx": Ersatzträger in y, quer über x verteilt; "yy": Ersatzträger in x, quer über y. Rückgabe m(x, y) in kNm/m */
+  const ly = fdLinieAbs(G.linY), lx = fdLinieAbs(G.linX);
+  return (x, y) => {
+    x = Math.min(G.x1, Math.max(G.x0, x)); y = Math.min(G.y1, Math.max(G.y0, y));
+    if (art === "xx"){ const M = ly(y); return fdQuer(fdU(x, G.ax), M < 0) * M; }
+    const M = lx(x); return fdQuer(fdU(y, G.ay), M < 0) * M;
+  };
+}
+function fd3d(el, sys){
   const cv = el.querySelector("canvas"), tip = el.querySelector(".fd3-tip"), g = cv.getContext("2d");
   const st = {yaw: -0.65, pitch: 0.62, zoom: 1, art: "xx", ctx: null, polys: [], werte: true};
   const farbe = () => { const cs = getComputedStyle(el); return {neg: cs.getPropertyValue("--bad").trim() || "#b4372e", pos: cs.getPropertyValue("--link").trim() || "#1d5ea8",
@@ -972,37 +1015,41 @@ function fd3d(el){
     const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = Math.round(W * (W < 520 ? 0.95 : 0.62));
     cv.style.height = H + "px"; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const F = farbe(); g.clearRect(0, 0, W, H);
-    const Lx = 4 * c.lx, Ly = 3 * c.ly, beide = st.art === "beide", arten = beide ? ["xx", "yy"] : [st.art];
+    const G = fdGeo(c, sys), Bx = G.x1 - G.x0, By = G.y1 - G.y0, beide = st.art === "beide", arten = beide ? ["xx", "yy"] : [st.art];
     const NX = 80, NY = 60, netz = {};
-    for (const art of arten){ const m = fdFeld(c, art), w = [];
-      for (let j = 0; j <= NY; j++){ const r = []; for (let i = 0; i <= NX; i++) r.push(m(i / NX * Lx, j / NY * Ly)); w.push(r); }
+    for (const art of arten){ const m = fdFeld(c, art, G), w = [];
+      for (let j = 0; j <= NY; j++){ const r = []; for (let i = 0; i <= NX; i++) r.push(m(G.x0 + i / NX * Bx, G.y0 + j / NY * By)); w.push(r); }
       netz[art] = w; }
     const mmax = Math.max(1e-9, ...Object.values(netz).flat(2).map(Math.abs));
-    const hz = 0.32 * Math.max(Lx, Ly) / mmax;            /* Überhöhung: größtes |m| = 32 % der Deckenlänge */
+    const hz = 0.32 * Math.max(Bx, By) / mmax;            /* Überhöhung: größtes |m| = 32 % der Deckenlänge */
     const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
-    const sk = st.zoom * Math.min(W, H * 1.5) / (1.4 * Math.hypot(Lx, Ly));
-    const Q = (x, y, z) => { x -= Lx / 2; y -= Ly / 2;
+    const sk = st.zoom * Math.min(W, H * 1.5) / (1.4 * Math.hypot(Bx, By));
+    const Q = (x, y, z) => { x -= (G.x0 + G.x1) / 2; y -= (G.y0 + G.y1) / 2;
       const xr = x * cy - y * sy, yr = x * sy + y * cy;       /* Drehung um die Hochachse */
       return [W / 2 + xr * sk, H * 0.55 - (z * cp + yr * sp) * sk, yr * cp - z * sp]; };   /* Neigung; 3. Wert = Tiefe */
     const polys = [];
     /* Momentenfläche: negativ (Zug oben) nach oben, positiv nach unten wie im Momentenverlauf */
     for (const art of arten) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++){
-      const werte = netz[art], xs = [i / NX * Lx, (i + 1) / NX * Lx], ys = [j / NY * Ly, (j + 1) / NY * Ly];
+      const werte = netz[art], xs = [G.x0 + i / NX * Bx, G.x0 + (i + 1) / NX * Bx], ys = [G.y0 + j / NY * By, G.y0 + (j + 1) / NY * By];
       const v = [werte[j][i], werte[j][i + 1], werte[j + 1][i + 1], werte[j + 1][i]], vm = (v[0] + v[1] + v[2] + v[3]) / 4;
       const pts = [Q(xs[0], ys[0], -v[0] * hz), Q(xs[1], ys[0], -v[1] * hz), Q(xs[1], ys[1], -v[2] * hz), Q(xs[0], ys[1], -v[3] * hz)];
       polys.push({pts, d: pts.reduce((s, p) => s + p[2], 0) / 4, v: vm, art, x: (xs[0] + xs[1]) / 2, y: (ys[0] + ys[1]) / 2});
     }
     polys.sort((a, b) => b.d - a.d);   /* hinten zuerst */
-    /* Deckenplatte und Stützen */
-    const pl = [Q(0, 0, 0), Q(Lx, 0, 0), Q(Lx, Ly, 0), Q(0, Ly, 0)];
+    /* Deckenplatte, Achsen, Stützen, Wände und Unterzüge */
+    const pl = [Q(G.x0, G.y0, 0), Q(G.x1, G.y0, 0), Q(G.x1, G.y1, 0), Q(G.x0, G.y1, 0)];
     g.beginPath(); pl.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
     g.fillStyle = `rgba(${rgb(F.muted).join(",")},0.10)`; g.fill(); g.strokeStyle = F.line; g.lineWidth = 1; g.stroke();
     g.setLineDash([5, 4]); g.strokeStyle = F.line;
-    for (let i = 0; i <= 4; i++){ const a = Q(i * c.lx, 0, 0), b = Q(i * c.lx, Ly, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
-    for (let j = 0; j <= 3; j++){ const a = Q(0, j * c.ly, 0), b = Q(Lx, j * c.ly, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    for (const x of G.ax){ const a = Q(x, G.y0, 0), b = Q(x, G.y1, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    for (const y of G.ay){ const a = Q(G.x0, y, 0), b = Q(G.x1, y, 0); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
     g.setLineDash([]);
-    const hS = Math.min(c.hs, 0.18 * Math.max(Lx, Ly));
-    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 3; j++){ const a = Q(i * c.lx, j * c.ly, 0), b = Q(i * c.lx, j * c.ly, -hS);
+    const hS = Math.min(G.hs || 3, 0.18 * Math.max(Bx, By));
+    const flaeche = ([xa, ya, xb, yb], tief) => { const q = [Q(xa, ya, 0), Q(xb, yb, 0), Q(xb, yb, -tief), Q(xa, ya, -tief)];
+      g.beginPath(); q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+      g.fillStyle = `rgba(${rgb(F.muted).join(",")},0.22)`; g.fill(); g.strokeStyle = F.muted; g.lineWidth = 1.2; g.stroke(); };
+    G.waende.forEach(w => flaeche(w, hS)); G.unterzuege.forEach(u => flaeche(u, 0.22 * hS));
+    for (const [x, y] of G.cols){ const a = Q(x, y, 0), b = Q(x, y, -hS);
       g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = F.muted; g.lineWidth = 3; g.stroke(); }
     g.lineWidth = 1;
     const neg = rgb(F.neg), pos = rgb(F.pos), RX = rgb(F.xx), RY = rgb(F.yy);
@@ -1020,16 +1067,15 @@ function fd3d(el){
     }
     /* Achsbeschriftung */
     g.fillStyle = F.ink; g.font = "12px " + (getComputedStyle(el).getPropertyValue("--mono") || "monospace"); g.textAlign = "center";
-    for (let i = 0; i <= 4; i++){ const p = Q(i * c.lx, -0.06 * Ly, 0); g.fillText(String(i + 1), p[0], p[1]); }
-    for (let j = 0; j <= 3; j++){ const p = Q(-0.05 * Lx, j * c.ly, 0); g.fillText("ABCD"[j], p[0], p[1]); }
-    /* Werte an markanten Punkten: Stütze B-2 und Feld 1 */
+    G.ax.forEach((x, i) => { const p = Q(x, G.y0 - 0.06 * By, 0); g.fillText(G.labX[i], p[0], p[1]); });
+    G.ay.forEach((y, j) => { const p = Q(G.x0 - 0.05 * Bx, y, 0); g.fillText(G.labY[j], p[0], p[1]); });
+    /* Werte an markanten Punkten */
     if (st.werte){
-      const MX = [[c.lx, c.ly, c.mSG1, "xx"], [c.lx, 0.42 * c.ly, c.mFG1, "xx"], [1.5 * c.lx, 0.42 * c.ly, c.mFF1, "xx"]];
-      const MY = [[c.lx, c.ly, c.mSG2, "yy"], [0.4 * c.lx, c.ly, c.mFG2, "yy"], [0.4 * c.lx, 1.5 * c.ly, c.mFF2, "yy"]];
+      const MX = G.marks.xx.map(m => [...m, "xx"]), MY = G.marks.yy.map(m => [...m, "yy"]);
       const mark = beide ? [...MX, ...MY] : st.art === "xx" ? MX : MY;
       g.textAlign = "center";
       g.font = "bold 12px " + (getComputedStyle(el).getPropertyValue("--mono") || "monospace");
-      for (const [x, y, v, art] of mark){ const p = Q(x, y, -v * hz); const t = fmt(v, 1);
+      for (const [x, y, v, art] of mark){ if (!Number.isFinite(v)) continue; const p = Q(x, y, -fdFeld(c, art, G)(x, y) * hz); const t = fmt(v, 1);
         const w = g.measureText(t).width + 8; g.fillStyle = F.bg; g.globalAlpha = 0.85; g.fillRect(p[0] - w / 2, p[1] - 19, w, 16); g.globalAlpha = 1;
         g.fillStyle = beide ? (art === "xx" ? F.xx : F.yy) : v < 0 ? F.neg : F.pos; g.fillText(t, p[0], p[1] - 7); }
     }
@@ -1054,7 +1100,7 @@ function fd3d(el){
     for (let i = st.polys.length - 1; i >= 0; i--){ const p = st.polys[i].pts; let innen = false;
       for (let a = 0, b = 3; a < 4; b = a++) if ((p[a][1] > py) !== (p[b][1] > py) && px < (p[b][0] - p[a][0]) * (py - p[a][1]) / (p[b][1] - p[a][1]) + p[a][0]) innen = !innen;
       if (innen){ const q = st.polys[i];
-        const zeile = art => `m<sub>${art}</sub> = <b>${fmt(fdFeld(st.ctx, art)(q.x, q.y), 1)}</b> kNm/m`;
+        const zeile = art => `m<sub>${art}</sub> = <b>${fmt(fdFeld(st.ctx, art, fdGeo(st.ctx, sys))(q.x, q.y), 1)}</b> kNm/m`;
         tip.innerHTML = (st.art === "beide" ? `${zeile("xx")}<br>${zeile("yy")}` : zeile(st.art)) + `<br><span>x = ${fmt(q.x, 2)} m · y = ${fmt(q.y, 2)} m</span>`;
         tip.style.left = Math.min(px + 14, r.width - 170) + "px"; tip.style.top = (py + 14) + "px"; tip.hidden = false; return; } }
     tip.hidden = true;
@@ -1197,6 +1243,68 @@ function bewDurchstanz(c){
     s += `<line x1="${xe}" y1="${y0 + hh}" x2="${xe + sg * 2 * c.d * sk}" y2="${y0 + hh - c.d * sk}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 3"/>`; }
   s += bbKette([y0, y0 + hh], x0 - 12, [bbCm(c.h)], false);
   return {svg: s, cap: `Schnitt über der Innenstütze S-B-2 – obere Lage und Kollapsbewehrung`};
+}
+
+/* Bewehrungsskizze Durchstanzen mit Bügeln bzw. Dübelleisten: Schnitt durch Platte und Stütze, Reihen maßstäblich (Dicke überhöht) */
+function bewStanz(c, art){
+  const ecke = art === "ecke", duebel = art === "duebel", d = c.d, n = Math.max(1, Math.min(8, c.n || 0));
+  const cw = c.c ?? c.a ?? c.D ?? 0.3, rand = ecke ? (c.A ?? 0.2) : 0;
+  const s0 = duebel ? (c.s0cm ?? 50 * d) / 100 : (c.s0 ?? 0.5 * d), sr = duebel ? (c.srcm ?? 75 * d) / 100 : (c.sr ?? 0.75 * d);
+  const reihen = [...Array(n)].map((_, i) => c["r" + (i + 1)] ?? s0 + i * sr);
+  const reach = Math.max(c.rout || 0, reihen[n - 1] + 1.5 * d) + 0.25;
+  const L = ecke ? rand + cw + reach : cw + 2 * reach, sk = 640 / L, x0 = 40, y0 = 78;
+  const ev = Math.max(1, 96 / (c.h * sk)), hh = c.h * sk * ev, X = x => x0 + x * sk;
+  const xs = ecke ? rand : (L - cw) / 2, xe = xs + cw;                   /* Stützenränder in m ab linkem Rand */
+  let s = BB_DEFS;
+  s += `<rect class="conc" x="${X(0)}" y="${y0}" width="${L * sk}" height="${hh}"/><rect class="hatchd" x="${X(0)}" y="${y0}" width="${L * sk}" height="${hh}"/>`;
+  s += `<rect class="conc" x="${X(xs)}" y="${y0 + hh - 1}" width="${cw * sk}" height="70"/><rect class="hatchd" x="${X(xs)}" y="${y0 + hh - 1}" width="${cw * sk}" height="70"/>`;
+  if (ecke) s += `<line x1="${X(0)}" y1="${y0 - 6}" x2="${X(0)}" y2="${y0 + hh + 6}" stroke="currentColor" stroke-width="2.5"/><text x="${X(0) + 4}" y="${y0 - 10}" class="dl">Plattenrand</text>`;
+  const cv = 0.035 * sk * ev, yo = y0 + cv + 3, yu = y0 + hh - cv - 3;
+  /* obere und untere Lage */
+  s += `<line x1="${X(0) + 5}" y1="${yo}" x2="${X(L) - 5}" y2="${yo}" stroke="var(--bad)" stroke-width="3"/>`;
+  for (let x = X(0) + 10; x < X(L) - 6; x += 12) s += `<circle cx="${x}" cy="${yo + 5}" r="2.4" fill="var(--bad)"/>`;
+  s += `<line x1="${X(0) + 5}" y1="${yu}" x2="${X(L) - 5}" y2="${yu}" stroke="var(--link)" stroke-width="2"/>`;
+  const oben = c.asx ? `a<tspan class="ix" dy="3">s,x</tspan><tspan dy="-3"> = ${fmt(c.asx, 1)} / a</tspan><tspan class="ix" dy="3">s,y</tspan><tspan dy="-3"> = ${fmt(c.asy, 1)} cm²/m</tspan>`
+    : c.rho ? `ρ<tspan class="ix" dy="3">l</tspan><tspan dy="-3"> = ${fmt(c.rho * 100, 2)} %</tspan>` : "";
+  s += `<text x="${X(L)}" y="${y0 - 40}" text-anchor="end" class="lbl2" fill="var(--bad)">oben: Biegebewehrung kreuzweise${oben ? " · " : ""}${oben}</text>`;
+  /* Reihen */
+  const seiten = ecke ? [1] : [-1, 1], ref = sg => sg < 0 ? xs : xe;
+  const ink = duebel ? "var(--accent)" : "var(--good)";
+  for (const sg of seiten){
+    const pos = reihen.map(r => ref(sg) + sg * r);
+    pos.forEach((x, i) => {
+      if (duebel){ s += `<line x1="${X(x)}" y1="${yo + 3}" x2="${X(x)}" y2="${yu}" stroke="${ink}" stroke-width="3"/><rect x="${X(x) - 5}" y="${yo}" width="10" height="4" fill="${ink}"/>`; }
+      else s += `<rect x="${X(x) - 3}" y="${yo - 3}" width="6" height="${yu - yo + 6}" fill="none" stroke="${ink}" stroke-width="2.2"/>`;
+      if (sg > 0) s += `<text x="${X(x)}" y="${y0 - 8}" text-anchor="middle" class="dl" fill="${ink}">${i + 1}</text>`;
+    });
+    if (duebel){ const a = Math.min(...pos), b = Math.max(...pos); s += `<line x1="${X(a) - 8}" y1="${yu + 3}" x2="${X(b) + 8}" y2="${yu + 3}" stroke="${ink}" stroke-width="5"/>`; }
+    /* u1 und u_out */
+    const xu1 = ref(sg) + sg * 2 * d, xo = ref(sg) + sg * (c.rout || 0);
+    s += `<line x1="${X(xu1)}" y1="${y0 - 2}" x2="${X(xu1)}" y2="${y0 + hh + 2}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    if (c.rout) s += `<line x1="${X(xo)}" y1="${y0 - 18}" x2="${X(xo)}" y2="${y0 + hh + 30}" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="7 4"/>`;
+    if (sg > 0){
+      s += `<text x="${X(xu1) + 4}" y="${y0 + hh + 34}" class="dl" fill="var(--accent)">u₁ (2d)</text>`;
+      if (c.rout) s += `<text x="${X(xo) + 4}" y="${y0 - 22}" class="dl" fill="var(--good)">u<tspan class="ix" dy="3">out</tspan></text>`;
+      const kette = [X(xe), ...pos.map(X)], labs = pos.map((x, i) => fmt((i ? sr : s0) * 100, 1));
+      s += bbKette(kette, y0 + hh + 52, labs, true);
+    }
+    /* Bruchkegel */
+    s += `<line x1="${X(ref(sg))}" y1="${y0 + hh}" x2="${X(ref(sg) + sg * 2 * d)}" y2="${y0}" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="5 3"/>`;
+  }
+  /* Kollapsbewehrung unten durch die Stütze */
+  if (c.nK){ const phi = Math.round(Math.sqrt(c.AsKg / c.nK * 400 / Math.PI));
+    s += `<line x1="${Math.max(X(0) + 5, X(xs) - 0.6 * sk)}" y1="${yu - 5}" x2="${Math.min(X(L) - 5, X(xe) + 0.6 * sk)}" y2="${yu - 5}" stroke="var(--link)" stroke-width="3.5"/>`;
+    s += `<text x="${X(0)}" y="${y0 + hh + 86}" class="lbl2" fill="var(--link)">unten: Kollapsbewehrung ${c.nK} Ø${phi} je Richtung durch die Stütze</text>`; }
+  s += bbKette([y0, y0 + hh], X(0) - 12, [bbCm(c.h)], false);
+  /* Liste der Reihen */
+  const zeile = i => duebel ? "" : `R${i + 1}: ${fmt(c["A" + (i + 1)] ?? 0, 2)} cm²${c["nS" + (i + 1)] ? ` (${c["nS" + (i + 1)]} Schenkel)` : ""}`;
+  const txt = duebel ? `${c.nB ?? 8 * (c.nc || 1)} Doppelkopfbolzen Ø${c.dA ?? ""} im Bereich C · ${n} Bolzen je Leiste, 8 Leisten radial`
+    : reihen.map((_, i) => zeile(i)).join(" · ");
+  s += `<text x="${X(0)}" y="${y0 + hh + 112}" class="lbl2" fill="${ink}">${duebel ? "Dübelleisten: " : "Bügel: "}${txt}</text>`;
+  const cap = (duebel ? "Schnitt durch die Innenstütze – Dübelleisten mit Doppelkopfbolzen, Reihen bis vor u_out"
+    : ecke ? "Schnitt durch die Eckstütze – Bügelreihen ab 0,5d, Abstand s_r, letzte Reihe höchstens 1,5d vor u_out"
+    : "Schnitt durch die Innenstütze – Bügelreihen ab 0,5d, Abstand s_r = 0,75d, letzte Reihe höchstens 1,5d vor u_out") + ". Längen maßstäblich, Plattendicke überhöht; Abstände in cm ab Stützenrand.";
+  return {svg: s, cap};
 }
 
 /* Durchstanzbewehrung (Finckh 7.7/7.8, Tiefgarage): Grundriss mit Stütze, u1, u_out und Bewehrungsreihen; Schnitt mit Reihen */
@@ -1391,6 +1499,7 @@ function bewehrung(B, c){
   if (B.system === "kern") return bewKern(c);
   if (B.system === "bruecke") return bewSteg(c);
   if (B.system === "durchstanzen") return bewDurchstanz(c);
+  if (B.system?.startsWith("stanz_")) return bewStanz(c, B.system.slice(6));
   return spec ? bewRechteck(spec()) : {svg: "", cap: ""};
 }
 function bewBeschr(x, y, tx, ty, t){
