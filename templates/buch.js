@@ -159,12 +159,7 @@ function Buch(t, el){
         <svg class="qsym" viewBox="0 0 120 80" aria-hidden="true">${({kern: ICON_KERN, balken: ICON_BALKEN, kragarm: ICON_KRAGARM, kreuz: ICON_KREUZ, bruecke: ICON_BRUECKE, flachdecke: ICON_FLACHDECKE, flachdecke2: ICON_FLACHDECKE, flachdecke3: ICON_FLACHDECKE, durchstanzen: ICON_DURCHSTANZ, stanz_ecke: ICON_STANZ_ECKE, stanz_innen: ICON_STANZ, stanz_duebel: ICON_DUEBEL})[b.system] || ICON_TRAEGER}</svg>
         <span class="qt">${esc(b.titel).replace(/(Plattenbalken|Torsions|Hohlkasten)(?=\p{Ll})/gu, "$1&shy;")}</span><span class="qq">${esc((b.quelle || BB.quelle).split(":")[0])}</span></button>`).join("")}</div></div>
     <div class="bb-head"><span class="label">${esc(B.quelle || BB.quelle)} · ${esc(B.abschnitt)}</span><h3>${esc(B.untertitel)}</h3><p>${B.aufgabe}</p>
-      <details class="bb-quellen" id="bb-quellen"><summary>Quelle und eigene Unterlagen <span class="bb-qn" id="bb-qn"></span></summary>
-        <p class="bb-zit"><b>Quelle:</b> ${esc(B.quelle || BB.quelle)}${(B.auflage || BB.auflage) ? `, ${esc(B.auflage || BB.auflage)}` : ""} – ${esc(B.abschnitt)}</p>
-        <ul class="bb-dateien" id="bb-dateien"></ul>
-        <label class="btn ghost bb-upl">Datei hinzufügen (PDF, Bild)<input type="file" id="bb-datei" accept="application/pdf,image/*" multiple hidden></label>
-        <p class="bb-hint">Die Dateien bleiben nur in diesem Browser auf diesem Gerät gespeichert und werden nicht hochgeladen – so bleiben Bücher und Skripte privat.</p>
-      </details></div>
+</div>
     <div class="bb-grid">
       <figure class="bb-sys"><svg id="bb-svg" viewBox="0 0 720 600" role="img" aria-label="Statisches System mit Lasten und Querschnitt"></svg>
         <svg id="bb-sg" class="bb-sg" viewBox="0 0 720 210" role="img" aria-label="Schnittgrößenverläufe"></svg>
@@ -237,7 +232,6 @@ function Buch(t, el){
       clearTimeout(timer); timer = setTimeout(rechnen, 180);
     }));
     tex(el.querySelector(".bb-head")); tex(el.querySelector(".bb-in"));
-    unterlagen(B.id, $("#bb-dateien"), $("#bb-datei"), $("#bb-qn"));
     sofort(); rechnen();
 
     function ctxNeu(){
